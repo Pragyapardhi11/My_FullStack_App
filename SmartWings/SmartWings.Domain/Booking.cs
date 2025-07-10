@@ -22,11 +22,24 @@ namespace SmartWings.Domain
         public int FlightId { get; set; }
 
 
+        [Required]
+        [Column(TypeName = "varchar")]
+        [StringLength(10)]
+        public string SeatNumber { get; set; }
+
+        [Required]
+        [Column(TypeName = "varchar")]
+        [StringLength(20)]
+        public string TravelClass { get; set; }
+
+
         [ForeignKey("UserId")]
         public User User { get; set; }
 
 
         [ForeignKey("FlightId")]
         public Flight Flight { get; set; }
+
+
     }
 }
