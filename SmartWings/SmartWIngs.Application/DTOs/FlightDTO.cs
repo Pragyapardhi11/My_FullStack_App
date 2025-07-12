@@ -16,9 +16,18 @@ namespace SmartWings.Application.DTOs
 
         public TimeSpan Time { get; set; }
 
-        public decimal Rate { get; set; }
+        // Removed: public decimal Rate { get; set; }
 
+        // Class-wise seat counts
         public int TotalSeats { get; set; }
+
+        public int EconomySeats { get; set; }
+        public int BusinessSeats { get; set; }
+        public int FirstClassSeats { get; set; }
+
+        public decimal EconomyPrice { get; set; }
+        public decimal BusinessPrice { get; set; }
+        public decimal FirstClassPrice { get; set; }
 
         public int AvailableSeats { get; set; }
     }

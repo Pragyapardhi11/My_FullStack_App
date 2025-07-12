@@ -33,6 +33,7 @@ namespace SmartWings.Domain
         public string TravelClass { get; set; }
 
 
+
         [ForeignKey("UserId")]
         public User User { get; set; }
 

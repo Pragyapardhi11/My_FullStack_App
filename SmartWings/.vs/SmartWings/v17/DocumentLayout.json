@@ -3,28 +3,52 @@
   "WorkspaceRootPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\",
   "Documents": [
     {
+      "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\dtos\\flightdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\dtos\\flightdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\services\\notificationservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\services\\paymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.domain\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|solutionrelative:smartwings.domain\\booking.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\services\\adminflightservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\services\\adminflightservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.infrastructure\\contracts\\iflightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|solutionrelative:smartwings.infrastructure\\contracts\\iflightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\dtos\\flightdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\dtos\\flightdto.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.domain\\seatinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|solutionrelative:smartwings.domain\\seatinfo.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.infrastructure\\repositories\\flightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|solutionrelative:smartwings.infrastructure\\repositories\\flightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
+      "AbsoluteMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.infrastructure\\contracts\\iflightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|solutionrelative:smartwings.infrastructure\\contracts\\iflightrepository.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.domain\\flight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{2A1BCFB9-33A0-4C16-A1BB-F01A43F9720A}|SmartWings.Domain\\SmartWings.Domain.csproj|solutionrelative:smartwings.domain\\flight.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.application\\interfaces\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{CBE9E335-B563-4A3D-A3CB-F1235741373F}|SmartWIngs.Application\\SmartWings.Application.csproj|solutionrelative:smartwings.application\\interfaces\\ipaymentservice.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
       "AbsoluteMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.infrastructure\\dbcontext\\smartwingsdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|solutionrelative:smartwings.infrastructure\\dbcontext\\smartwingsdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\Migrations\\20250712164009_migration-2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|solutionrelative:SmartWings.Infrastructure\\Migrations\\20250712164009_migration-2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|d:\\flight-booking-app_ttp1adda2510_team-2\\smartwings\\smartwings.infrastructure\\migrations\\20250712164009_migration-2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{B1F989F0-EEC5-4AAB-9360-D97BA0E6EF14}|SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj|solutionrelative:smartwings.infrastructure\\migrations\\20250712164009_migration-2.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -34,11 +58,80 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 1,
+          "SelectedChildIndex": 8,
           "Children": [
             {
               "$type": "Document",
               "DocumentIndex": 1,
+              "Title": "NotificationService.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\NotificationService.cs",
+              "RelativeDocumentMoniker": "SmartWIngs.Application\\Services\\NotificationService.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\NotificationService.cs",
+              "RelativeToolTip": "SmartWIngs.Application\\Services\\NotificationService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:47:31.905Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "Booking.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\Booking.cs",
+              "RelativeDocumentMoniker": "SmartWings.Domain\\Booking.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\Booking.cs",
+              "RelativeToolTip": "SmartWings.Domain\\Booking.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAB0AAAAIAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:38:06.771Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "SeatInfo.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SeatInfo.cs",
+              "RelativeDocumentMoniker": "SmartWings.Domain\\SeatInfo.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SeatInfo.cs",
+              "RelativeToolTip": "SmartWings.Domain\\SeatInfo.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:36:35.128Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "Flight.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\Flight.cs",
+              "RelativeDocumentMoniker": "SmartWings.Domain\\Flight.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\Flight.cs",
+              "RelativeToolTip": "SmartWings.Domain\\Flight.cs",
+              "ViewState": "AgIAAAcAAAAAAAAAAAAzwAwAAAA+AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:14:45.971Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "PaymentService.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\PaymentService.cs",
+              "RelativeDocumentMoniker": "SmartWIngs.Application\\Services\\PaymentService.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\PaymentService.cs",
+              "RelativeToolTip": "SmartWIngs.Application\\Services\\PaymentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:09:33.926Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
               "Title": "IFlightRepository.cs",
               "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\Contracts\\IFlightRepository.cs",
               "RelativeDocumentMoniker": "SmartWings.Infrastructure\\Contracts\\IFlightRepository.cs",
@@ -51,33 +144,59 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "AdminFlightService.cs",
-              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\AdminFlightService.cs",
-              "RelativeDocumentMoniker": "SmartWIngs.Application\\Services\\AdminFlightService.cs",
-              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\AdminFlightService.cs",
-              "RelativeToolTip": "SmartWIngs.Application\\Services\\AdminFlightService.cs",
-              "ViewState": "AgIAAAEAAAAAAAAAAAAwwB0AAAAJAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-12T16:53:31.27Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 6,
               "Title": "FlightRepository.cs",
               "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\Repositories\\FlightRepository.cs",
               "RelativeDocumentMoniker": "SmartWings.Infrastructure\\Repositories\\FlightRepository.cs",
               "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\Repositories\\FlightRepository.cs",
               "RelativeToolTip": "SmartWings.Infrastructure\\Repositories\\FlightRepository.cs",
-              "ViewState": "AgIAAAMAAAAAAAAAAAAAADEAAAAuAAAAAAAAAA==",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAABsAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-12T16:47:42.682Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "FlightDTO.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\DTOs\\FlightDTO.cs",
+              "RelativeDocumentMoniker": "SmartWIngs.Application\\DTOs\\FlightDTO.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\DTOs\\FlightDTO.cs",
+              "RelativeToolTip": "SmartWIngs.Application\\DTOs\\FlightDTO.cs",
+              "ViewState": "AgIAABgAAAAAAAAAAAAywBYAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T16:32:56.09Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
               "DocumentIndex": 4,
+              "Title": "AdminFlightService.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\AdminFlightService.cs",
+              "RelativeDocumentMoniker": "SmartWIngs.Application\\Services\\AdminFlightService.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Services\\AdminFlightService.cs",
+              "RelativeToolTip": "SmartWIngs.Application\\Services\\AdminFlightService.cs",
+              "ViewState": "AgIAAF4AAAAAAAAAAADwv2YAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T16:53:31.27Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "IPaymentService.cs",
+              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Interfaces\\IPaymentService.cs",
+              "RelativeDocumentMoniker": "SmartWIngs.Application\\Interfaces\\IPaymentService.cs",
+              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\Interfaces\\IPaymentService.cs",
+              "RelativeToolTip": "SmartWIngs.Application\\Interfaces\\IPaymentService.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2025-07-12T19:09:28.737Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
               "Title": "SmartWingsDbContext.cs",
               "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\DBContext\\SmartWingsDbContext.cs",
               "RelativeDocumentMoniker": "SmartWings.Infrastructure\\DBContext\\SmartWingsDbContext.cs",
@@ -85,12 +204,11 @@
               "RelativeToolTip": "SmartWings.Infrastructure\\DBContext\\SmartWingsDbContext.cs",
               "ViewState": "AgIAADMAAAAAAAAAAADwvz4AAAAaAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-12T16:41:21.249Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-12T16:41:21.249Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 11,
               "Title": "20250712164009_migration-2.cs",
               "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\Migrations\\20250712164009_migration-2.cs",
               "RelativeDocumentMoniker": "SmartWings.Infrastructure\\Migrations\\20250712164009_migration-2.cs",
@@ -98,25 +216,7 @@
               "RelativeToolTip": "SmartWings.Infrastructure\\Migrations\\20250712164009_migration-2.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-12T16:40:10.316Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 2,
-              "Title": "FlightDTO.cs",
-              "DocumentMoniker": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\DTOs\\FlightDTO.cs",
-              "RelativeDocumentMoniker": "SmartWIngs.Application\\DTOs\\FlightDTO.cs",
-              "ToolTip": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWIngs.Application\\DTOs\\FlightDTO.cs",
-              "RelativeToolTip": "SmartWIngs.Application\\DTOs\\FlightDTO.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAaAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-12T16:32:56.09Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Bookmark",
-              "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+              "WhenOpened": "2025-07-12T16:40:10.316Z"
             }
           ]
         }

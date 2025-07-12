@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 using SmartWings.Application.DTOs;
 using SmartWings.Application.Interfaces;
 using SmartWings.Domain;
+using SmartWings.Infrastructure.Contracts;
 
 namespace SmartWings.Application.Services
 {

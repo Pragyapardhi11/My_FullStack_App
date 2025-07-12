@@ -58,11 +58,20 @@ namespace SmartWings.Application.Services
                 Destination = flight.Destination,
                 Date = flight.Date,
                 Time = flight.Time,
-                Rate = flight.Rate,
+
                 TotalSeats = flight.Seats?.TotalSeats ?? 0,
-                AvailableSeats = flight.Seats?.AvailableSeats ?? 0
+                AvailableSeats = flight.Seats?.AvailableSeats ?? 0,
+
+                EconomySeats = flight.Seats?.EconomySeats ?? 0,
+                BusinessSeats = flight.Seats?.BusinessSeats ?? 0,
+                FirstClassSeats = flight.Seats?.FirstClassSeats ?? 0,
+
+                EconomyPrice = flight.Seats?.EconomyPrice ?? 0,
+                BusinessPrice = flight.Seats?.BusinessPrice ?? 0,
+                FirstClassPrice = flight.Seats?.FirstClassPrice ?? 0
             };
         }
+
 
         // Helper method to convert DTO to domain model
         private Flight MapToEntity(FlightDTO dto)
@@ -75,13 +84,22 @@ namespace SmartWings.Application.Services
                 Destination = dto.Destination,
                 Date = dto.Date,
                 Time = dto.Time,
-                Rate = dto.Rate,
+
                 Seats = new SeatInfo
                 {
                     TotalSeats = dto.TotalSeats,
-                    AvailableSeats = dto.AvailableSeats
+                    AvailableSeats = dto.AvailableSeats,
+
+                    EconomySeats = dto.EconomySeats,
+                    BusinessSeats = dto.BusinessSeats,
+                    FirstClassSeats = dto.FirstClassSeats,
+
+                    EconomyPrice = dto.EconomyPrice,
+                    BusinessPrice = dto.BusinessPrice,
+                    FirstClassPrice = dto.FirstClassPrice
                 }
             };
         }
+
     }
 }
