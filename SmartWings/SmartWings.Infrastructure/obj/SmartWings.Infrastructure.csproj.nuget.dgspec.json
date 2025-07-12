@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Case_Study\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {}
+    "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {}
   },
   "projects": {
-    "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+    "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "projectUniqueName": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj",
         "projectName": "SmartWings.Domain",
-        "projectPath": "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "projectPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj",
         "packagesPath": "C:\\Users\\jsraj\\.nuget\\packages\\",
-        "outputPath": "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\obj\\",
+        "outputPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -49,6 +49,22 @@
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
+          "dependencies": {
+            "AutoMapper.Extensions.Microsoft.DependencyInjection": {
+              "target": "Package",
+              "version": "[12.0.1, )"
+            },
+            "Microsoft.EntityFrameworkCore": {
+              "target": "Package",
+              "version": "[9.0.7, )"
+            },
+            "Microsoft.EntityFrameworkCore.Tools": {
+              "include": "Runtime, Build, Native, ContentFiles, Analyzers, BuildTransitive",
+              "suppressParent": "All",
+              "target": "Package",
+              "version": "[9.0.7, )"
+            }
+          },
           "imports": [
             "net461",
             "net462",
@@ -69,14 +85,14 @@
         }
       }
     },
-    "D:\\Case_Study\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
+    "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Case_Study\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
+        "projectUniqueName": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
         "projectName": "SmartWings.Infrastructure",
-        "projectPath": "D:\\Case_Study\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
+        "projectPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
         "packagesPath": "C:\\Users\\jsraj\\.nuget\\packages\\",
-        "outputPath": "D:\\Case_Study\\SmartWings\\SmartWings.Infrastructure\\obj\\",
+        "outputPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -97,8 +113,8 @@
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
-                "projectPath": "D:\\Case_Study\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj"
+              "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+                "projectPath": "D:\\flight-booking-app_ttp1adda2510_team-2\\SmartWings\\SmartWings.Domain\\SmartWings.Domain.csproj"
               }
             }
           }

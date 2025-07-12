@@ -17,7 +17,7 @@ namespace SmartWings.Infrastructure.Migrations
         {
 #pragma warning disable 612, 618
             modelBuilder
-                .HasAnnotation("ProductVersion", "9.0.6")
+                .HasAnnotation("ProductVersion", "9.0.7")
                 .HasAnnotation("Relational:MaxIdentifierLength", 128);
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
@@ -55,6 +55,16 @@ namespace SmartWings.Infrastructure.Migrations
 
                     b.Property<int>("FlightId")
                         .HasColumnType("int");
+
+                    b.Property<string>("SeatNumber")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("varchar");
+
+                    b.Property<string>("TravelClass")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("varchar");
 
                     b.Property<int>("UserId")
                         .HasColumnType("int");
@@ -193,12 +203,43 @@ namespace SmartWings.Infrastructure.Migrations
                     b.Navigation("User");
                 });
 
+            modelBuilder.Entity("SmartWings.Domain.Flight", b =>
+                {
+                    b.OwnsOne("SmartWings.Domain.SeatInfo", "Seats", b1 =>
+                        {
+                            b1.Property<int>("FlightId")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("AvailableSeats")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("BusinessSeats")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("EconomySeats")
+                                .HasColumnType("int");
+
+                            b1.Property<int>("TotalSeats")
+                                .HasColumnType("int");
+
+                            b1.HasKey("FlightId");
+
+                            b1.ToTable("Flights");
+
+                            b1.WithOwner()
+                                .HasForeignKey("FlightId");
+                        });
+
+                    b.Navigation("Seats")
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("SmartWings.Domain.Notification", b =>
                 {
                     b.HasOne("SmartWings.Domain.Booking", "Booking")
                         .WithMany()
                         .HasForeignKey("BookingId")
-                        .OnDelete(DeleteBehavior.Cascade)
+                        .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
                     b.HasOne("SmartWings.Domain.User", "User")

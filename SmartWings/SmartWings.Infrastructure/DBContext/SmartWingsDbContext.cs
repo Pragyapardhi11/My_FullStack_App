@@ -8,7 +8,7 @@ using SmartWings.Domain;
 
 namespace SmartWings.Infrastructure.DBContext
 {
-    internal class SmartWingsDbContext : DbContext
+    public class SmartWingsDbContext : DbContext
     {
         public DbSet<Admin> Admins { get; set; }
         public DbSet<Booking> Bookings { get; set; }
@@ -64,7 +64,8 @@ namespace SmartWings.Infrastructure.DBContext
                 .HasForeignKey(p => p.BookingId)
                 .OnDelete(DeleteBehavior.Cascade);
 
-
+            modelBuilder.Entity<Flight>()
+                .OwnsOne(f => f.Seats);
         }
     }
 }
