@@ -1,0 +1,13 @@
+D:\SmartWings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.deps.json
+D:\SmartWings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.runtimeconfig.json
+D:\SmartWings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.dll
+D:\SmartWings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.pdb
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfoInputs.cache
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfo.cs
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.csproj.CoreCompileInputs.cache
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.dll
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\refint\SmartWings.Domain.dll
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
+D:\SmartWings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll
