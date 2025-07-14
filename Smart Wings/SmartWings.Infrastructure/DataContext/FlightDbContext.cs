@@ -8,7 +8,7 @@ using System.Threading.Tasks;
 
 namespace SmartWings.Infrastructure.DataContext
 {
-    public  class FlighDbContext : DbContext
+    public  class FlightDbContext : DbContext
     {
         public DbSet<User> Users { get; set; }
         public DbSet<Flight> Flights { get; set; }

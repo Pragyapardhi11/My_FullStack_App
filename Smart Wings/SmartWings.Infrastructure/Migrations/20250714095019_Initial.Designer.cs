@@ -11,7 +11,7 @@ using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Migrations
 {
-    [DbContext(typeof(FlighDbContext))]
+    [DbContext(typeof(FlightDbContext))]
     [Migration("20250714095019_Initial")]
     partial class Initial
     {

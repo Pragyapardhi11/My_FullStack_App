@@ -10,7 +10,7 @@ using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Migrations
 {
-    [DbContext(typeof(FlighDbContext))]
+    [DbContext(typeof(FlightDbContext))]
     partial class FlighDbContextModelSnapshot : ModelSnapshot
     {
         protected override void BuildModel(ModelBuilder modelBuilder)

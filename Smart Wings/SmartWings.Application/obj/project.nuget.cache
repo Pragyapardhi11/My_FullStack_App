@@ -1,8 +1,11 @@
 {
   "version": 2,
-  "dgSpecHash": "wFhwyUN1SQw=",
+  "dgSpecHash": "z8qx3fDFHuY=",
   "success": true,
-  "projectFilePath": "D:\\SmartWings\\SmartWings.Application\\SmartWings.Application.csproj",
-  "expectedPackageFiles": [],
+  "projectFilePath": "/Users/sohailkhan/Developer/SWP/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Application/SmartWings.Application.csproj",
+  "expectedPackageFiles": [
+    "/Users/sohailkhan/.nuget/packages/microsoft.netcore.app.ref/8.0.16/microsoft.netcore.app.ref.8.0.16.nupkg.sha512",
+    "/Users/sohailkhan/.nuget/packages/microsoft.aspnetcore.app.ref/8.0.16/microsoft.aspnetcore.app.ref.8.0.16.nupkg.sha512"
+  ],
   "logs": []
 }

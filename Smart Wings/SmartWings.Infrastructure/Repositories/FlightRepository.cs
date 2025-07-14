@@ -12,8 +12,8 @@ namespace SmartWings.Infrastructure.Repositories
 {
     public class FlightRepository : IFlightRepository
     {
-        private readonly FlighDbContext _context;
-        public FlightRepository(FlighDbContext context)
+        private readonly FlightDbContext _context;
+        public FlightRepository(FlightDbContext context)
         {
             _context = context;
         }
