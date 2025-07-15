@@ -17,57 +17,90 @@ namespace SmartWings.Infrastructure.Repositories
         {
             _context = context;
         }
-        public async Task<Flight> AddFlightAsync(Flight flight)
+        public async Task<AirCraft> AddAircraftAsync(AirCraft aircraft)
         {
-            var addedFlight = await _context.Flights.AddAsync(flight);
+            _context.AirCrafts.Add(aircraft);
             await _context.SaveChangesAsync();
-            return addedFlight.Entity;
+            return aircraft;
         }
 
-        public async Task DeleteFlightAsync(Guid flightId)
+        public async Task<AirCraft> UpdateAircraftAsync(AirCraft aircraft)
         {
-            var flight = await _context.Flights.FirstOrDefaultAsync(f=>f.FlightId == flightId);
-            if(flight == null)
-            {
-                throw new KeyNotFoundException($"Flight with ID {flightId} not found.");
-            }
-            _context.Flights.Remove(flight);
+            var exists = await _context.AirCrafts.AnyAsync(a => a.AirCraftId == aircraft.AirCraftId);
+            if (!exists) return null;
+
+            _context.AirCrafts.Update(aircraft);
             await _context.SaveChangesAsync();
+            return aircraft;
         }
 
-        public Task<Flight> GetFlightByIdAsync(Guid flightId)
+        public async Task<bool> DeleteAircraftAsync(Guid aircraftId)
         {
-            var flight = _context.Flights.FirstOrDefaultAsync(f => f.FlightId == flightId);
+            var entity = await _context.AirCrafts.FindAsync(aircraftId);
+            if (entity == null) return false;
+
+            _context.AirCrafts.Remove(entity);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<AirCraft> GetAircraftByIdAsync(Guid aircraftId)
+        {
+            return await _context.AirCrafts
+                                 .Include(a => a.Flights)
+                                 .FirstOrDefaultAsync(a => a.AirCraftId == aircraftId);
+        }
+
+        public async Task<IEnumerable<AirCraft>> GetAllAircraftsAsync()
+        {
+            return await _context.AirCrafts
+                                 .Include(a => a.Flights)
+                                 .ToListAsync();
+        }
+
+        // -------- Flight Methods --------
+
+        public async Task<Flight> ScheduleFlightAsync(Flight flight)
+        {
+            _context.Flights.Add(flight);
+            await _context.SaveChangesAsync();
             return flight;
         }
 
-        public Task<List<Flight>> GetFlightsAsync()
+        public async Task<Flight> UpdateFlightAsync(Flight flight)
         {
-            var flights = _context.Flights.ToListAsync();
-            return flights;
-        }
+            var exists = await _context.Flights.AnyAsync(f => f.FlightId == flight.FlightId);
+            if (!exists) return null;
 
-        public async Task<Flight> UpdateFlightAsync(Flight updatedFlight)
-        {
-            var existingFlight = await _context.Flights.FindAsync(updatedFlight.FlightId);
-
-            if (existingFlight == null)
-            {
-                throw new KeyNotFoundException($"Flight with ID {updatedFlight.FlightId} not found.");
-            }
-
-            // Update properties
-            existingFlight.FlightNumber = updatedFlight.FlightNumber;
-            existingFlight.Origin = updatedFlight.Origin;
-            existingFlight.Destination = updatedFlight.Destination;
-            existingFlight.DepartureTime = updatedFlight.DepartureTime;
-            existingFlight.ArrivalTime = updatedFlight.ArrivalTime;
-            existingFlight.Status = updatedFlight.Status;
-
+            _context.Flights.Update(flight);
             await _context.SaveChangesAsync();
-
-            return existingFlight;
+            return flight;
         }
+
+        public async Task<Flight> GetFlightByIdAsync(Guid flightId)
+        {
+            return await _context.Flights
+                                 .Include(f => f.AirCraft)
+                                 .Include(f => f.Seats)
+                                 .Include(f => f.Bookings)
+                                 .FirstOrDefaultAsync(f => f.FlightId == flightId);
+        }
+
+        public async Task<IEnumerable<Flight>> GetAllFlightsAsync()
+        {
+            return await _context.Flights
+                                 .Include(f => f.AirCraft)
+                                 .ToListAsync();
+        }
+
+        public async Task<IEnumerable<Flight>> GetAvailableFlightsAsync()
+        {
+            return await _context.Flights
+                                 .Where(f => f.Status == "Scheduled")
+                                 .Include(f => f.AirCraft)
+                                 .ToListAsync();
+        }
+
 
     }
 }
