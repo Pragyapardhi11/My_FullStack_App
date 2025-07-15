@@ -8,7 +8,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SmartWings.Domain
 {
-    public class AirCraft
+    public class AirCraft 
     {
         [Key]
         public Guid AirCraftId { get; set; }

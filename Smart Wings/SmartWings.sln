@@ -9,6 +9,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartWings.Infrastructure",
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartWings.Application", "SmartWings.Application\SmartWings.Application.csproj", "{FA7472EF-4046-429E-A55C-FE34BA7AF4F1}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "SmartWings.API", "SmartWings.API\SmartWings.API.csproj", "{FCBAA7B4-544C-40FE-BB45-6702A82060F9}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -27,6 +29,10 @@ Global
 		{FA7472EF-4046-429E-A55C-FE34BA7AF4F1}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{FA7472EF-4046-429E-A55C-FE34BA7AF4F1}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{FA7472EF-4046-429E-A55C-FE34BA7AF4F1}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FCBAA7B4-544C-40FE-BB45-6702A82060F9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FCBAA7B4-544C-40FE-BB45-6702A82060F9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FCBAA7B4-544C-40FE-BB45-6702A82060F9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FCBAA7B4-544C-40FE-BB45-6702A82060F9}.Release|Any CPU.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE

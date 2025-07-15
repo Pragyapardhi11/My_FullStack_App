@@ -7,8 +7,8 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Contracts\" />
-    <Folder Include="Services\" />
+    <ProjectReference Include="..\SmartWings.Domain\SmartWings.Domain.csproj" />
+    <ProjectReference Include="..\SmartWings.Infrastructure\SmartWings.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

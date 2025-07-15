@@ -10,20 +10,11 @@ namespace SmartWings.Infrastructure.DataContext
 {
     public  class FlightDbContext : DbContext
     {
-        public DbSet<User> Users { get; set; }
-        public DbSet<Flight> Flights { get; set; }
-        public DbSet<AirCraft> AirCrafts { get; set; }
-        public DbSet<Seat> Seats { get; set; }
-        public DbSet<Booking> Bookings { get; set; }
-        public DbSet<Payment> Payments { get; set; }
-
-        protected override void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public FlightDbContext(DbContextOptions<FlightDbContext> options) :base(options)
         {
-            if (!optionsBuilder.IsConfigured)
-            {
-                optionsBuilder.UseSqlServer("Data Source=SURYA\\SQLEXPRESS;Initial Catalog=FlightDb;Integrated Security=True;Trust Server Certificate=True");
-            }
+            
         }
+
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -57,5 +48,14 @@ namespace SmartWings.Infrastructure.DataContext
                 .IsUnique();
 
         }
+
+        public DbSet<User> Users { get; set; }
+        public DbSet<Flight> Flights { get; set; }
+        public DbSet<AirCraft> AirCrafts { get; set; }
+        public DbSet<Seat> Seats { get; set; }
+        public DbSet<Booking> Bookings { get; set; }
+        public DbSet<Payment> Payments { get; set; }
+
+
     }
 }

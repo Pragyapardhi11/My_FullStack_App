@@ -9,11 +9,18 @@ namespace SmartWings.Infrastructure.Contracts
 {
     public interface IFlightRepository
     {
-        Task<List<Flight>> GetFlightsAsync();
-        Task<Flight> GetFlightByIdAsync(Guid flightId);
-        Task<Flight> AddFlightAsync(Flight flight);
+        Task<AirCraft> AddAircraftAsync(AirCraft aircraft);
+        Task<AirCraft> UpdateAircraftAsync(AirCraft aircraft);
+        Task<bool> DeleteAircraftAsync(Guid aircraftId);
+        Task<AirCraft> GetAircraftByIdAsync(Guid aircraftId);
+        Task<IEnumerable<AirCraft>> GetAllAircraftsAsync();
+
+        // Flight operations
+        Task<Flight> ScheduleFlightAsync(Flight flight);
         Task<Flight> UpdateFlightAsync(Flight flight);
-        Task DeleteFlightAsync(Guid flightId);
+        Task<Flight> GetFlightByIdAsync(Guid flightId);
+        Task<IEnumerable<Flight>> GetAllFlightsAsync();
+        Task<IEnumerable<Flight>> GetAvailableFlightsAsync();
 
     }
 }
