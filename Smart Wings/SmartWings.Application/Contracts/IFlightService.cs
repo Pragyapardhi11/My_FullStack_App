@@ -11,7 +11,7 @@ namespace SmartWings.Application.Contracts
     public interface IFlightService
     {
         Task<AirCraftReadDto> AddAircraftAsync(AirCraftCreateDto dto);
-        Task<AirCraftReadDto> UpdateAircraftAsync(AirCraftUpdateDto dto);
+        Task<AirCraftReadDto?> UpdateAircraftAsync(AirCraftUpdateDto dto);
         Task<bool> DeleteAircraftAsync(Guid aircraftId);
         Task<AirCraftReadDto> GetAircraftByIdAsync(Guid aircraftId);
         Task<IEnumerable<AirCraftReadDto>> GetAllAircraftsAsync();

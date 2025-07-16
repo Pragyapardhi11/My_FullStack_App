@@ -8,7 +8,7 @@ namespace SmartWings.Application.DTO
 {
     public class PaymentRequestDto
     {
-        public int BookingId { get; set; }
+        public Guid BookingId { get; set; }
         public decimal Amount { get; set; }
         public string PaymentMethod { get; set; }
     }
