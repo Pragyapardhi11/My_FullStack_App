@@ -1,10 +1,11 @@
 
 using Microsoft.EntityFrameworkCore;
 using SmartWings.Application.Contracts;
+using SmartWings.Application.Services;
 using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
-using SmartWings.Infrastructure.Repositories;
 using SmartWings.Infrastructure.DataContext;
+using SmartWings.Infrastructure.Repositories;
 
 namespace SmartWings.API
 {
@@ -30,6 +31,8 @@ namespace SmartWings.API
 
             builder.Services.AddScoped<IFlightService, FlightService>();
             builder.Services.AddScoped<IFlightRepository, FlightRepository>();
+            builder.Services.AddScoped<AdminDashboardInterface, AdminDashboardservice>();
+            builder.Services.AddScoped<IAdminDashboardContract, AdminDashboardRepository>();
 
             var app = builder.Build();
 

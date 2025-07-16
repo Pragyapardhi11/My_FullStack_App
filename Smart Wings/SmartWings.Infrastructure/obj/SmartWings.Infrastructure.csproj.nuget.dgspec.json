@@ -1,25 +1,31 @@
 {
   "format": 1,
   "restore": {
-    "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj": {}
+    "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {}
   },
   "projects": {
-    "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj": {
+    "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj",
+        "projectUniqueName": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
         "projectName": "SmartWings.Domain",
-        "projectPath": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj",
-        "packagesPath": "/Users/sohailkhan/.nuget/packages/",
-        "outputPath": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/obj/",
+        "projectPath": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
+        "outputPath": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/Users/sohailkhan/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -67,34 +73,40 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/sohailkhan/.dotnet/sdk/9.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     },
-    "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj": {
+    "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj",
+        "projectUniqueName": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
         "projectName": "SmartWings.Infrastructure",
-        "projectPath": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj",
-        "packagesPath": "/Users/sohailkhan/.nuget/packages/",
-        "outputPath": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/obj/",
+        "projectPath": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
+        "outputPath": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
+        "fallbackFolders": [
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        ],
         "configFilePaths": [
-          "/Users/sohailkhan/.nuget/NuGet/NuGet.Config"
+          "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
+          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
+          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj": {
-                "projectPath": "/Users/sohailkhan/Developer/SWP2/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj"
+              "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+                "projectPath": "D:\\COGNIZANT\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
               }
             }
           }
@@ -142,7 +154,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "/Users/sohailkhan/.dotnet/sdk/9.0.302/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
