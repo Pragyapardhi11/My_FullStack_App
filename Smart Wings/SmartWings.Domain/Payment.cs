@@ -11,10 +11,10 @@ namespace SmartWings.Domain
     public class Payment
     {
         [Key]
-        public int PaymentId { get; set; }
+        public Guid PaymentId { get; set; }
 
         [Required]
-        public int BookingId { get; set; }
+        public Guid BookingId { get; set; }
 
         [Required]
         [Column(TypeName = "decimal(10,2)")]

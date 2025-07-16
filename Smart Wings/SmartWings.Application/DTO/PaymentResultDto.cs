@@ -8,7 +8,7 @@ namespace SmartWings.Application.DTO
 {
     public class PaymentResultDto
     {
-        public int PaymentId { get; set; }
+        public Guid PaymentId { get; set; }
         public string PaymentStatus { get; set; }
         public DateTime PaymentDate { get; set; }
     }

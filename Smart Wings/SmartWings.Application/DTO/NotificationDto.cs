@@ -8,8 +8,8 @@ namespace SmartWings.Application.DTO
 {
     public class NotificationDto
     {
-        public int UserId { get; set; }
-        public int BookingId { get; set; }
+        public Guid UserId { get; set; }
+        public Guid BookingId { get; set; }
         public string Message { get; set; } = string.Empty;
     }
 }

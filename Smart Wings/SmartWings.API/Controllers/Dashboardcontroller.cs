@@ -5,14 +5,15 @@ using SmartWings.Infrastructure.Contracts;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 
-namespace casestudyproject.Controllers
+namespace SmartWings.API.Controllers
 {
-    [Route("api/[controller]")]
+    
     [ApiController]
-    public class Dashboardcontroller : ControllerBase
+    [Route("api/[controller]")]
+    public class DashboardController : ControllerBase
     {
         public readonly AdminDashboardInterface _contract;
-        public Dashboardcontroller(AdminDashboardInterface contract)
+        public DashboardController(AdminDashboardInterface contract)
         {
             _contract = contract;
         }
@@ -31,12 +32,14 @@ namespace casestudyproject.Controllers
             }
         }
        
-            [HttpGet("UserCountRevenueByAircraft")]
-            public async Task<ActionResult<IEnumerable<RevenueByFlightDto>>> GetUserCountRevenueByAircraft()
-            {
-                var result = await _contract.GetUserCountAndRevenueByAircraftModelAsync();
-                return Ok(result);
-            }
+        [HttpGet("UserCountRevenueByAircraft")]
+        public async Task<ActionResult<IEnumerable<RevenueByFlightDto>>> GetUserCountRevenueByAircraft()
+        {
+            var result = await _contract.GetUserCountAndRevenueByAircraftModelAsync();
+            return Ok(result);
+        }
+
+
         [HttpGet("UserCountByRoute")]
         public async Task<ActionResult<IEnumerable<UserCountByRouteDto>>> GetUserCountByRoute()
         {
@@ -49,7 +52,5 @@ namespace casestudyproject.Controllers
             var result = await _contract.GetUserCountByFlightNumberAndModelAsync();
             return Ok(result);
         }
-
-
     }
 }

@@ -4,7 +4,6 @@ using SmartWings.Application.Contracts;
 using SmartWings.Application.Services;
 using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
-using SmartWings.Infrastructure.DataContext;
 using SmartWings.Infrastructure.Repositories;
 
 namespace SmartWings.API
