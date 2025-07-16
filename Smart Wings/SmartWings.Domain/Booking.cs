@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -20,7 +17,7 @@ namespace SmartWings.Domain
         public Guid FlightId { get; set; }
 
         [Required, StringLength(10)]
-        public string SeatNumber { get; set; }
+        public required string SeatNumber { get; set; }
 
         [Required, StringLength(20)]
         public string Class { get; set; }
@@ -37,6 +34,6 @@ namespace SmartWings.Domain
         public Flight Flight { get; set; }
         public Payment Payment { get; set; }
 
+        public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     }
-
 }

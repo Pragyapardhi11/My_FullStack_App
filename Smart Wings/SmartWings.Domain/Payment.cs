@@ -11,23 +11,27 @@ namespace SmartWings.Domain
     public class Payment
     {
         [Key]
-        public Guid PaymentId { get; set; }
+        public int PaymentId { get; set; }
 
-        [ForeignKey("Booking")]
-        public Guid BookingId { get; set; }
+        [Required]
+        public int BookingId { get; set; }
 
+        [Required]
         [Column(TypeName = "decimal(10,2)")]
         public decimal Amount { get; set; }
 
-        [Required, StringLength(50)]
-        public string PaymentMethod { get; set; }
+        [Required]
+        [MaxLength(50)]
+        public required string PaymentMethod { get; set; }
 
-        [Required, StringLength(20)]
-        public string PaymentStatus { get; set; }
+        [Required]
+        [MaxLength(20)]
+        public required string PaymentStatus { get; set; }
 
         public DateTime PaymentDate { get; set; }
 
-        public Booking Booking { get; set; }
+        [ForeignKey("BookingId")]
+        public  Booking? Booking { get; set; }
     }
 
 }

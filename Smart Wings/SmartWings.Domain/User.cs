@@ -1,8 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
 
@@ -35,9 +32,10 @@ namespace SmartWings.Domain
         [Required]
         public bool IsActive { get; set; }
 
-        public ICollection<Booking> Bookings { get; set; }
-        public ICollection<Payment> Payments { get; set; }
+        public ICollection<Booking> Bookings { get; set; } = new List<Booking>();
 
+        public ICollection<Payment> Payments { get; set; } = new List<Payment>();
 
+        public ICollection<Notification> Notifications { get; set; } = new List<Notification>();
     }
 }

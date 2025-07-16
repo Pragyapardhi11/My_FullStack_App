@@ -8,13 +8,11 @@ using System.Threading.Tasks;
 
 namespace SmartWings.Infrastructure.DataContext
 {
-    public  class FlightDbContext : DbContext
+    public class FlightDbContext : DbContext
     {
-        public FlightDbContext(DbContextOptions<FlightDbContext> options) :base(options)
+        public FlightDbContext(DbContextOptions<FlightDbContext> options) : base(options)
         {
-            
         }
-
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -43,10 +41,19 @@ namespace SmartWings.Infrastructure.DataContext
                 .WithOne(b => b.Payment)
                 .HasForeignKey<Payment>(p => p.BookingId);
 
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.User)
+                .WithMany(u => u.Notifications)
+                .HasForeignKey(n => n.UserId);
+
+            modelBuilder.Entity<Notification>()
+                .HasOne(n => n.Booking)
+                .WithMany(b => b.Notifications)
+                .HasForeignKey(n => n.BookingId);
+
             modelBuilder.Entity<Seat>()
                 .HasIndex(s => new { s.FlightId, s.SeatNumber })
                 .IsUnique();
-
         }
 
         public DbSet<User> Users { get; set; }
@@ -55,7 +62,6 @@ namespace SmartWings.Infrastructure.DataContext
         public DbSet<Seat> Seats { get; set; }
         public DbSet<Booking> Bookings { get; set; }
         public DbSet<Payment> Payments { get; set; }
-
-
+        public DbSet<Notification> Notifications { get; set; }
     }
 }
