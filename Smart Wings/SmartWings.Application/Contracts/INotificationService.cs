@@ -4,14 +4,16 @@ using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
 using SmartWings.Application.DTO;
+using SmartWings.Domain;
 
 namespace SmartWings.Application.Contracts
 {
     public interface INotificationService
     {
-        Task CreateNotificationAsync(NotificationDto notificationDto);
-        Task<IEnumerable<NotificationDto>> GetAllNotificationsAsync();
-        Task<NotificationDto> GetNotificationByIdAsync(Guid id);
-        Task<bool> DeleteNotificationAsync(Guid id);
+        Task CreateNotificationAsync(Notification notification);
+        Task<IEnumerable<Notification>> GetAllNotificationsAsync();
+        Task<Notification> GetNotificationByIdAsync(Guid id);
+        Task DeleteNotificationAsync(Guid id);
     }
 }
+

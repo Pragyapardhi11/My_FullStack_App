@@ -67,3 +67,20 @@ D:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\
 D:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.pdb
 D:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.genruntimeconfig.cache
 D:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\ref\SmartWings.Infrastructure.dll
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Infrastructure.deps.json
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Infrastructure.runtimeconfig.json
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Infrastructure.dll
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Infrastructure.pdb
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Domain.dll
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\bin\Debug\net8.0\SmartWings.Domain.pdb
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.csproj.AssemblyReference.cache
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.AssemblyInfoInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.AssemblyInfo.cs
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWin.E157B9F9.Up2Date
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.dll
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\refint\SmartWings.Infrastructure.dll
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.pdb
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\SmartWings.Infrastructure.genruntimeconfig.cache
+C:\Users\Admin\OneDrive\Desktop\Case-Study Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Infrastructure\obj\Debug\net8.0\ref\SmartWings.Infrastructure.dll
