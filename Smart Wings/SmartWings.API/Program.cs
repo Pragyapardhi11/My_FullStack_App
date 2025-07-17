@@ -1,10 +1,9 @@
-
 using Microsoft.EntityFrameworkCore;
 using SmartWings.Application.Contracts;
+using SmartWings.Application.Services; // Services layer for Payment & Notification
 using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
 using SmartWings.Infrastructure.Repositories;
-using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.API
 {
@@ -14,26 +13,32 @@ namespace SmartWings.API
         {
             var builder = WebApplication.CreateBuilder(args);
 
-            // Add services to the container.
-
-
+            // Add services to the container
             builder.Services.AddControllers();
-            // Learn more about configuring Swagger/OpenAPI at https://aka.ms/aspnetcore/swashbuckle
             builder.Services.AddEndpointsApiExplorer();
             builder.Services.AddSwaggerGen();
 
+            // Configure database context
             builder.Services.AddDbContext<FlightDbContext>(options =>
                 options.UseSqlServer(builder.Configuration.GetConnectionString("FlightDbConnection"),
-                b => b.MigrationsAssembly("SmartWings.Infrastructure")
-                )
+                    b => b.MigrationsAssembly("SmartWings.Infrastructure"))
             );
 
+            // Flight module
             builder.Services.AddScoped<IFlightService, FlightService>();
             builder.Services.AddScoped<IFlightRepository, FlightRepository>();
 
+            // Payment module
+            builder.Services.AddScoped<IPaymentService, PaymentService>();
+            builder.Services.AddScoped<IPaymentContract, PaymentRepository>();
+
+            // Notification module
+            builder.Services.AddScoped<INotificationService, NotificationService>();
+            builder.Services.AddScoped<INotificationContract, NotificationRepository>();
+
             var app = builder.Build();
 
-            // Configure the HTTP request pipeline.
+            // Configure middleware
             if (app.Environment.IsDevelopment())
             {
                 app.UseSwagger();
@@ -41,10 +46,7 @@ namespace SmartWings.API
             }
 
             app.UseAuthorization();
-
-
             app.MapControllers();
-
             app.Run();
         }
     }

@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("SmartWings.Application")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+4f6dbb05066687def1e38864129955120e1d127b")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+93f5f67e9a44916b97d0cadda2dc1b224858889a")]
 [assembly: System.Reflection.AssemblyProductAttribute("SmartWings.Application")]
 [assembly: System.Reflection.AssemblyTitleAttribute("SmartWings.Application")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
