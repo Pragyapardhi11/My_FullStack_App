@@ -71,6 +71,8 @@ namespace SmartWings.Infrastructure.Repositories
                 .ToListAsync();
         }
 
+
+        //Doesn’t touch the database—just returns the string.
         public Task<string> GenerateReferenceAsync(Guid bookingId)
         {
             return Task.FromResult($"BK-{bookingId}-{DateTime.UtcNow:yyyyMMddHHmmss}");

@@ -28,6 +28,12 @@ namespace SmartWings.API
             // Flight module
             builder.Services.AddScoped<IFlightService, FlightService>();
             builder.Services.AddScoped<IFlightRepository, FlightRepository>();
+
+            // Booking module
+            builder.Services.AddScoped<IBookingRepository, BookingRepository>();
+            builder.Services.AddScoped<IBookingService, BookingService>();
+
+            // AdminDashBoard module
             builder.Services.AddScoped<AdminDashboardInterface, AdminDashboardservice>();
             builder.Services.AddScoped<IAdminDashboardContract, AdminDashboardRepository>();
 

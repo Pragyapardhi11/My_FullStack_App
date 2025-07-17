@@ -11,6 +11,10 @@ namespace SmartWings.Application.Contracts
     {
         Task<BookingDetailsDto> CreateBookingAsync(BookingRequestDto dto);
         Task<BookingDetailsDto> GetBookingByIdAsync(Guid bookingId);
+
+
+        //Get all bookings made by a user.
+        //Returns a list(IEnumerable) of booking DTOs.
         Task<IEnumerable<BookingDetailsDto>> GetUserBookingsAsync(Guid userId);
     }
 }

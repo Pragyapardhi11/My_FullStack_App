@@ -6,6 +6,7 @@ using System.Threading.Tasks;
 
 namespace SmartWings.Application.DTO
 {
+    //This DTO is used when a user submits a booking request.
     public class BookingRequestDto
     {
         public Guid UserId { get; set; }
@@ -14,6 +15,8 @@ namespace SmartWings.Application.DTO
         public string TravelClass { get; set; }
     }
 
+
+    //You send this DTO back to the client to display clean booking data.
     public class BookingDetailsDto
     {
         public Guid BookingId { get; set; }
