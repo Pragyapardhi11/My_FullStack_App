@@ -1,8 +1,6 @@
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
-using SmartWings.Application.Services;
 
 namespace SmartWings.API.Controllers
 {
@@ -17,14 +15,38 @@ namespace SmartWings.API.Controllers
             _paymentService = paymentService;
         }
 
-        [HttpPost("process")]
-        public async Task<IActionResult> ProcessPayment([FromBody] PaymentRequestDto request)
+        [HttpPost]
+        public async Task<ActionResult<PaymentResultDto>> CreatePayment([FromBody] PaymentRequestDto paymentRequest)
         {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
+            var result = await _paymentService.CreatePaymentAsync(paymentRequest);
+            return Ok(result);  // returns PaymentResultDto
+        }
 
-            var result = await _paymentService.ProcessPaymentAsync(request);
-            return Ok(result);
+        [HttpGet]
+        public async Task<ActionResult<IEnumerable<PaymentResultDto>>> GetAllPayments()
+        {
+            var payments = await _paymentService.GetAllPaymentsAsync();
+            return Ok(payments);
+        }
+
+        [HttpGet("{id}")]
+        public async Task<ActionResult<PaymentResultDto>> GetPaymentById(Guid id)
+        {
+            var payment = await _paymentService.GetPaymentByIdAsync(id);
+            if (payment == null)
+                return NotFound();
+
+            return Ok(payment);
+        }
+
+        [HttpDelete("{id}")]
+        public async Task<IActionResult> DeletePayment(Guid id)
+        {
+            var deleted = await _paymentService.DeletePaymentAsync(id);
+            if (!deleted)
+                return NotFound();
+
+            return Ok(new { message = "Payment deleted successfully" });
         }
     }
 }

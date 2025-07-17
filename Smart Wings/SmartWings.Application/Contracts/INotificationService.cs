@@ -9,6 +9,9 @@ namespace SmartWings.Application.Contracts
 {
     public interface INotificationService
     {
-        Task SendNotificationAsync(NotificationDto notification);
+        Task CreateNotificationAsync(NotificationDto notificationDto);
+        Task<IEnumerable<NotificationDto>> GetAllNotificationsAsync();
+        Task<NotificationDto> GetNotificationByIdAsync(Guid id);
+        Task<bool> DeleteNotificationAsync(Guid id);
     }
 }

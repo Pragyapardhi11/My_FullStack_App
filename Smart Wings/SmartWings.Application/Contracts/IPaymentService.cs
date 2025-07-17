@@ -9,6 +9,9 @@ namespace SmartWings.Application.Contracts
 {
     public interface IPaymentService
     {
-        Task<PaymentResultDto> ProcessPaymentAsync(PaymentRequestDto paymentRequest);
+        Task<PaymentResultDto> CreatePaymentAsync(PaymentRequestDto request);
+        Task<IEnumerable<PaymentResultDto>> GetAllPaymentsAsync();
+        Task<PaymentResultDto> GetPaymentByIdAsync(Guid id);
+        Task<bool> DeletePaymentAsync(Guid id);
     }
 }
