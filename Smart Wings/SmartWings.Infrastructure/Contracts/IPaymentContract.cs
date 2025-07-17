@@ -1,7 +1,5 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 using SmartWings.Domain;
 
@@ -9,6 +7,9 @@ namespace SmartWings.Infrastructure.Contracts
 {
     public interface IPaymentContract
     {
-        Task<Payment> ProcessPaymentAsync(Payment payment);
+        Task<Payment> CreatePaymentAsync(Payment payment);
+        Task<IEnumerable<Payment>> GetAllPaymentsAsync();
+        Task<Payment> GetPaymentByIdAsync(Guid id);
+        Task<bool> DeletePaymentAsync(Guid id);
     }
 }

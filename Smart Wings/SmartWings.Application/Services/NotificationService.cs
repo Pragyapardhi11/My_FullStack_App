@@ -1,32 +1,33 @@
 ﻿using System;
+using System.Collections.Generic;
 using System.Threading.Tasks;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
-using SmartWings.Infrastructure.Contracts; // ✅ Add this line to resolve the error
+using SmartWings.Infrastructure.Contracts;
 
 namespace SmartWings.Application.Services
 {
     public class NotificationService : INotificationService
     {
-        private readonly INotificationContract _repo;
+        private readonly INotificationContract _notificationRepo;
 
-        public NotificationService(INotificationContract repo)
+        public NotificationService(INotificationContract notificationRepo)
         {
-            _repo = repo;
+            _notificationRepo = notificationRepo;
         }
 
-        public async Task SendNotificationAsync(NotificationDto dto)
-        {
-            var notification = new Notification
-            {
-                UserId = dto.UserId,
-                BookingId = dto.BookingId,
-                Message = dto.Message,
-                SentAt = DateTime.UtcNow
-            };
+        public async Task CreateNotificationAsync(Notification notification)
+            => await _notificationRepo.CreateNotificationAsync(notification);
 
-            await _repo.SendNotificationAsync(notification);
-        }
+        public async Task<IEnumerable<Notification>> GetAllNotificationsAsync()
+            => await _notificationRepo.GetAllNotificationsAsync();
+
+        public async Task<Notification> GetNotificationByIdAsync(Guid id)
+            => await _notificationRepo.GetNotificationByIdAsync(id);
+
+        public async Task DeleteNotificationAsync(Guid id)
+            => await _notificationRepo.DeleteNotificationAsync(id);
     }
+
 }
