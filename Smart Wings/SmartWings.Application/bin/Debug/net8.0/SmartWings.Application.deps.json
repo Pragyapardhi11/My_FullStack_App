@@ -7,9 +7,6 @@
   "targets": {
     ".NETCoreApp,Version=v8.0": {
       "SmartWings.Application/1.0.0": {
-        "runtime": {
-          "SmartWings.Application.dll": {}
-        },
         "dependencies": {
           "SmartWings.Domain": "1.0.0",
           "SmartWings.Infrastructure": "1.0.0"

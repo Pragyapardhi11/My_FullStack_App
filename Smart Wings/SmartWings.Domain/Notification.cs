@@ -11,13 +11,13 @@ namespace SmartWings.Domain
     public class Notification
     {
         [Key]
-        public int NotificationId { get; set; }
+        public Guid NotificationId { get; set; }
 
         [Required]
-        public int UserId { get; set; }
+        public Guid UserId { get; set; }
 
         [Required]
-        public int BookingId { get; set; }
+        public Guid BookingId { get; set; }
 
         [Required, MaxLength(200)]
         public string Message { get; set; } = string.Empty;
