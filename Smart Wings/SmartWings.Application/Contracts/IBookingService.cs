@@ -10,11 +10,8 @@ namespace SmartWings.Application.Contracts
     public interface IBookingService
     {
         Task<BookingDetailsDto> CreateBookingAsync(BookingRequestDto dto);
-        Task<BookingDetailsDto> GetBookingByIdAsync(Guid bookingId);
-
-
-        //Get all bookings made by a user.
-        //Returns a list(IEnumerable) of booking DTOs.
-        Task<IEnumerable<BookingDetailsDto>> GetUserBookingsAsync(Guid userId);
+        Task<BookingDetailsDto> GetBookingDetailsAsync(string bookingReferenceId);
+        Task<bool> CancelBookingAsync(string bookingReferenceId);
+        Task<bool> RescheduleBookingAsync(string bookingReferenceId, DateTime newDate);
     }
 }

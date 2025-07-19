@@ -30,6 +30,9 @@ namespace SmartWings.Domain
         [Required, StringLength(20)]
         public string Status { get; set; }
 
+        [Required,StringLength(25)]
+        public string BookingReferenceId { get; set; }
+
         public User User { get; set; }
         public Flight Flight { get; set; }
         public Payment Payment { get; set; }
