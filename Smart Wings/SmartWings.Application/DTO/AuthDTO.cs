@@ -23,15 +23,6 @@ namespace SmartWings.Application.DTO
         public string Password { get; set; }
     }
 
-    // DTO used to display user data after login or registration
-    public class UserReadDto
-    {
-        public Guid UserId { get; set; }
-        public string FullName { get; set; }
-        public string Email { get; set; }
-        public string Role { get; set; }
-    }
-
     // DTO used to reset password
     public class ResetPasswordDto
     {
