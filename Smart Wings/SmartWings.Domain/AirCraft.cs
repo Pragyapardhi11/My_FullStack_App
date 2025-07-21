@@ -15,7 +15,7 @@ namespace SmartWings.Domain
 
         [Required]
         [StringLength(50)]
-        public string Model { get; set; }
+        public string Model { get; set; } 
 
         public int TotalSeats { get; set; }
 

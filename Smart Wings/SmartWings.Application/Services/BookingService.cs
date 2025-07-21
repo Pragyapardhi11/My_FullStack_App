@@ -32,7 +32,7 @@ namespace SmartWings.Application.Services
 
 
             //Randomly assigns a seat number
-            var seat = GenerateSeatNumber(flight.AirCraft.TotalSeats);
+            var seat = GenerateSeatNumber(dto.Class, flight.AirCraft);
 
             //Based on selected class and flight’s internal fare structure
             var fare = CalculateFare(dto.Class, flight);
@@ -94,17 +94,24 @@ namespace SmartWings.Application.Services
 
 
 
-        private string GenerateSeatNumber(int totalSeats)
+        private string GenerateSeatNumber(string travelClass, AirCraft aircraft)
         {
-            int number = new Random().Next(1, totalSeats + 1);
-            return $"S{number:D3}";
+            int maxSeats = travelClass switch
+            {
+                "Business" => aircraft.BusinessSeats,
+                _ => aircraft.EconomySeats
+            };
+
+            int number = new Random().Next(1, maxSeats + 1);
+            string prefix = travelClass.StartsWith("B") ? "B" : "E";  // Optional visual prefix
+
+            return $"{prefix}{number:D3}";  // e.g. "B023" or "E119"
         }
 
         private decimal CalculateFare(string travelClass, Flight flight) =>
             travelClass switch
             {
                 "Business" => flight.PriceBusiness,
-                //"Economy" => flight.PriceEconomy,
                 _ => flight.PriceEconomy
             };
 
