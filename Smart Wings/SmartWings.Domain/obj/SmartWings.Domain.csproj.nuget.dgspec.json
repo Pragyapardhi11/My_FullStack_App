@@ -1,32 +1,25 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {}
+    "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj": {}
   },
   "projects": {
-    "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+    "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "projectUniqueName": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj",
         "projectName": "SmartWings.Domain",
-        "projectPath": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
-        "packagesPath": "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\",
-        "outputPath": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
+        "projectPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj",
+        "packagesPath": "/Users/sohailkhan/.nuget/packages/",
+        "outputPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/obj/",
         "projectStyle": "PackageReference",
-        "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-        ],
         "configFilePaths": [
-          "C:\\Users\\Pragya Pardhi\\AppData\\Roaming\\NuGet\\NuGet.Config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-          "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+          "/Users/sohailkhan/.nuget/NuGet/NuGet.Config"
         ],
         "originalTargetFrameworks": [
           "net8.0"
         ],
         "sources": {
-          "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -74,7 +67,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
+          "runtimeIdentifierGraphPath": "/Users/sohailkhan/.dotnet/sdk/9.0.302/PortableRuntimeIdentifierGraph.json"
         }
       }
     }
