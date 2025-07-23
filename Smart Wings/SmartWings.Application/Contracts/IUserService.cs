@@ -16,6 +16,7 @@ namespace SmartWings.Application.Contracts
         Task<UserReadDto> UpdateUserAsync(UpdateUserDto dto);
         
         Task<bool> DeleteUserAsync(Guid userId);
+        Task<bool> ReactivateUserAsync(UserReactivateDto dto);
         
     }
 }

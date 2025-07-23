@@ -35,4 +35,9 @@ namespace SmartWings.Application.DTO
     {
         public Guid UserId { get; set; }
     }
+    
+    public class UserReactivateDto
+    {
+        public Guid UserId { get; set; }
+    }
 }

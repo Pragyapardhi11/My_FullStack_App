@@ -112,5 +112,16 @@ namespace SmartWings.Application.Services
             var hash = HashPassword(password);
             return hash == storedHash;
         }
+        
+        public async Task<bool> ReactivateUserAsync(UserReactivateDto dto)
+        {
+            var user = await _userRepository.GetUserByIdAsync(dto.UserId);
+            if (user == null || user.IsActive)
+                return false;
+
+            user.IsActive = true;
+            await _userRepository.UpdateUserAsync(user);
+            return true;
+        }
     }
 }

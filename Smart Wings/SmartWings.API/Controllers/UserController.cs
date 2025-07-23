@@ -60,5 +60,12 @@ namespace SmartWings.API.Controllers
             var deleted = await _userService.DeleteUserAsync(userId);
             return deleted ? NoContent() : NotFound("User not found.");
         }
+        
+        [HttpPut("reactivate")]
+        public async Task<IActionResult> ReactivateUser([FromBody] UserReactivateDto dto)
+        {
+            var success = await _userService.ReactivateUserAsync(dto);
+            return success ? Ok("User reactivated successfully.") : NotFound("User not found.");
+        }
     }
 }

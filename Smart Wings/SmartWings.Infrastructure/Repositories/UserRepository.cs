@@ -65,5 +65,15 @@ namespace SmartWings.Infrastructure.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
+        
+        public async Task<bool> ReactivateUserAsync(Guid userId)
+        {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId);
+            if (user == null || user.IsActive) return false;
+
+            user.IsActive = true;
+            await _context.SaveChangesAsync();
+            return true;
+        }
     }
 }
