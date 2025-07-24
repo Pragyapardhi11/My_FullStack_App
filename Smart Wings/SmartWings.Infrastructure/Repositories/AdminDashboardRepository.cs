@@ -12,46 +12,41 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
+
         public async Task<IEnumerable<Booking>> GetAllBookingsAsync()
         {
             return await _context.Bookings.Include(b => b.User).Include(b => b.Flight).ToListAsync();
         }
-        public async Task<IEnumerable<object>> GetRevenueByFlightAndAircraftAsync()
+
+
+        public async Task<List<Booking>> GetBookingsByDateRangeAsync(DateTime start, DateTime end)
         {
-            return await _context.Flights
-                .Select(f => new
-                {
-                    FlightNumber = f.FlightNumber,
-                    AircraftModel = f.AirCraft.Model,
-                    TotalSpend = f.Bookings.Sum(b => b.TotalAmount)
-                })
+            return await _context.Bookings
+                .Include(b => b.User)
+                .Include(b => b.Flight).ThenInclude(f => f.AirCraft)
+                .Where(b => b.BookingDate >= start && b.BookingDate <= end)
                 .ToListAsync();
         }
-
-        public async Task<IEnumerable<object>> GetUserCountByFlightNumberAndModelAsync()
+        public async Task<List<Booking>> GetBookingsByFlightNumberAsync(string flightNumber)
         {
-            return await _context.Flights
-                .GroupBy(f => new { f.FlightNumber, f.AirCraft.Model })
-                .Select(g => new
-                {
-
-                    FlightNumber = g.Key.FlightNumber,
-                    
-                    AircraftModel = g.Key.Model,
-                    UserCount = g.SelectMany(f => f.Bookings.Select(b => b.UserId)).Count()
-                })
+            return await _context.Bookings
+                .Include(b => b.User)
+                .Include(b => b.Flight)
+                .Where(b => b.Flight.FlightNumber == flightNumber)
                 .ToListAsync();
         }
-        public async Task<IEnumerable<object>> GetUserCountByRouteAsync()
+        public async Task<decimal> GetRevenueByFlightNumberAsync(string flightNumber)
         {
-            return await _context.Flights
-                .GroupBy(f => new { f.Origin, f.Destination ,f.FlightNumber})
-                .Select(g => new
-                {
-                    
-                    Route = $"{g.Key.Origin} - {g.Key.Destination}",
-                    UserCount = g.SelectMany(f => f.Bookings.Select(b => b.UserId)).Distinct().Count()
-                })
+            return await _context.Bookings
+                .Where(b => b.Flight.FlightNumber == flightNumber)
+                .SumAsync(b => b.TotalAmount);
+        }
+        public async Task<List<Booking>> GetBookingsByRouteAsync(string origin, string destination)
+        {
+            return await _context.Bookings
+                .Include(b => b.User)
+                .Include(b => b.Flight).ThenInclude(f => f.AirCraft)
+                .Where(b => b.Flight.Origin == origin && b.Flight.Destination == destination)
                 .ToListAsync();
         }
     }

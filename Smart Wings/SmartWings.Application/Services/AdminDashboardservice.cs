@@ -1,22 +1,23 @@
-﻿using SmartWings.Application.DTO;
+﻿using Microsoft.EntityFrameworkCore;
 using SmartWings.Application.Contracts;
+using SmartWings.Application.DTO;
+using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
-using Microsoft.EntityFrameworkCore;
 
 namespace SmartWings.Application.Services
 {
-    public class AdminDashboardservice: AdminDashboardInterface
+    public class AdminDashboardService: IAdminDashboardService
     {
         private readonly IAdminDashboardContract _contract;
-        public AdminDashboardservice(IAdminDashboardContract contract)
+        public AdminDashboardService(IAdminDashboardContract contract)
         {
             _contract = contract;
         }
 
-        public async Task<IEnumerable<BookingDto>> GetAllBookingsAsync()
+        public async Task<IEnumerable<DashboardBookingDto>> GetAllBookingsAsync()
         {
             var bookings = await _contract.GetAllBookingsAsync();
-            return bookings.Select(b => new BookingDto
+            return bookings.Select(b => new DashboardBookingDto
             {
                 BookingId = b.BookingId,
                 UserFullName = b.User.FullName,
@@ -27,37 +28,38 @@ namespace SmartWings.Application.Services
                 Status = b.Status
             });
         }
-        public async Task<IEnumerable<RevenueByFlightDto>> GetUserCountAndRevenueByAircraftModelAsync()
+        public async Task<List<DashBoardBookingDetailDto>> GetBookingsByDateRangeAsync(DateTime start, DateTime end)
         {
-            var data = await _contract.GetRevenueByFlightAndAircraftAsync(); 
-            return data.Select(d => new RevenueByFlightDto
-            {
-                FlightNumber = (string)d.GetType().GetProperty("FlightNumber").GetValue(d),
-                AircraftModel = (string)d.GetType().GetProperty("AircraftModel").GetValue(d),
-                TotalSpend = (decimal)d.GetType().GetProperty("TotalSpend").GetValue(d)
-            });
+            var bookings = await _contract.GetBookingsByDateRangeAsync(start, end);
+            return bookings.Select(MapToDto).ToList();
+        }
+        public async Task<List<DashBoardBookingDetailDto>> GetUsersByFlightAsync(string flightNumber)
+        {
+            var bookings = await _contract.GetBookingsByFlightNumberAsync(flightNumber);
+            return bookings.Select(MapToDto).ToList();
+        }
+        public async Task<decimal> GetRevenueByFlightAsync(string flightNumber)
+        {
+            return await _contract.GetRevenueByFlightNumberAsync(flightNumber);
+        }
+        public async Task<List<DashBoardBookingDetailDto>> GetBookingsByRouteAsync(string origin, string destination)
+        {
+            var bookings = await _contract.GetBookingsByRouteAsync(origin, destination);
+            return bookings.Select(MapToDto).ToList();
         }
 
-        public async Task<IEnumerable<UserCountByFlightDto>> GetUserCountByFlightNumberAndModelAsync()
+        private DashBoardBookingDetailDto MapToDto(Booking booking) => new()
         {
-            var data = await _contract.GetUserCountByFlightNumberAndModelAsync();
-            return data.Select(d => new UserCountByFlightDto
-            {
-                FlightNumber = (string)d.GetType().GetProperty("FlightNumber").GetValue(d),
-                AircraftModel = (string)d.GetType().GetProperty("AircraftModel").GetValue(d),
-                UserCount = (int)d.GetType().GetProperty("UserCount").GetValue(d)
-            });
-        }
+            BookingId = booking.BookingId,
+            FlightNumber = booking.Flight.FlightNumber,
+            UserName = booking.User.FullName,
+            Origin = booking.Flight.Origin,
+            Destination = booking.Flight.Destination,
+            AircraftModel = booking.Flight.AirCraft?.Model,
+            TotalAmount = booking.TotalAmount,
+            BookingDate = booking.BookingDate
+        };
 
-        public async Task<IEnumerable<UserCountByRouteDto>> GetUserCountByRouteAsync()
-        {
-            var data = await _contract.GetUserCountByRouteAsync();
-            return data.Select(d => new UserCountByRouteDto
-            {
-                Route = (string)d.GetType().GetProperty("Route").GetValue(d),
-                UserCount = (int)d.GetType().GetProperty("UserCount").GetValue(d)
-            });
-        }
 
     }
 }

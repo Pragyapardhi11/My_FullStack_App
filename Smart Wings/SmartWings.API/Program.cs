@@ -34,7 +34,7 @@ namespace SmartWings.API
             builder.Services.AddScoped<IBookingService, BookingService>();
 
             // AdminDashBoard module
-            builder.Services.AddScoped<AdminDashboardInterface, AdminDashboardservice>();
+            builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
             builder.Services.AddScoped<IAdminDashboardContract, AdminDashboardRepository>();
 
             // Payment module

@@ -12,45 +12,50 @@ namespace SmartWings.API.Controllers
     [Route("api/[controller]")]
     public class DashboardController : ControllerBase
     {
-        public readonly AdminDashboardInterface _contract;
-        public DashboardController(AdminDashboardInterface contract)
+        public readonly IAdminDashboardService _contract;
+        public DashboardController(IAdminDashboardService contract)
         {
             _contract = contract;
         }
         [HttpGet("GetAllBookings")]
-        public IActionResult Get()
+        public async Task<IActionResult> Get()
         {
-           
-            try
-            {
-                var bookings = _contract.GetAllBookingsAsync().Result;
-                return Ok(bookings);
-            }
-            catch (Exception ex)
-            {
-                return StatusCode(StatusCodes.Status500InternalServerError, $"Internal server error: {ex.Message}");
-            }
+
+
+
+            var bookings = await _contract.GetAllBookingsAsync();
+            return Ok(bookings);
+
+
+            //return StatusCode(StatusCodes.Status500InternalServerError, $"Internal server error: {ex.Message}");
+
         }
-       
-        [HttpGet("UserCountRevenueByAircraft")]
-        public async Task<ActionResult<IEnumerable<RevenueByFlightDto>>> GetUserCountRevenueByAircraft()
+        [HttpPost("by-dates")]
+        public async Task<IActionResult> GetByDateRange([FromBody] DateRangeDto dto)
         {
-            var result = await _contract.GetUserCountAndRevenueByAircraftModelAsync();
+            var result = await _contract.GetBookingsByDateRangeAsync(dto.StartDate, dto.EndDate);
+            return Ok(result);
+        }
+        [HttpPost("users-by-flight")]
+        public async Task<IActionResult> GetUsersByFlight([FromBody] FlightInputDto dto)
+        {
+            var result = await _contract.GetUsersByFlightAsync(dto.FlightNumber);
+            return Ok(result);
+        }
+        [HttpPost("revenue-by-flight")]
+        public async Task<IActionResult> GetRevenue([FromBody] FlightInputDto dto)
+        {
+            var revenue = await _contract.GetRevenueByFlightAsync(dto.FlightNumber);
+            return Ok(new { FlightNumber = dto.FlightNumber, Revenue = revenue });
+        }
+
+        [HttpPost("by-route")]
+        public async Task<IActionResult> GetByRoute([FromBody] RouteInputDto dto)
+        {
+            var result = await _contract.GetBookingsByRouteAsync(dto.Origin, dto.Destination);
             return Ok(result);
         }
 
 
-        [HttpGet("UserCountByRoute")]
-        public async Task<ActionResult<IEnumerable<UserCountByRouteDto>>> GetUserCountByRoute()
-        {
-            var result = await _contract.GetUserCountByRouteAsync();
-            return Ok(result);
-        }
-        [HttpGet("UserCountByFlight")]
-        public async Task<ActionResult<IEnumerable<UserCountByFlightDto>>> GetUserCountByFlight()
-        {
-            var result = await _contract.GetUserCountByFlightNumberAndModelAsync();
-            return Ok(result);
-        }
     }
 }
