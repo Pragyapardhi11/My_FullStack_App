@@ -46,7 +46,7 @@ namespace SmartWings.Infrastructure.Repositories
                 return null;
 
             // Update fields
-            existingUser.FullName = updatedUser.FullName;
+            existingUser.UserName = updatedUser.UserName;
             existingUser.Email = updatedUser.Email;
             existingUser.Role = updatedUser.Role;
             existingUser.PasswordHash = updatedUser.PasswordHash ?? existingUser.PasswordHash;

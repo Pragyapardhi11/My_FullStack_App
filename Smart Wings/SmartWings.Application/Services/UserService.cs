@@ -25,7 +25,7 @@ namespace SmartWings.Application.Services
             var user = new User
             {
                 UserId = Guid.NewGuid(),
-                FullName = dto.FullName,
+                UserName = dto.UserName,
                 Email = dto.Email,
                 Role = dto.Role,
                 PasswordHash = HashPassword(dto.Password),
@@ -62,7 +62,7 @@ namespace SmartWings.Application.Services
                 if (!isValid) return null;
             }
 
-            user.FullName = dto.FullName;
+            user.UserName = dto.UserName;
             user.Email = dto.Email;
 
             if (!string.IsNullOrWhiteSpace(dto.NewPassword))
@@ -91,7 +91,7 @@ namespace SmartWings.Application.Services
             return new UserReadDto
             {
                 UserId = user.UserId,
-                FullName = user.FullName,
+                UserName = user.UserName,
                 Email = user.Email,
                 Role = user.Role,
                 CreatedAt = user.CreatedAt,

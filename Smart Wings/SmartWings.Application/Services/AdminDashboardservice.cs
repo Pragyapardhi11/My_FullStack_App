@@ -20,7 +20,7 @@ namespace SmartWings.Application.Services
             return bookings.Select(b => new DashboardBookingDto
             {
                 BookingId = b.BookingId,
-                UserFullName = b.User.FullName,
+                UserFullName = b.User.UserName,
                 FlightNumber = b.Flight.FlightNumber,
                 SeatNumber = b.SeatNumber,
                 Class = b.Class,
@@ -52,7 +52,7 @@ namespace SmartWings.Application.Services
         {
             BookingId = booking.BookingId,
             FlightNumber = booking.Flight.FlightNumber,
-            UserName = booking.User.FullName,
+            UserName = booking.User.UserName,
             Origin = booking.Flight.Origin,
             Destination = booking.Flight.Destination,
             AircraftModel = booking.Flight.AirCraft?.Model,

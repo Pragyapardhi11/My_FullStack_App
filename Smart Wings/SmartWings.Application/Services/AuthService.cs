@@ -21,7 +21,7 @@ namespace SmartWings.Application.Services
             var user = new User
             {
                 UserId = Guid.NewGuid(),
-                FullName = dto.FullName,
+                UserName = dto.UserName,
                 Email = dto.Email,
                 Role = dto.Role
             };
@@ -31,7 +31,7 @@ namespace SmartWings.Application.Services
             return new UserReadDto
             {
                 UserId = createdUser.UserId,
-                FullName = createdUser.FullName,
+                UserName = createdUser.UserName,
                 Email = createdUser.Email,
                 Role = createdUser.Role
             };
@@ -45,7 +45,7 @@ namespace SmartWings.Application.Services
             return new UserReadDto
             {
                 UserId = user.UserId,
-                FullName = user.FullName,
+                UserName = user.UserName,
                 Email = user.Email,
                 Role = user.Role
             };

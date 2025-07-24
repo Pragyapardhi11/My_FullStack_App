@@ -5181,45 +5181,38 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\minik\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "/Users/sohailkhan/.nuget/packages/": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "projectUniqueName": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.API/SmartWings.API.csproj",
       "projectName": "SmartWings.API",
-      "projectPath": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
-      "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
-      "outputPath": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\obj\\",
+      "projectPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.API/SmartWings.API.csproj",
+      "packagesPath": "/Users/sohailkhan/.nuget/packages/",
+      "outputPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.API/obj/",
       "projectStyle": "PackageReference",
-      "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
-      ],
       "configFilePaths": [
-        "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
-        "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
+        "/Users/sohailkhan/.nuget/NuGet/NuGet.Config"
       ],
       "originalTargetFrameworks": [
         "net8.0"
       ],
       "sources": {
-        "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {
-              "projectPath": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj"
+            "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Application/SmartWings.Application.csproj": {
+              "projectPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Application/SmartWings.Application.csproj"
             },
-            "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
-              "projectPath": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
+            "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj": {
+              "projectPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Domain/SmartWings.Domain.csproj"
             },
-            "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
-              "projectPath": "D:\\clone2\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj"
+            "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj": {
+              "projectPath": "/Users/sohailkhan/Developer/SWP3/flight-booking-app_ttp1adda2510_team-2/Smart Wings/SmartWings.Infrastructure/SmartWings.Infrastructure.csproj"
             }
           }
         }
@@ -5270,7 +5263,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "/Users/sohailkhan/.dotnet/sdk/9.0.302/PortableRuntimeIdentifierGraph.json"
       }
     }
   }
