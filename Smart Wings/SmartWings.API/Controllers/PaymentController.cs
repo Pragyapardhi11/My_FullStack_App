@@ -5,7 +5,7 @@ using SmartWings.Application.DTO;
 namespace SmartWings.API.Controllers
 {
     [ApiController]
-    [Route("api/[controller]")]
+    [Route("api/payments")]
     public class PaymentController : ControllerBase
     {
         private readonly IPaymentService _paymentService;
@@ -16,10 +16,11 @@ namespace SmartWings.API.Controllers
         }
 
         [HttpPost]
-        public async Task<ActionResult<PaymentResultDto>> CreatePayment([FromBody] PaymentRequestDto paymentRequest)
+        public async Task<ActionResult<PaymentResultDto>> CreatePayment([FromBody] PaymentRequestDto dto)
         {
-            var result = await _paymentService.CreatePaymentAsync(paymentRequest);
-            return Ok(result);  // returns PaymentResultDto
+            var result = await _paymentService.CreatePaymentAsync(dto);
+            if (result == null) return NotFound("Booking not found for the provided BookingId.");
+            return CreatedAtAction(nameof(GetPaymentById), new { paymentId = result.PaymentId }, result);
         }
 
         [HttpGet]
@@ -29,24 +30,20 @@ namespace SmartWings.API.Controllers
             return Ok(payments);
         }
 
-        [HttpGet("{id}")]
-        public async Task<ActionResult<PaymentResultDto>> GetPaymentById(Guid id)
+        [HttpGet("{paymentId}")]
+        public async Task<ActionResult<PaymentResultDto>> GetPaymentById(Guid paymentId)
         {
-            var payment = await _paymentService.GetPaymentByIdAsync(id);
-            if (payment == null)
-                return NotFound();
-
-            return Ok(payment);
+            var result = await _paymentService.GetPaymentByIdAsync(paymentId);
+            if (result == null) return NotFound();
+            return Ok(result);
         }
 
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> DeletePayment(Guid id)
+        [HttpDelete("{paymentId}")]
+        public async Task<IActionResult> DeletePayment(Guid paymentId)
         {
-            var deleted = await _paymentService.DeletePaymentAsync(id);
-            if (!deleted)
-                return NotFound();
-
-            return Ok(new { message = "Payment deleted successfully" });
+            var deleted = await _paymentService.DeletePaymentAsync(paymentId);
+            if (!deleted) return NotFound();
+            return NoContent();
         }
     }
 }

@@ -870,3 +870,14 @@ D:\clone2\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\
 D:\clone2\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWin.E541FAD1.Up2Date
 D:\clone2\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.genruntimeconfig.cache
 D:\clone2\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\ref\SmartWings.API.dll
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.csproj.AssemblyReference.cache
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\rpswa.dswa.cache.json
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.GeneratedMSBuildEditorConfig.editorconfig
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.AssemblyInfoInputs.cache
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.AssemblyInfo.cs
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.csproj.CoreCompileInputs.cache
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.MvcApplicationPartsAssemblyInfo.cs
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.MvcApplicationPartsAssemblyInfo.cache
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.dll
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\refint\SmartWings.API.dll
+D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.pdb

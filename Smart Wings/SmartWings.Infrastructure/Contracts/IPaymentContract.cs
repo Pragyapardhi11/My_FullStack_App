@@ -1,15 +1,15 @@
-﻿using System;
+﻿using SmartWings.Domain;
+using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
-using SmartWings.Domain;
 
 namespace SmartWings.Infrastructure.Contracts
 {
-    public interface IPaymentContract
+    public interface IPaymentRepository
     {
-        Task<Payment> CreatePaymentAsync(Payment payment);
+        Task<Payment> AddPaymentAsync(Payment payment);
         Task<IEnumerable<Payment>> GetAllPaymentsAsync();
-        Task<Payment> GetPaymentByIdAsync(Guid id);
-        Task<bool> DeletePaymentAsync(Guid id);
+        Task<Payment> GetPaymentByIdAsync(Guid paymentId);
+        Task<bool> DeletePaymentAsync(Guid paymentId);
     }
 }

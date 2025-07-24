@@ -1,14 +1,11 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
-using SmartWings.Infrastructure.DataContext; // Make sure this points to where your FlightDbContext exists
+using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Repositories
 {
-    public class NotificationRepository : INotificationContract
+    public class NotificationRepository : INotificationRepository
     {
         private readonly FlightDbContext _context;
 
@@ -17,26 +14,29 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        // Implements: CreateNotificationAsync
-        public async Task CreateNotificationAsync(Notification notification)
+        public async Task<Notification> CreateNotificationAsync(Notification notification)
         {
             _context.Notifications.Add(notification);
             await _context.SaveChangesAsync();
+            return notification;
         }
 
-        // Implements: GetAllNotificationsAsync
         public async Task<IEnumerable<Notification>> GetAllNotificationsAsync()
         {
-            return await _context.Notifications.ToListAsync();
+            return await _context.Notifications
+                                 .Include(n => n.User)
+                                 .Include(n => n.Booking)
+                                 .ToListAsync();
         }
 
-        // Implements: GetNotificationByIdAsync
-        public async Task<Notification> GetNotificationByIdAsync(Guid id)
+        public async Task<Notification?> GetNotificationByIdAsync(Guid id)
         {
-            return await _context.Notifications.FindAsync(id);
+            return await _context.Notifications
+                                 .Include(n => n.User)
+                                 .Include(n => n.Booking)
+                                 .FirstOrDefaultAsync(n => n.NotificationId == id);
         }
 
-        // Implements: DeleteNotificationAsync
         public async Task<bool> DeleteNotificationAsync(Guid id)
         {
             var notification = await _context.Notifications.FindAsync(id);

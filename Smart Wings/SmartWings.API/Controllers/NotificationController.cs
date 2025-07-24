@@ -1,11 +1,6 @@
-using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using SmartWings.Application.Contracts;
-using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
-using SmartWings.Domain;
 
 namespace SmartWings.API.Controllers
 {
@@ -21,32 +16,40 @@ namespace SmartWings.API.Controllers
         }
 
         [HttpPost]
-        public async Task<IActionResult> Create(Notification notification)
+        public async Task<IActionResult> Create([FromBody] NotificationCreateDto dto)
         {
-            await _notificationService.CreateNotificationAsync(notification);
-            return Ok("Notification created.");
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
+
+            var result = await _notificationService.CreateNotificationAsync(dto);
+            return Ok(result); // returns NotificationReadDto
         }
 
         [HttpGet]
         public async Task<IActionResult> GetAll()
         {
             var notifications = await _notificationService.GetAllNotificationsAsync();
-            return Ok(notifications);
+            return Ok(notifications); // List of NotificationReadDto
         }
 
         [HttpGet("{id}")]
         public async Task<IActionResult> GetById(Guid id)
         {
             var notification = await _notificationService.GetNotificationByIdAsync(id);
-            return notification != null ? Ok(notification) : NotFound();
+            if (notification == null)
+                return NotFound();
+
+            return Ok(notification); // Single NotificationReadDto
         }
 
         [HttpDelete("{id}")]
         public async Task<IActionResult> Delete(Guid id)
         {
-            await _notificationService.DeleteNotificationAsync(id);
-            return Ok("Deleted.");
+            var success = await _notificationService.DeleteNotificationAsync(id);
+            if (!success)
+                return NotFound();
+
+            return Ok("Notification deleted.");
         }
     }
-
 }

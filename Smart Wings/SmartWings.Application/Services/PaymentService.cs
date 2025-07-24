@@ -1,71 +1,84 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
-using SmartWings.Application.Contracts;
+﻿using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.Repositories;
 
 namespace SmartWings.Application.Services
 {
     public class PaymentService : IPaymentService
     {
-        private readonly IPaymentContract _paymentRepo;
+        private readonly IPaymentRepository _paymentRepository;
+        private readonly IBookingRepository _bookingRepository;
 
-        public PaymentService(IPaymentContract paymentRepo)
+        public PaymentService(IPaymentRepository paymentRepository, IBookingRepository bookingRepository)
         {
-            _paymentRepo = paymentRepo;
+            _paymentRepository = paymentRepository;
+            _bookingRepository = bookingRepository;
         }
 
-        public async Task<PaymentResultDto> CreatePaymentAsync(PaymentRequestDto requestDto)
+        public async Task<PaymentResultDto> CreatePaymentAsync(PaymentRequestDto dto)
         {
+            var booking = await _bookingRepository.GetBookingDetailsAsync(dto.BookingId);
+            if (booking == null)
+                return null;
+
             var payment = new Payment
             {
-                BookingId = requestDto.BookingId,
-                Amount = requestDto.Amount,
-                PaymentMethod = requestDto.PaymentMethod,
-                PaymentStatus = "Success", // Default value
-                PaymentDate = DateTime.UtcNow
+                PaymentId = Guid.NewGuid(),
+                BookingId = dto.BookingId,
+                Amount = dto.Amount,
+                PaymentMethod = dto.PaymentMethod,
+                PaymentDate = DateTime.UtcNow,
+                Status = "Completed"
             };
 
-            var created = await _paymentRepo.CreatePaymentAsync(payment);
+            var savedPayment = await _paymentRepository.AddPaymentAsync(payment);
 
             return new PaymentResultDto
             {
-                PaymentId = created.PaymentId,
-                PaymentStatus = created.PaymentStatus,
-                PaymentDate = created.PaymentDate
+                PaymentId = savedPayment.PaymentId,
+                BookingId = savedPayment.BookingId,
+                Amount = savedPayment.Amount,
+                PaymentMethod = savedPayment.PaymentMethod,
+                PaymentDate = savedPayment.PaymentDate,
+                Status = savedPayment.Status
             };
         }
 
         public async Task<IEnumerable<PaymentResultDto>> GetAllPaymentsAsync()
         {
-            var payments = await _paymentRepo.GetAllPaymentsAsync();
+            var payments = await _paymentRepository.GetAllPaymentsAsync();
             return payments.Select(p => new PaymentResultDto
             {
                 PaymentId = p.PaymentId,
-                PaymentStatus = p.PaymentStatus,
-                PaymentDate = p.PaymentDate
+                BookingId = p.BookingId,
+                Amount = p.Amount,
+                PaymentMethod = p.PaymentMethod,
+                PaymentDate = p.PaymentDate,
+                Status = p.Status
             });
         }
 
-        public async Task<PaymentResultDto> GetPaymentByIdAsync(Guid id)
+        public async Task<PaymentResultDto> GetPaymentByIdAsync(Guid paymentId)
         {
-            var payment = await _paymentRepo.GetPaymentByIdAsync(id);
+            var payment = await _paymentRepository.GetPaymentByIdAsync(paymentId);
             if (payment == null) return null;
 
             return new PaymentResultDto
             {
                 PaymentId = payment.PaymentId,
-                PaymentStatus = payment.PaymentStatus,
-                PaymentDate = payment.PaymentDate
+                BookingId = payment.BookingId,
+                Amount = payment.Amount,
+                PaymentMethod = payment.PaymentMethod,
+                PaymentDate = payment.PaymentDate,
+                Status = payment.Status
             };
         }
 
-        public async Task<bool> DeletePaymentAsync(Guid id)
+        public async Task<bool> DeletePaymentAsync(Guid paymentId)
         {
-            return await _paymentRepo.DeletePaymentAsync(id);
+            return await _paymentRepository.DeletePaymentAsync(paymentId);
         }
     }
 }

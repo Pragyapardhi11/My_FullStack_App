@@ -7,6 +7,16 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="DTO\NotificationDto.cs" />
+    <Compile Remove="DTO\PaymentRequestDto.cs" />
+    <Compile Remove="DTO\PaymentResultDto.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Remove="DTO\NotificationDTOcs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SmartWings.Domain\SmartWings.Domain.csproj" />
     <ProjectReference Include="..\SmartWings.Infrastructure\SmartWings.Infrastructure.csproj" />
   </ItemGroup>

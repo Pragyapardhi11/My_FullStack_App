@@ -1,10 +1,6 @@
 ﻿using System;
-using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
 using System.ComponentModel.DataAnnotations.Schema;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartWings.Domain
 {
@@ -13,21 +9,21 @@ namespace SmartWings.Domain
         [Key]
         public Guid NotificationId { get; set; }
 
-        [Required]
+        [ForeignKey("User")]
         public Guid UserId { get; set; }
 
-        [Required]
+        [ForeignKey("Booking")]
         public Guid BookingId { get; set; }
 
-        [Required, MaxLength(200)]
-        public string Message { get; set; } = string.Empty;
+        [Required]
+        public required string Message { get; set; }
 
-        public DateTime SentAt { get; set; } = DateTime.UtcNow;
+        public DateTime CreatedAt { get; set; }
 
-        [ForeignKey("UserId")]
-        public User? User { get; set; }
+        public bool IsRead { get; set; }
 
-        [ForeignKey("BookingId")]
-        public Booking? Booking { get; set; }
+        public virtual User? User { get; set; }
+        public virtual Booking? Booking { get; set; }
+
     }
 }

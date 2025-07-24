@@ -9,7 +9,7 @@ using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Repositories
 {
-    public class PaymentRepository : IPaymentContract
+    public class PaymentRepository : IPaymentRepository
     {
         private readonly FlightDbContext _context;
 
@@ -18,7 +18,7 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<Payment> CreatePaymentAsync(Payment payment)
+        public async Task<Payment> AddPaymentAsync(Payment payment)
         {
             _context.Payments.Add(payment);
             await _context.SaveChangesAsync();
@@ -27,18 +27,27 @@ namespace SmartWings.Infrastructure.Repositories
 
         public async Task<IEnumerable<Payment>> GetAllPaymentsAsync()
         {
-            return await _context.Payments.ToListAsync();
+            return await _context.Payments
+                                 .Include(p => p.Booking)
+                                     .ThenInclude(b => b.Flight)
+                                 .Include(p => p.Booking.User)
+                                 .ToListAsync();
         }
 
-        public async Task<Payment> GetPaymentByIdAsync(Guid id)
+        public async Task<Payment> GetPaymentByIdAsync(Guid paymentId)
         {
-            return await _context.Payments.FindAsync(id);
+            return await _context.Payments
+                                 .Include(p => p.Booking)
+                                     .ThenInclude(b => b.Flight)
+                                 .Include(p => p.Booking.User)
+                                 .FirstOrDefaultAsync(p => p.PaymentId == paymentId);
         }
 
-        public async Task<bool> DeletePaymentAsync(Guid id)
+        public async Task<bool> DeletePaymentAsync(Guid paymentId)
         {
-            var payment = await _context.Payments.FindAsync(id);
-            if (payment == null) return false;
+            var payment = await _context.Payments.FindAsync(paymentId);
+            if (payment == null)
+                return false;
 
             _context.Payments.Remove(payment);
             await _context.SaveChangesAsync();

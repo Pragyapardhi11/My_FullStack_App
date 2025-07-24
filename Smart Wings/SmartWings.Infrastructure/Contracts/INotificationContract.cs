@@ -1,15 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using SmartWings.Domain;
+﻿using SmartWings.Domain;
 
 namespace SmartWings.Infrastructure.Contracts
 {
-    public interface INotificationContract
+    public interface INotificationRepository
     {
-        Task CreateNotificationAsync(Notification notification);
+        Task<Notification> CreateNotificationAsync(Notification notification);
         Task<IEnumerable<Notification>> GetAllNotificationsAsync();
-        Task<Notification> GetNotificationByIdAsync(Guid id);
+        Task<Notification?> GetNotificationByIdAsync(Guid id);
         Task<bool> DeleteNotificationAsync(Guid id);
     }
 }

@@ -1,33 +1,66 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Threading.Tasks;
-using SmartWings.Application.Contracts;
+﻿using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.Repositories;
 
 namespace SmartWings.Application.Services
 {
     public class NotificationService : INotificationService
     {
-        private readonly INotificationContract _notificationRepo;
+        private readonly INotificationRepository _notificationRepository;
+        private readonly IBookingRepository _bookingRepository;
 
-        public NotificationService(INotificationContract notificationRepo)
+        public NotificationService(INotificationRepository notificationRepository, IBookingRepository bookingRepository)
         {
-            _notificationRepo = notificationRepo;
+            _notificationRepository = notificationRepository;
+            _bookingRepository = bookingRepository;
         }
 
-        public async Task CreateNotificationAsync(Notification notification)
-            => await _notificationRepo.CreateNotificationAsync(notification);
+        public async Task<NotificationReadDto> CreateNotificationAsync(NotificationCreateDto dto)
+        {
+            var notification = new Notification
+            {
+                NotificationId = Guid.NewGuid(),
+                BookingId = dto.BookingId,
+                UserId = dto.UserId,
+                Message = dto.Message,
+                CreatedAt = DateTime.UtcNow,
+                IsRead = false
+            };
 
-        public async Task<IEnumerable<Notification>> GetAllNotificationsAsync()
-            => await _notificationRepo.GetAllNotificationsAsync();
+            var saved = await _notificationRepository.CreateNotificationAsync(notification);
+            return MapToReadDto(saved);
+        }
 
-        public async Task<Notification> GetNotificationByIdAsync(Guid id)
-            => await _notificationRepo.GetNotificationByIdAsync(id);
+        public async Task<IEnumerable<NotificationReadDto>> GetAllNotificationsAsync()
+        {
+            var notifications = await _notificationRepository.GetAllNotificationsAsync();
+            return notifications.Select(MapToReadDto);
+        }
 
-        public async Task DeleteNotificationAsync(Guid id)
-            => await _notificationRepo.DeleteNotificationAsync(id);
+        public async Task<NotificationReadDto?> GetNotificationByIdAsync(Guid id)
+        {
+            var notification = await _notificationRepository.GetNotificationByIdAsync(id);
+            return notification == null ? null : MapToReadDto(notification);
+        }
+
+        public async Task<bool> DeleteNotificationAsync(Guid id)
+        {
+            return await _notificationRepository.DeleteNotificationAsync(id);
+        }
+
+        private NotificationReadDto MapToReadDto(Notification notification)
+        {
+            return new NotificationReadDto
+            {
+                NotificationId = notification.NotificationId,
+                BookingId = notification.BookingId,
+                UserId = notification.UserId,
+                Message = notification.Message,
+                CreatedAt = notification.CreatedAt,
+                IsRead = notification.IsRead
+            };
+        }
     }
-
 }

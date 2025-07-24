@@ -16,5 +16,6 @@ namespace SmartWings.Infrastructure.Contracts
         Task<Booking> GetBookingByReferenceIdAsync(string referenceId);
         Task<bool> CancelBookingAsync(string referenceId);
         Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate);
+
     }
 }
