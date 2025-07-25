@@ -90,3 +90,16 @@ D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWin
 D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
 D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
 D:\CaseStudy-Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.deps.json
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.runtimeconfig.json
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.dll
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.pdb
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfoInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfo.cs
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.csproj.CoreCompileInputs.cache
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.dll
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\refint\SmartWings.Domain.dll
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
+C:\Users\Admin\OneDrive\Desktop\Project\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll

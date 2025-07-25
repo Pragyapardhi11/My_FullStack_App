@@ -1,29 +1,26 @@
 ﻿using System;
 using System.ComponentModel.DataAnnotations;
-using System.ComponentModel.DataAnnotations.Schema;
 
 namespace SmartWings.Domain
 {
     public class Notification
     {
         [Key]
-        public Guid NotificationId { get; set; }
-
-        [ForeignKey("User")]
-        public Guid UserId { get; set; }
-
-        [ForeignKey("Booking")]
-        public Guid BookingId { get; set; }
+        public Guid Id { get; set; } = Guid.NewGuid();
 
         [Required]
-        public required string Message { get; set; }
+        public Guid UserId { get; set; }
 
-        public DateTime CreatedAt { get; set; }
+        public Guid BookingId { get; set; }
 
-        public bool IsRead { get; set; }
+        [Required, MaxLength(100)]
+        public string Message { get; set; }
 
-        public virtual User? User { get; set; }
-        public virtual Booking? Booking { get; set; }
+        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
 
+        public bool IsRead { get; set; } = false;
+
+        public User? User { get; set; }
+        public Booking? Booking { get; set; }
     }
 }

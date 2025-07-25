@@ -1,11 +1,14 @@
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
+using SmartWings.Application.DTOs;
+using SmartWings.Application.Interfaces;
 
 namespace SmartWings.API.Controllers
 {
     [ApiController]
-    [Route("api/payments")]
+    [Route("api/[controller]")]
     public class PaymentController : ControllerBase
     {
         private readonly IPaymentService _paymentService;
@@ -15,35 +18,23 @@ namespace SmartWings.API.Controllers
             _paymentService = paymentService;
         }
 
-        [HttpPost]
-        public async Task<ActionResult<PaymentResultDto>> CreatePayment([FromBody] PaymentRequestDto dto)
+        [HttpPost("upi")]
+        public async Task<IActionResult> ProcessUpiPayment([FromBody] PaymentRequestDto dto)
         {
-            var result = await _paymentService.CreatePaymentAsync(dto);
-            if (result == null) return NotFound("Booking not found for the provided BookingId.");
-            return CreatedAtAction(nameof(GetPaymentById), new { paymentId = result.PaymentId }, result);
-        }
+            if (!ModelState.IsValid)
+                return BadRequest(ModelState);
 
-        [HttpGet]
-        public async Task<ActionResult<IEnumerable<PaymentResultDto>>> GetAllPayments()
-        {
-            var payments = await _paymentService.GetAllPaymentsAsync();
-            return Ok(payments);
-        }
+            // Updated to use the correct method from IPaymentService
+            var isSuccess = await _paymentService.ProcessPaymentAsync(dto.BookingId, dto.UpiId);
 
-        [HttpGet("{paymentId}")]
-        public async Task<ActionResult<PaymentResultDto>> GetPaymentById(Guid paymentId)
-        {
-            var result = await _paymentService.GetPaymentByIdAsync(paymentId);
-            if (result == null) return NotFound();
-            return Ok(result);
-        }
+            if (!isSuccess)
+                return BadRequest(new { message = "UPI Payment Failed. Invalid UPI ID." });
 
-        [HttpDelete("{paymentId}")]
-        public async Task<IActionResult> DeletePayment(Guid paymentId)
-        {
-            var deleted = await _paymentService.DeletePaymentAsync(paymentId);
-            if (!deleted) return NotFound();
-            return NoContent();
+            return Ok(new
+            {
+                message = "Payment completed and saved!",
+                data = dto
+            });
         }
     }
 }

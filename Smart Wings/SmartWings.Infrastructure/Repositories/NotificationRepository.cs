@@ -1,6 +1,10 @@
-﻿using Microsoft.EntityFrameworkCore;
+﻿using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 using SmartWings.Domain;
-using SmartWings.Infrastructure.Contracts;
+using SmartWings.Domain.Interfaces;
 using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Repositories
@@ -14,38 +18,18 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<Notification> CreateNotificationAsync(Notification notification)
+        public async Task AddAsync(Notification notification)
         {
-            _context.Notifications.Add(notification);
+            await _context.Notifications.AddAsync(notification);
             await _context.SaveChangesAsync();
-            return notification;
         }
 
-        public async Task<IEnumerable<Notification>> GetAllNotificationsAsync()
+        public async Task<IEnumerable<Notification>> GetUserNotificationsAsync(Guid userId)
         {
             return await _context.Notifications
-                                 .Include(n => n.User)
-                                 .Include(n => n.Booking)
-                                 .ToListAsync();
-        }
-
-        public async Task<Notification?> GetNotificationByIdAsync(Guid id)
-        {
-            return await _context.Notifications
-                                 .Include(n => n.User)
-                                 .Include(n => n.Booking)
-                                 .FirstOrDefaultAsync(n => n.NotificationId == id);
-        }
-
-        public async Task<bool> DeleteNotificationAsync(Guid id)
-        {
-            var notification = await _context.Notifications.FindAsync(id);
-            if (notification == null)
-                return false;
-
-            _context.Notifications.Remove(notification);
-            await _context.SaveChangesAsync();
-            return true;
+                .Where(n => n.UserId == userId)
+                .OrderByDescending(n => n.CreatedAt)
+                .ToListAsync();
         }
     }
 }

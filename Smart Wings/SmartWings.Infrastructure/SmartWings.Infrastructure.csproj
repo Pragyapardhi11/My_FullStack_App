@@ -7,6 +7,10 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <Compile Remove="Contracts\INotificationContract.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
     <ProjectReference Include="..\SmartWings.Domain\SmartWings.Domain.csproj" />
   </ItemGroup>
 

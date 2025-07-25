@@ -824,7 +824,7 @@
         }
       }
     },
-    "/api/Notification": {
+    "/api/Notification/send": {
       "post": {
         "tags": [
           "Notification"
@@ -833,17 +833,17 @@
           "content": {
             "application/json": {
               "schema": {
-                "$ref": "#/components/schemas/Notification"
+                "$ref": "#/components/schemas/NotificationDto"
               }
             },
             "text/json": {
               "schema": {
-                "$ref": "#/components/schemas/Notification"
+                "$ref": "#/components/schemas/NotificationDto"
               }
             },
             "application/*+json": {
               "schema": {
-                "$ref": "#/components/schemas/Notification"
+                "$ref": "#/components/schemas/NotificationDto"
               }
             }
           }
@@ -853,63 +853,9 @@
             "description": "OK"
           }
         }
-      },
-      "get": {
-        "tags": [
-          "Notification"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
       }
     },
-    "/api/Notification/{id}": {
-      "get": {
-        "tags": [
-          "Notification"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Notification"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK"
-          }
-        }
-      }
-    },
-    "/api/Payment": {
+    "/api/Payment/upi": {
       "post": {
         "tags": [
           "Payment"
@@ -933,120 +879,6 @@
             }
           }
         },
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              }
-            }
-          }
-        }
-      },
-      "get": {
-        "tags": [
-          "Payment"
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PaymentResultDto"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PaymentResultDto"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/PaymentResultDto"
-                  }
-                }
-              }
-            }
-          }
-        }
-      }
-    },
-    "/api/Payment/{id}": {
-      "get": {
-        "tags": [
-          "Payment"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/PaymentResultDto"
-                }
-              }
-            }
-          }
-        }
-      },
-      "delete": {
-        "tags": [
-          "Payment"
-        ],
-        "parameters": [
-          {
-            "name": "id",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
-            }
-          }
-        ],
         "responses": {
           "200": {
             "description": "OK"
@@ -1213,43 +1045,6 @@
   },
   "components": {
     "schemas": {
-      "AirCraft": {
-        "required": [
-          "model"
-        ],
-        "type": "object",
-        "properties": {
-          "airCraftId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "model": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string"
-          },
-          "totalSeats": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "economySeats": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "businessSeats": {
-            "type": "integer",
-            "format": "int32"
-          },
-          "flights": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Flight"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "AirCraftCreateDto": {
         "type": "object",
         "properties": {
@@ -1324,74 +1119,6 @@
         },
         "additionalProperties": false
       },
-      "Booking": {
-        "required": [
-          "bookingReferenceId",
-          "class",
-          "seatNumber",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "bookingId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "flightId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "seatNumber": {
-            "maxLength": 10,
-            "minLength": 0,
-            "type": "string"
-          },
-          "class": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string"
-          },
-          "bookingDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "totalAmount": {
-            "type": "number",
-            "format": "double"
-          },
-          "status": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string"
-          },
-          "bookingReferenceId": {
-            "maxLength": 25,
-            "minLength": 0,
-            "type": "string"
-          },
-          "user": {
-            "$ref": "#/components/schemas/User"
-          },
-          "flight": {
-            "$ref": "#/components/schemas/Flight"
-          },
-          "payment": {
-            "$ref": "#/components/schemas/Payment"
-          },
-          "notifications": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Notification"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "BookingRequestDto": {
         "type": "object",
         "properties": {
@@ -1420,79 +1147,6 @@
           "endDate": {
             "type": "string",
             "format": "date-time"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Flight": {
-        "required": [
-          "destination",
-          "flightNumber",
-          "origin",
-          "status"
-        ],
-        "type": "object",
-        "properties": {
-          "flightId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "flightNumber": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string"
-          },
-          "origin": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "destination": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "departureTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "arrivalTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "aircraftId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "status": {
-            "maxLength": 20,
-            "minLength": 0,
-            "type": "string"
-          },
-          "priceEconomy": {
-            "type": "number",
-            "format": "double"
-          },
-          "priceBusiness": {
-            "type": "number",
-            "format": "double"
-          },
-          "airCraft": {
-            "$ref": "#/components/schemas/AirCraft"
-          },
-          "seats": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Seat"
-            },
-            "nullable": true
-          },
-          "bookings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Booking"
-            },
-            "nullable": true
           }
         },
         "additionalProperties": false
@@ -1641,15 +1295,10 @@
         },
         "additionalProperties": false
       },
-      "Notification": {
-        "required": [
-          "bookingId",
-          "message",
-          "userId"
-        ],
+      "NotificationDto": {
         "type": "object",
         "properties": {
-          "notificationId": {
+          "bookingId": {
             "type": "string",
             "format": "uuid"
           },
@@ -1657,65 +1306,24 @@
             "type": "string",
             "format": "uuid"
           },
-          "bookingId": {
-            "type": "string",
-            "format": "uuid"
-          },
           "message": {
-            "maxLength": 200,
-            "minLength": 1,
-            "type": "string"
-          },
-          "sentAt": {
             "type": "string",
-            "format": "date-time"
+            "nullable": true
           },
-          "user": {
-            "$ref": "#/components/schemas/User"
+          "email": {
+            "type": "string",
+            "nullable": true
           },
-          "booking": {
-            "$ref": "#/components/schemas/Booking"
-          }
-        },
-        "additionalProperties": false
-      },
-      "Payment": {
-        "required": [
-          "amount",
-          "bookingId",
-          "paymentMethod",
-          "paymentStatus"
-        ],
-        "type": "object",
-        "properties": {
-          "paymentId": {
+          "notificationId": {
             "type": "string",
             "format": "uuid"
           },
-          "bookingId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "amount": {
-            "type": "number",
-            "format": "double"
-          },
-          "paymentMethod": {
-            "maxLength": 50,
-            "minLength": 1,
-            "type": "string"
-          },
-          "paymentStatus": {
-            "maxLength": 20,
-            "minLength": 1,
-            "type": "string"
-          },
-          "paymentDate": {
+          "createdAt": {
             "type": "string",
             "format": "date-time"
           },
-          "booking": {
-            "$ref": "#/components/schemas/Booking"
+          "isRead": {
+            "type": "boolean"
           }
         },
         "additionalProperties": false
@@ -1727,31 +1335,17 @@
             "type": "string",
             "format": "uuid"
           },
-          "amount": {
-            "type": "number",
-            "format": "double"
-          },
-          "paymentMethod": {
-            "type": "string",
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "PaymentResultDto": {
-        "type": "object",
-        "properties": {
-          "paymentId": {
+          "userId": {
             "type": "string",
             "format": "uuid"
           },
-          "paymentStatus": {
+          "upiId": {
             "type": "string",
             "nullable": true
           },
-          "paymentDate": {
-            "type": "string",
-            "format": "date-time"
+          "amount": {
+            "type": "number",
+            "format": "double"
           }
         },
         "additionalProperties": false
@@ -1784,40 +1378,6 @@
         },
         "additionalProperties": false
       },
-      "Seat": {
-        "required": [
-          "class",
-          "seatNumber"
-        ],
-        "type": "object",
-        "properties": {
-          "seatId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "flightId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "seatNumber": {
-            "maxLength": 10,
-            "minLength": 0,
-            "type": "string"
-          },
-          "class": {
-            "maxLength": 10,
-            "minLength": 0,
-            "type": "string"
-          },
-          "isBooked": {
-            "type": "boolean"
-          },
-          "flight": {
-            "$ref": "#/components/schemas/Flight"
-          }
-        },
-        "additionalProperties": false
-      },
       "UpdateUserDto": {
         "type": "object",
         "properties": {
@@ -1825,7 +1385,7 @@
             "type": "string",
             "format": "uuid"
           },
-          "fullName": {
+          "userName": {
             "type": "string",
             "nullable": true
           },
@@ -1844,76 +1404,10 @@
         },
         "additionalProperties": false
       },
-      "User": {
-        "required": [
-          "createdAt",
-          "email",
-          "fullName",
-          "isActive",
-          "passwordHash",
-          "role"
-        ],
-        "type": "object",
-        "properties": {
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "fullName": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "email": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "passwordHash": {
-            "maxLength": 100,
-            "minLength": 0,
-            "type": "string"
-          },
-          "role": {
-            "maxLength": 50,
-            "minLength": 0,
-            "type": "string"
-          },
-          "createdAt": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "isActive": {
-            "type": "boolean"
-          },
-          "bookings": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Booking"
-            },
-            "nullable": true
-          },
-          "payments": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Payment"
-            },
-            "nullable": true
-          },
-          "notifications": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/Notification"
-            },
-            "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
       "UserCreateDto": {
         "type": "object",
         "properties": {
-          "fullName": {
+          "userName": {
             "type": "string",
             "nullable": true
           },
@@ -1969,7 +1463,7 @@
       "UserRegisterDto": {
         "type": "object",
         "properties": {
-          "fullName": {
+          "userName": {
             "type": "string",
             "nullable": true
           },

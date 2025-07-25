@@ -24,7 +24,7 @@ namespace SmartWings.Application.Services
                 FlightNumber = b.Flight.FlightNumber,
                 SeatNumber = b.SeatNumber,
                 Class = b.Class,
-                TotalAmount = b.Payment?.Amount ?? 0,
+                TotalAmount = b.Payment?.Booking?.TotalAmount ?? 0, // Fixed line
                 Status = b.Status
             });
         }

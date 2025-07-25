@@ -1,66 +1,55 @@
-﻿using SmartWings.Application.Contracts;
-using SmartWings.Application.DTO;
+﻿using System;
+using System.Net.Mail;
+using System.Threading.Tasks;
+using SmartWings.Application.DTOs;
+using SmartWings.Application.Interfaces;
 using SmartWings.Domain;
-using SmartWings.Infrastructure.Contracts;
-using SmartWings.Infrastructure.Repositories;
+using SmartWings.Domain.Interfaces;
 
 namespace SmartWings.Application.Services
 {
     public class NotificationService : INotificationService
     {
         private readonly INotificationRepository _notificationRepository;
-        private readonly IBookingRepository _bookingRepository;
 
-        public NotificationService(INotificationRepository notificationRepository, IBookingRepository bookingRepository)
+        public NotificationService(INotificationRepository notificationRepository)
         {
             _notificationRepository = notificationRepository;
-            _bookingRepository = bookingRepository;
         }
 
-        public async Task<NotificationReadDto> CreateNotificationAsync(NotificationCreateDto dto)
+        public async Task SendNotificationAsync(NotificationDto dto)
         {
             var notification = new Notification
             {
-                NotificationId = Guid.NewGuid(),
-                BookingId = dto.BookingId,
                 UserId = dto.UserId,
+                BookingId = dto.BookingId,
                 Message = dto.Message,
                 CreatedAt = DateTime.UtcNow,
                 IsRead = false
             };
 
-            var saved = await _notificationRepository.CreateNotificationAsync(notification);
-            return MapToReadDto(saved);
+            await _notificationRepository.AddAsync(notification);
+
+            // Optional: Send Email
+            SendEmail(dto.Email, "SmartWings - Booking Update", dto.Message);
         }
 
-        public async Task<IEnumerable<NotificationReadDto>> GetAllNotificationsAsync()
+        private void SendEmail(string to, string subject, string body)
         {
-            var notifications = await _notificationRepository.GetAllNotificationsAsync();
-            return notifications.Select(MapToReadDto);
-        }
-
-        public async Task<NotificationReadDto?> GetNotificationByIdAsync(Guid id)
-        {
-            var notification = await _notificationRepository.GetNotificationByIdAsync(id);
-            return notification == null ? null : MapToReadDto(notification);
-        }
-
-        public async Task<bool> DeleteNotificationAsync(Guid id)
-        {
-            return await _notificationRepository.DeleteNotificationAsync(id);
-        }
-
-        private NotificationReadDto MapToReadDto(Notification notification)
-        {
-            return new NotificationReadDto
+            try
             {
-                NotificationId = notification.NotificationId,
-                BookingId = notification.BookingId,
-                UserId = notification.UserId,
-                Message = notification.Message,
-                CreatedAt = notification.CreatedAt,
-                IsRead = notification.IsRead
-            };
+                var message = new MailMessage("noreply@smartwings.com", to, subject, body);
+                var client = new SmtpClient("smtp.gmail.com", 587)
+                {
+                    Credentials = new System.Net.NetworkCredential("your-email@gmail.com", "your-app-password"),
+                    EnableSsl = true
+                };
+                client.Send(message);
+            }
+            catch (Exception ex)
+            {
+                Console.WriteLine($"Email failed: {ex.Message}");
+            }
         }
     }
 }

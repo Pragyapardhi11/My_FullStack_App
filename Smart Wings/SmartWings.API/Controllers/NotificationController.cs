@@ -1,6 +1,8 @@
+using System;
+using System.Threading.Tasks;
 using Microsoft.AspNetCore.Mvc;
-using SmartWings.Application.Contracts;
-using SmartWings.Application.DTO;
+using SmartWings.Application.DTOs;
+using SmartWings.Application.Interfaces;
 
 namespace SmartWings.API.Controllers
 {
@@ -15,41 +17,15 @@ namespace SmartWings.API.Controllers
             _notificationService = notificationService;
         }
 
-        [HttpPost]
-        public async Task<IActionResult> Create([FromBody] NotificationCreateDto dto)
+        [HttpPost("send")]
+        public async Task<IActionResult> Send([FromBody] NotificationDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            var result = await _notificationService.CreateNotificationAsync(dto);
-            return Ok(result); // returns NotificationReadDto
-        }
+            await _notificationService.SendNotificationAsync(dto);
 
-        [HttpGet]
-        public async Task<IActionResult> GetAll()
-        {
-            var notifications = await _notificationService.GetAllNotificationsAsync();
-            return Ok(notifications); // List of NotificationReadDto
-        }
-
-        [HttpGet("{id}")]
-        public async Task<IActionResult> GetById(Guid id)
-        {
-            var notification = await _notificationService.GetNotificationByIdAsync(id);
-            if (notification == null)
-                return NotFound();
-
-            return Ok(notification); // Single NotificationReadDto
-        }
-
-        [HttpDelete("{id}")]
-        public async Task<IActionResult> Delete(Guid id)
-        {
-            var success = await _notificationService.DeleteNotificationAsync(id);
-            if (!success)
-                return NotFound();
-
-            return Ok("Notification deleted.");
+            return Ok(new { message = "Notification sent successfully." });
         }
     }
 }

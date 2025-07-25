@@ -1,12 +1,10 @@
-﻿using SmartWings.Application.DTO;
+﻿using SmartWings.Application.DTOs;
+using System.Threading.Tasks;
 
-namespace SmartWings.Application.Contracts
+namespace SmartWings.Application.Interfaces
 {
     public interface INotificationService
     {
-        Task<NotificationReadDto> CreateNotificationAsync(NotificationCreateDto dto);
-        Task<IEnumerable<NotificationReadDto>> GetAllNotificationsAsync();
-        Task<NotificationReadDto?> GetNotificationByIdAsync(Guid id);
-        Task<bool> DeleteNotificationAsync(Guid id);
+        Task SendNotificationAsync(NotificationDto dto);
     }
 }

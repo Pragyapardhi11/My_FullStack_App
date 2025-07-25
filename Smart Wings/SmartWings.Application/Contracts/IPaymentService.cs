@@ -1,15 +1,10 @@
-﻿using SmartWings.Application.DTO;
-using System;
-using System.Collections.Generic;
+﻿using System;
 using System.Threading.Tasks;
 
-namespace SmartWings.Application.Contracts
+namespace SmartWings.Application.Interfaces
 {
     public interface IPaymentService
     {
-        Task<PaymentResultDto> CreatePaymentAsync(PaymentRequestDto dto);
-        Task<IEnumerable<PaymentResultDto>> GetAllPaymentsAsync();
-        Task<PaymentResultDto> GetPaymentByIdAsync(Guid paymentId);
-        Task<bool> DeletePaymentAsync(Guid paymentId);
+        Task<bool> ProcessPaymentAsync(Guid bookingId, string upiId);
     }
 }

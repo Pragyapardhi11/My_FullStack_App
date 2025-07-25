@@ -1,10 +1,11 @@
 using Microsoft.EntityFrameworkCore;
 using SmartWings.Application.Contracts;
+using SmartWings.Application.Interfaces;
 using SmartWings.Application.Services;
+using SmartWings.Domain.Interfaces;
 using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
 using SmartWings.Infrastructure.Repositories;
-
 
 namespace SmartWings.API
 {
@@ -21,8 +22,10 @@ namespace SmartWings.API
 
             // Configure database context
             builder.Services.AddDbContext<FlightDbContext>(options =>
-                options.UseSqlServer(builder.Configuration.GetConnectionString("FlightDbConnection"),
-                    b => b.MigrationsAssembly("SmartWings.Infrastructure"))
+                options.UseSqlServer(
+                    builder.Configuration.GetConnectionString("FlightDbConnection"),
+                    b => b.MigrationsAssembly("SmartWings.Infrastructure")
+                )
             );
 
             // Flight module
@@ -33,17 +36,17 @@ namespace SmartWings.API
             builder.Services.AddScoped<IBookingRepository, BookingRepository>();
             builder.Services.AddScoped<IBookingService, BookingService>();
 
-            // AdminDashBoard module
+            // Admin Dashboard module
             builder.Services.AddScoped<IAdminDashboardService, AdminDashboardService>();
             builder.Services.AddScoped<IAdminDashboardContract, AdminDashboardRepository>();
 
-            // Payment module
+            // ? Payment module (UPI only)
             builder.Services.AddScoped<IPaymentService, PaymentService>();
-            builder.Services.AddScoped<IPaymentContract, PaymentRepository>();
+            builder.Services.AddScoped<IPaymentRepository, PaymentRepository>();
 
-            // Notification module
+            // ? Notification module (Optional - if used)
             builder.Services.AddScoped<INotificationService, NotificationService>();
-            builder.Services.AddScoped<INotificationContract, NotificationRepository>();
+            builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 
             var app = builder.Build();
 
