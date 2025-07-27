@@ -6,6 +6,7 @@ using SmartWings.Domain.Interfaces;
 using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
 using SmartWings.Infrastructure.Repositories;
+using SmartWings.API.Middleware;
 
 namespace SmartWings.API
 {
@@ -49,6 +50,9 @@ namespace SmartWings.API
             builder.Services.AddScoped<INotificationRepository, NotificationRepository>();
 
             var app = builder.Build();
+
+            //Global exception handler 
+            app.UseGlobalExceptionHandler();
 
             // Configure middleware
             if (app.Environment.IsDevelopment())

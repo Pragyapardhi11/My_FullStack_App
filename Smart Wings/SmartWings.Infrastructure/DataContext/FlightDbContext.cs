@@ -41,15 +41,25 @@ namespace SmartWings.Infrastructure.DataContext
                 .WithOne(b => b.Payment)
                 .HasForeignKey<Payment>(p => p.BookingId);
 
+
+
+            modelBuilder.Entity<Payment>()
+            .HasOne(p => p.User)
+            .WithMany(u => u.Payments)
+            .HasForeignKey(p => p.UserId)
+            .OnDelete(DeleteBehavior.Restrict); // ✅ Break cascade cycle here too
+
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.User)
                 .WithMany(u => u.Notifications)
-                .HasForeignKey(n => n.UserId);
+                .HasForeignKey(n => n.UserId)
+             .OnDelete(DeleteBehavior.Restrict); // ✅ Break cascade cycle
 
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.Booking)
                 .WithMany(b => b.Notifications)
-                .HasForeignKey(n => n.BookingId);
+                .HasForeignKey(n => n.BookingId)
+            .OnDelete(DeleteBehavior.Cascade);  // ✅ Safe cascade path
 
             modelBuilder.Entity<Seat>()
                 .HasIndex(s => new { s.FlightId, s.SeatNumber })
