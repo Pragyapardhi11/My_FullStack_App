@@ -44,10 +44,10 @@ namespace SmartWings.Infrastructure.DataContext
 
 
             modelBuilder.Entity<Payment>()
-            .HasOne(p => p.User)
-            .WithMany(u => u.Payments)
-            .HasForeignKey(p => p.UserId)
-            .OnDelete(DeleteBehavior.Restrict); // ✅ Break cascade cycle here too
+                .HasOne(p => p.User)
+                .WithMany(u => u.Payments)
+                .HasForeignKey(p => p.UserId)
+                .OnDelete(DeleteBehavior.Restrict); // ✅ Break cascade cycle here too
 
             modelBuilder.Entity<Notification>()
                 .HasOne(n => n.User)
