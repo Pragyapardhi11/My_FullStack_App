@@ -1,12 +1,13 @@
-﻿using System;
+﻿using Microsoft.EntityFrameworkCore;
+using SmartWings.Domain;
+using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.DataContext;
+using System;
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
-using Microsoft.EntityFrameworkCore;
-using SmartWings.Domain;
-using SmartWings.Infrastructure.Contracts;
-using SmartWings.Infrastructure.DataContext;
+using static Microsoft.EntityFrameworkCore.DbLoggerCategory;
 
 namespace SmartWings.Infrastructure.Repositories
 {
@@ -62,6 +63,8 @@ namespace SmartWings.Infrastructure.Repositories
 
         public async Task<Flight> ScheduleFlightAsync(Flight flight)
         {
+            
+            
             _context.Flights.Add(flight);
             await _context.SaveChangesAsync();
             return flight;
@@ -86,11 +89,29 @@ namespace SmartWings.Infrastructure.Repositories
                                  .FirstOrDefaultAsync(f => f.FlightId == flightId);
         }
 
-        public async Task<IEnumerable<Flight>> GetAllFlightsAsync()
+        public async Task<IEnumerable<Flight>> GetAllFlightsAsync(string? origin,string? destination, DateTime? departureDate)
         {
-            return await _context.Flights
-                                 .Include(f => f.AirCraft)
+            var flights = _context.Flights.AsQueryable();
+
+            if(!string.IsNullOrEmpty(origin))
+            {
+                flights = flights.Where(f => f.Origin == origin);
+            }
+
+            if(!string.IsNullOrEmpty(destination))
+            {
+                flights = flights.Where(f => f.Destination == destination);
+            }
+
+            if (departureDate.HasValue)
+                flights = flights.Where(f => f.DepartureTime.Date == departureDate.Value.Date);
+
+
+            return await flights.Include(f => f.AirCraft)
+                                 .Include(f => f.Seats)
+                                 .Include(f => f.Bookings)
                                  .ToListAsync();
+
         }
 
         public async Task<IEnumerable<Flight>> GetAvailableFlightsAsync()

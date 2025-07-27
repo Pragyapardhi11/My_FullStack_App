@@ -20,7 +20,7 @@ namespace SmartWings.Application.Contracts
         Task<FlightReadDto> ScheduleFlightAsync(FlightCreateDto dto);
         Task<FlightReadDto> UpdateFlightAsync(FlightUpdateDto dto);
         Task<FlightReadDto> GetFlightByIdAsync(Guid flightId);
-        Task<IEnumerable<FlightReadDto>> GetAllFlightsAsync();
+        Task<IEnumerable<FlightReadDto>> GetAllFlightsAsync(string? origin,string? destination,DateTime? departureTime);
         Task<IEnumerable<FlightReadDto>> GetAvailableFlightsAsync();
     }
 }

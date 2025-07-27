@@ -656,6 +656,30 @@
         "tags": [
           "Flight"
         ],
+        "parameters": [
+          {
+            "name": "origin",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "destination",
+            "in": "query",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "departureDate",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "format": "date-time"
+            }
+          }
+        ],
         "responses": {
           "200": {
             "description": "OK",
@@ -1241,10 +1265,6 @@
           "priceBusiness": {
             "type": "number",
             "format": "double"
-          },
-          "aircraftModel": {
-            "type": "string",
-            "nullable": true
           }
         },
         "additionalProperties": false

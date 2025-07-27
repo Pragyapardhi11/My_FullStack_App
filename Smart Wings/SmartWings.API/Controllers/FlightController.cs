@@ -79,9 +79,13 @@ namespace SmartWings.API.Controllers
         }
 
         [HttpGet]
-        public async Task<ActionResult<IEnumerable<FlightReadDto>>> GetAllFlights()
+        public async Task<ActionResult<IEnumerable<FlightReadDto>>> GetAllFlights(
+            [FromQuery] string? origin,
+            [FromQuery] string? destination,
+            [FromQuery] DateTime? departureDate
+            )
         {
-            var flights = await _flightService.GetAllFlightsAsync();
+            var flights = await _flightService.GetAllFlightsAsync(origin,destination,departureDate);
             return Ok(flights);
         }
 

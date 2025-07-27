@@ -30,7 +30,6 @@ namespace SmartWings.Application.DTO
         public string Status { get; set; }
         public decimal PriceEconomy { get; set; }
         public decimal PriceBusiness { get; set; }
-        public string AircraftModel { get; set; }
     }
 
     public class FlightUpdateDto

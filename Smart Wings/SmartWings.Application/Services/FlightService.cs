@@ -147,9 +147,9 @@
                 return flight == null ? null : MapFlightToDto(flight);
             }
 
-            public async Task<IEnumerable<FlightReadDto>> GetAllFlightsAsync()
+            public async Task<IEnumerable<FlightReadDto>> GetAllFlightsAsync(string? origin,string? destination,DateTime? departureTime)
             {
-                var list = await _adminRepository.GetAllFlightsAsync();
+                var list = await _adminRepository.GetAllFlightsAsync(origin,destination,departureTime);
                 return list.Select(MapFlightToDto);
             }
 
@@ -174,8 +174,7 @@
                     ArrivalTime = f.ArrivalTime,
                     Status = f.Status,
                     PriceEconomy = f.PriceEconomy,
-                    PriceBusiness = f.PriceBusiness,
-                    AircraftModel = f.AirCraft.Model
+                    PriceBusiness = f.PriceBusiness
                 };
             }
         }
