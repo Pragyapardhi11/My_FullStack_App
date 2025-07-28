@@ -24,7 +24,7 @@
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
+        "Name": "login",
         "Type": "SmartWings.Application.DTO.UserLoginDto",
         "IsRequired": true
       }
@@ -92,7 +92,7 @@
   {
     "ContainingType": "SmartWings.API.Controllers.BookingController",
     "Method": "CancelBooking",
-    "RelativePath": "api/Booking/cancel/{reference}",
+    "RelativePath": "api/Booking/cancel/{referenceId}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -100,11 +100,6 @@
       {
         "Name": "referenceId",
         "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "reference",
-        "Type": "",
         "IsRequired": true
       }
     ],
@@ -113,7 +108,7 @@
   {
     "ContainingType": "SmartWings.API.Controllers.BookingController",
     "Method": "RescheduleBooking",
-    "RelativePath": "api/Booking/reschedule/{reference}",
+    "RelativePath": "api/Booking/reschedule/{referenceId}",
     "HttpMethod": "PUT",
     "IsController": true,
     "Order": 0,
@@ -121,17 +116,12 @@
       {
         "Name": "referenceId",
         "Type": "System.String",
-        "IsRequired": false
+        "IsRequired": true
       },
       {
         "Name": "newDate",
         "Type": "System.DateTime",
         "IsRequired": false
-      },
-      {
-        "Name": "reference",
-        "Type": "",
-        "IsRequired": true
       }
     ],
     "ReturnTypes": []
@@ -139,7 +129,7 @@
   {
     "ContainingType": "SmartWings.API.Controllers.BookingController",
     "Method": "TrackBooking",
-    "RelativePath": "api/Booking/track/{reference}",
+    "RelativePath": "api/Booking/track/{referenceId}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -147,11 +137,6 @@
       {
         "Name": "referenceId",
         "Type": "System.String",
-        "IsRequired": false
-      },
-      {
-        "Name": "reference",
-        "Type": "",
         "IsRequired": true
       }
     ],

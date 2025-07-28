@@ -33,8 +33,11 @@ namespace SmartWings.Application.Services
                 UserId = createdUser.UserId,
                 UserName = createdUser.UserName,
                 Email = createdUser.Email,
-                Role = createdUser.Role
+                Role = createdUser.Role,
+                CreatedAt = createdUser.CreatedAt,
+                IsActive = createdUser.IsActive
             };
+
         }
 
         public async Task<UserReadDto> LoginAsync(UserLoginDto dto)

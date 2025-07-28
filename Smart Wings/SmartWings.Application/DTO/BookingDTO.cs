@@ -1,35 +1,27 @@
 ﻿using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 
 namespace SmartWings.Application.DTO
 {
-    //This DTO is used when a user submits a booking request.
+    // DTO used when a user submits a booking request
     public class BookingRequestDto
     {
-        public Guid UserId { get; set; }
-        public Guid FlightId { get; set; }
-        public string Class { get; set; } // Economy, Business, etc.
+        public Guid UserId { get; set; }           // ID of the user making the booking
+        public Guid FlightId { get; set; }         // ID of the selected flight
+        public string Class { get; set; }          // Travel class: Economy, Business, etc.
     }
 
-    //You send this DTO back to the client to display clean booking data.
+    // DTO used to return clean booking data back to the client
     public class BookingDetailsDto
     {
-        public Guid BookingId { get; set; }
-        public string BookingReference { get; set; }
-        public string FlightNumber { get; set; }
-        public string Origin { get; set; }
-        public string Destination { get; set; }
-        public string SeatNumber { get; set; }
-        public string Class { get; set; }
-        public decimal TotalAmount { get; set; }
-        public string Status { get; set; }
-        public DateTime BookingDate { get; set; }
+        public Guid BookingId { get; set; }              // Unique identifier for the booking
+        public string BookingReference { get; set; }     // Booking reference ID shown to the user
+        public string FlightNumber { get; set; }         // Flight number (e.g., AI203)
+        public string Origin { get; set; }               // Flight departure location
+        public string Destination { get; set; }          // Flight arrival location
+        public string SeatNumber { get; set; }           // Assigned seat number
+        public string Class { get; set; }                // Travel class of the booking
+        public decimal TotalAmount { get; set; }         // Total fare charged
+        public string Status { get; set; }               // Current booking status (Confirmed, Cancelled, etc.)
+        public DateTime BookingDate { get; set; }        // Date and time when booking was made
     }
-
-
-    
-   
 }

@@ -1235,3 +1235,4 @@ E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\n
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.pdb
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\SmartWings.API.genruntimeconfig.cache
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\obj\Debug\net8.0\ref\SmartWings.API.dll
+D:\Visual studio c#\Case_StudyProject\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.API\bin\Debug\net8.0\Microsoft.AspNetCore.Authentication.JwtBearer.dll

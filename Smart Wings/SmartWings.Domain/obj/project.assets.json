@@ -2853,23 +2853,23 @@
     ]
   },
   "packageFolders": {
-    "C:\\Users\\HP\\.nuget\\packages\\": {},
+    "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\": {},
     "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "E:\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+      "projectUniqueName": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
       "projectName": "SmartWings.Domain",
-      "projectPath": "E:\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
-      "packagesPath": "C:\\Users\\HP\\.nuget\\packages\\",
-      "outputPath": "E:\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
+      "projectPath": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+      "packagesPath": "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\",
+      "outputPath": "D:\\Visual studio c#\\Case_StudyProject\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
       ],
       "configFilePaths": [
-        "C:\\Users\\HP\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\Pragya Pardhi\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -2878,6 +2878,7 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -2925,7 +2926,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.302/PortableRuntimeIdentifierGraph.json"
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\9.0.300/PortableRuntimeIdentifierGraph.json"
       }
     }
   }

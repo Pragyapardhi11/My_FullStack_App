@@ -1,13 +1,15 @@
-﻿using SmartWings.Application.DTO;
-using SmartWings.Application.Contracts;
-using SmartWings.Application.Services;
-using SmartWings.Infrastructure.Contracts;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using SmartWings.Application.Contracts;
+using SmartWings.Application.DTO;
+using SmartWings.Application.Services;
+using SmartWings.Infrastructure.Contracts;
 
 namespace SmartWings.API.Controllers
 {
     // Marks this class as an API controller and sets the route for incoming HTTP requests.
+    [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/[controller]")]
     public class DashboardController : ControllerBase

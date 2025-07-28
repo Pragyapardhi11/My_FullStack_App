@@ -12,8 +12,8 @@ namespace SmartWings.Application.Services
 {
     public class BookingService : IBookingService
     {
-        private readonly IBookingRepository _bookingRepo;
-        private readonly IFlightRepository _flightRepo;
+        private readonly IBookingRepository _bookingRepo; // Booking data access
+        private readonly IFlightRepository _flightRepo;   // Flight data access
 
         public BookingService(IBookingRepository bookingRepo, IFlightRepository flightRepo)
         {
@@ -21,79 +21,87 @@ namespace SmartWings.Application.Services
             _flightRepo = flightRepo;
         }
 
-
-
         public async Task<BookingDetailsDto> CreateBookingAsync(BookingRequestDto dto)
         {
-            //Retrieves full flight details from DB using the selected FlightId
-            //We need this to access seat capacity, route, fare info, etc.
-            var flight = await _flightRepo.GetFlightByIdAsync(dto.FlightId);
-            if (flight == null) return null;
-
-
-            //Randomly assigns a seat number
-            var seat = GenerateSeatNumber(dto.Class, flight.AirCraft);
-
-            //Based on selected class and flight’s internal fare structure
-            var fare = CalculateFare(dto.Class, flight);
-
-
-            //Constructs the actual booking entity with required data
-            var booking = new Booking
-
+            try
             {
-                BookingId = Guid.NewGuid(),
-                UserId = dto.UserId,
-                FlightId = dto.FlightId, // when we select the flight id the origin ,destination ,date will already given 
-                SeatNumber = seat,
-                Class = dto.Class,
-                TotalAmount = fare
-            };
+                // Retrieve the selected flight's full details from the DB
+                var flight = await _flightRepo.GetFlightByIdAsync(dto.FlightId);
+                if (flight == null) return null; // Flight doesn't exist
 
-            //Passes your booking object to the repository 
-            //Repo does:
-            //Generates BookingReference
-            //Assigns BookingDate
-            //Sets Status = "Confirmed"
-            //Saves to database
-            var savedBooking = await _bookingRepo.CreateBookingAsync(booking);
+                // Randomly assign seat number based on class and aircraft info
+                var seat = GenerateSeatNumber(dto.Class, flight.AirCraft);
 
-            //Converts saved booking to a readable BookingDetailsDto
-            //Sent back to frontend for confirmation
+                // Determine fare for selected class
+                var fare = CalculateFare(dto.Class, flight);
 
-            return MapToDto(savedBooking);
+                // Construct booking object
+                var booking = new Booking
+                {
+                    BookingId = Guid.NewGuid(), // Generate unique ID
+                    UserId = dto.UserId,
+                    FlightId = dto.FlightId,
+                    SeatNumber = seat,
+                    Class = dto.Class,
+                    TotalAmount = fare
+                };
+
+                // Save booking via repository (which sets date, status, reference ID)
+                var savedBooking = await _bookingRepo.CreateBookingAsync(booking);
+
+                // Map entity to DTO and return it
+                return MapToDto(savedBooking);
+            }
+            catch (Exception)
+            {
+                // Log exception if needed
+                throw;
+            }
         }
-
-
 
         public async Task<BookingDetailsDto> GetBookingDetailsAsync(string referenceId)
         {
-            var booking = await _bookingRepo.GetBookingByReferenceIdAsync(referenceId);
-            return booking == null ? null : MapToDto(booking);
-        }
-
-
-
-        public async Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate)
-        {
-            return await _bookingRepo.RescheduleBookingAsync(referenceId, newDate);
+            try
+            {
+                var booking = await _bookingRepo.GetBookingByReferenceIdAsync(referenceId);
+                return booking == null ? null : MapToDto(booking); // Null if not found
+            }
+            catch (Exception)
+            {
+                // Log exception if needed
+                throw;
+            }
         }
 
         public async Task<bool> CancelBookingAsync(string referenceId)
         {
-            return await _bookingRepo.CancelBookingAsync(referenceId);
+            try
+            {
+                return await _bookingRepo.CancelBookingAsync(referenceId);
+            }
+            catch (Exception)
+            {
+                // Log exception if needed
+                throw;
+            }
         }
 
+        public async Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate)
+        {
+            try
+            {
+                return await _bookingRepo.RescheduleBookingAsync(referenceId, newDate);
+            }
+            catch (Exception)
+            {
+                // Log exception if needed
+                throw;
+            }
+        }
 
+        // ------------------------ Helper Methods ------------------------
 
-
-
-        //----Helper Methods----
-
-
-
-
-
+        // Generates a random seat number based on travel class and aircraft.
         private string GenerateSeatNumber(string travelClass, AirCraft aircraft)
         {
             int maxSeats = travelClass switch
@@ -102,12 +110,13 @@ namespace SmartWings.Application.Services
                 _ => aircraft.EconomySeats
             };
 
-            int number = new Random().Next(1, maxSeats + 1);
-            string prefix = travelClass.StartsWith("B") ? "B" : "E";  // Optional visual prefix
+            int number = new Random().Next(1, maxSeats + 1); // Random seat within class capacity
+            string prefix = travelClass.StartsWith("B") ? "B" : "E"; // Add prefix to visually differentiate
 
-            return $"{prefix}{number:D3}";  // e.g. "B023" or "E119"
+            return $"{prefix}{number:D3}"; // Format: "B023" or "E104"
         }
 
+        // Calculates the fare for the selected class from flight data.
         private decimal CalculateFare(string travelClass, Flight flight) =>
             travelClass switch
             {
@@ -115,6 +124,7 @@ namespace SmartWings.Application.Services
                 _ => flight.PriceEconomy
             };
 
+        // Maps Booking entity to BookingDetailsDto.
         private BookingDetailsDto MapToDto(Booking b) => new BookingDetailsDto
         {
             BookingReference = b.BookingReferenceId,
@@ -127,6 +137,5 @@ namespace SmartWings.Application.Services
             Status = b.Status,
             BookingDate = b.BookingDate
         };
-
     }
 }

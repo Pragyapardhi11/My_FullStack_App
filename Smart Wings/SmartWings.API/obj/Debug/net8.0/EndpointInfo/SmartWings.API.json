@@ -1,8 +1,8 @@
 {
   "openapi": "3.0.1",
   "info": {
-    "title": "SmartWings.API",
-    "version": "1.0"
+    "title": "JWTToken_Auth_API",
+    "version": "v1"
   },
   "paths": {
     "/api/auth/register": {
@@ -172,7 +172,7 @@
         }
       }
     },
-    "/api/Booking/track/{reference}": {
+    "/api/Booking/track/{referenceId}": {
       "get": {
         "tags": [
           "Booking"
@@ -180,13 +180,6 @@
         "parameters": [
           {
             "name": "referenceId",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "reference",
             "in": "path",
             "required": true,
             "schema": {
@@ -201,7 +194,7 @@
         }
       }
     },
-    "/api/Booking/cancel/{reference}": {
+    "/api/Booking/cancel/{referenceId}": {
       "put": {
         "tags": [
           "Booking"
@@ -209,13 +202,6 @@
         "parameters": [
           {
             "name": "referenceId",
-            "in": "query",
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "reference",
             "in": "path",
             "required": true,
             "schema": {
@@ -230,7 +216,7 @@
         }
       }
     },
-    "/api/Booking/reschedule/{reference}": {
+    "/api/Booking/reschedule/{referenceId}": {
       "put": {
         "tags": [
           "Booking"
@@ -238,7 +224,8 @@
         "parameters": [
           {
             "name": "referenceId",
-            "in": "query",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -249,14 +236,6 @@
             "schema": {
               "type": "string",
               "format": "date-time"
-            }
-          },
-          {
-            "name": "reference",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string"
             }
           }
         ],
@@ -1502,6 +1481,19 @@
         },
         "additionalProperties": false
       }
+    },
+    "securitySchemes": {
+      "Bearer": {
+        "type": "apiKey",
+        "description": "JWT Authorization header using the Bearer scheme. \r\n\r\n Enter 'Bearer' [space] and then your token in the text input below.\r\n\r\nExample: \"Bearer 1safsfsdfdfd\"",
+        "name": "Authorization",
+        "in": "header"
+      }
     }
-  }
+  },
+  "security": [
+    {
+      "Bearer": [ ]
+    }
+  ]
 }

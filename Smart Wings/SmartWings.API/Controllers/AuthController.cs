@@ -1,6 +1,14 @@
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.Extensions.Configuration;
+using Microsoft.IdentityModel.Tokens;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
+using SmartWings.Domain;
+using System;
+using System.IdentityModel.Tokens.Jwt;
+using System.Security.Claims;
+using System.Text;
 using System.Threading.Tasks;
 
 namespace SmartWings.API.Controllers
@@ -10,10 +18,12 @@ namespace SmartWings.API.Controllers
     public class AuthController : ControllerBase
     {
         private readonly IAuthService _authService;
+        private readonly IConfiguration _configuration;
 
-        public AuthController(IAuthService authService)
+        public AuthController(IAuthService authService, IConfiguration configuration)
         {
             _authService = authService;
+            _configuration = configuration;
         }
 
         // Register a new user
@@ -28,18 +38,29 @@ namespace SmartWings.API.Controllers
             return Ok(user);
         }
 
-        // login
+        // 🔹 Login and generate JWT token
         [HttpPost("login")]
-        public async Task<IActionResult> Login([FromBody] UserLoginDto dto)
+        [AllowAnonymous]
+        public async Task<IActionResult> Login([FromBody] UserLoginDto login)
         {
-            var user = await _authService.LoginAsync(dto);
+            if (login == null || string.IsNullOrEmpty(login.Email) || string.IsNullOrEmpty(login.Password))
+                return BadRequest("Email and Password are required.");
+
+            var user = await _authService.LoginAsync(login); // Expected to return UserReadDto
+
             if (user == null)
                 return Unauthorized("Invalid credentials.");
 
-            return Ok(user);
+            var token = GenerateJwtToken(user);
+
+            return Ok(new
+            {
+                Token = token,
+                User = user
+            });
         }
 
-        // logout
+        // 🔹 Logout
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
@@ -47,7 +68,7 @@ namespace SmartWings.API.Controllers
             return Ok("Logged out successfully.");
         }
 
-        // reset password
+        // 🔹 Reset password
         [HttpPut("reset-password")]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
         {
@@ -55,12 +76,48 @@ namespace SmartWings.API.Controllers
             return result ? Ok("Password reset successfully.") : NotFound("User not found.");
         }
 
-        // checks user exist or not
+        // 🔹 Check if user exists
         [HttpPost("exists")]
+        [AllowAnonymous]
         public async Task<IActionResult> UserExists([FromBody] UserExistsDto dto)
         {
             var exists = await _authService.UserExistsAsync(dto);
             return Ok(new { Exists = exists });
+        }
+
+        // 🔐 JWT Token Generator (API Layer)
+        private string GenerateJwtToken(UserReadDto user)
+        {
+            var issuer = _configuration["Jwt:Issuer"];
+            var audience = _configuration["Jwt:Audience"];
+            var key = Encoding.UTF8.GetBytes(_configuration["Jwt:Key"]);
+            //header part
+            // // Create a signing key using the symmetric security key
+            var signingCredentials = new SigningCredentials(
+                new SymmetricSecurityKey(key),
+                SecurityAlgorithms.HmacSha256
+            );
+            //payload part
+            // Create claims for the user
+            var claims = new[]
+            {
+                        new Claim(ClaimTypes.Name,user.UserName),
+                        new Claim(ClaimTypes.Role, user.Role),
+                    };
+            // Set the expiration time for the token
+            var expires = DateTime.UtcNow.AddMinutes(10);
+            //signature part
+            // Create the JWT token
+            var token = new JwtSecurityToken(
+        issuer: issuer,
+        audience: audience,
+        claims: claims,
+        expires: expires,
+        signingCredentials: signingCredentials
+    );
+            // Serialize the token to a string
+            var tokenStr = new JwtSecurityTokenHandler().WriteToken(token);
+            return tokenStr;
         }
     }
 }
