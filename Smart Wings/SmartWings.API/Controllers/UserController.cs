@@ -14,17 +14,7 @@ namespace SmartWings.API.Controllers
         {
             _userService = userService;
         }
-
-        // Create user
-        [HttpPost]
-        public async Task<IActionResult> CreateUser([FromBody] UserCreateDto dto)
-        {
-            if (!ModelState.IsValid)
-                return BadRequest(ModelState);
-
-            var user = await _userService.CreateUserAsync(dto);
-            return CreatedAtAction(nameof(GetUserById), new { userId = user.UserId }, user);
-        }
+        
 
         // Get all users
         [HttpGet]
@@ -61,11 +51,5 @@ namespace SmartWings.API.Controllers
             return deleted ? NoContent() : NotFound("User not found.");
         }
         
-        [HttpPut("reactivate")]
-        public async Task<IActionResult> ReactivateUser([FromBody] UserReactivateDto dto)
-        {
-            var success = await _userService.ReactivateUserAsync(dto);
-            return success ? Ok("User reactivated successfully.") : NotFound("User not found.");
-        }
     }
 }

@@ -2,14 +2,6 @@ using System;
 
 namespace SmartWings.Application.DTO
 {
-    public class UserCreateDto
-    {
-        public string UserName { get; set; }
-        public string Email { get; set; }
-        public string Role { get; set; }      // Example: "Admin" or "User"
-        public string Password { get; set; }
-    }
-
     public class UserReadDto
     {
         public Guid UserId { get; set; }
@@ -32,11 +24,6 @@ namespace SmartWings.Application.DTO
     }
 
     public class UserDeleteDto
-    {
-        public Guid UserId { get; set; }
-    }
-    
-    public class UserReactivateDto
     {
         public Guid UserId { get; set; }
     }

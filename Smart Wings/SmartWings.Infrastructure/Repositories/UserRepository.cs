@@ -17,15 +17,7 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task<User> CreateUserAsync(User user)
-        {
-            user.UserId = Guid.NewGuid(); // Ensure a new UserId is generated
-            user.IsActive = true; // Set the user as active by default
-
-            await _context.Users.AddAsync(user);
-            await _context.SaveChangesAsync();
-            return user;
-        }
+        
         public async Task<User> GetUserByIdAsync(Guid userId)
         {
             return await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId && u.IsActive);
@@ -66,14 +58,5 @@ namespace SmartWings.Infrastructure.Repositories
             return true;
         }
         
-        public async Task<bool> ReactivateUserAsync(Guid userId)
-        {
-            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId);
-            if (user == null || user.IsActive) return false;
-
-            user.IsActive = true;
-            await _context.SaveChangesAsync();
-            return true;
-        }
     }
 }

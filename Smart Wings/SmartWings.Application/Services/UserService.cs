@@ -19,24 +19,7 @@ namespace SmartWings.Application.Services
         {
             _userRepository = userRepository;
         }
-
-        public async Task<UserReadDto> CreateUserAsync(UserCreateDto dto)
-        {
-            var user = new User
-            {
-                UserId = Guid.NewGuid(),
-                UserName = dto.UserName,
-                Email = dto.Email,
-                Role = dto.Role,
-                PasswordHash = HashPassword(dto.Password),
-                CreatedAt = DateTime.UtcNow,
-                IsActive = true
-            };
-
-            var createdUser = await _userRepository.CreateUserAsync(user);
-
-            return MapToReadDto(createdUser);
-        }
+        
 
         public async Task<UserReadDto> GetUserByIdAsync(Guid userId)
         {
@@ -113,15 +96,5 @@ namespace SmartWings.Application.Services
             return hash == storedHash;
         }
         
-        public async Task<bool> ReactivateUserAsync(UserReactivateDto dto)
-        {
-            var user = await _userRepository.GetUserByIdAsync(dto.UserId);
-            if (user == null || user.IsActive)
-                return false;
-
-            user.IsActive = true;
-            await _userRepository.UpdateUserAsync(user);
-            return true;
-        }
     }
 }
