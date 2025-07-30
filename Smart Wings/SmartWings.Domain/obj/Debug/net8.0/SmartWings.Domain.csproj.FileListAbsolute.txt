@@ -116,3 +116,16 @@ E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debu
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
 E:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.deps.json
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.runtimeconfig.json
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.dll
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.pdb
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.GeneratedMSBuildEditorConfig.editorconfig
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfoInputs.cache
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfo.cs
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.csproj.CoreCompileInputs.cache
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.dll
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\refint\SmartWings.Domain.dll
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
+D:\clone6\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll

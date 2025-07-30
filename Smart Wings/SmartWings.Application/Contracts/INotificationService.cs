@@ -1,10 +1,13 @@
 ﻿using SmartWings.Application.DTOs;
+using SmartWings.Domain;
 using System.Threading.Tasks;
 
-namespace SmartWings.Application.Interfaces
+namespace SmartWings.Application.Contracts
 {
     public interface INotificationService
     {
-        Task SendNotificationAsync(NotificationDto dto);
+        Task CreateNotificationAsync(Guid userId, Guid bookingId, string message);
+        Task<IEnumerable<Notification>> GetNotificationsByUserIdAsync(Guid userId);
+
     }
 }

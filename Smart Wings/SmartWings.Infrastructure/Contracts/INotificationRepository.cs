@@ -3,11 +3,11 @@ using System;
 using System.Collections.Generic;
 using System.Threading.Tasks;
 
-namespace SmartWings.Domain.Interfaces
+namespace SmartWings.Infrastructure.Contracts
 {
     public interface INotificationRepository
     {
-        Task AddAsync(Notification notification);
-        Task<IEnumerable<Notification>> GetUserNotificationsAsync(Guid userId);
+        Task AddNotificationAsync(Notification notification);
+        Task<IEnumerable<Notification>> GetNotificationsByUserIdAsync(Guid userId);
     }
 }

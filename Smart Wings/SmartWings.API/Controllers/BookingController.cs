@@ -3,6 +3,8 @@ using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
+using SmartWings.Domain;
+
 
 namespace SmartWings.API.Controllers
 {
@@ -15,13 +17,15 @@ namespace SmartWings.API.Controllers
     public class BookingController : ControllerBase
     {
         private readonly IBookingService _bookingService;
+        private readonly INotificationService _notificationService;
 
         /// <summary>
         /// Injects the booking service.
         /// </summary>
-        public BookingController(IBookingService bookingService)
+        public BookingController(IBookingService bookingService, INotificationService notificationService)
         {
             _bookingService = bookingService;
+            _notificationService = notificationService;
         }
 
         /// <summary>
@@ -37,6 +41,15 @@ namespace SmartWings.API.Controllers
 
             if (result == null)
                 return BadRequest("Invalid flight selection or booking failed."); // Return error if booking fails
+
+            await _notificationService.CreateNotificationAsync(
+         dto.UserId,
+         result.BookingId,
+         $"Your booking for flight {result.FlightNumber} " +
+         $"from {result.Origin} to {result.Destination} has been successfully confirmed."
+     );
+
+
 
             return Ok(result); // Return booking confirmation
         }
@@ -65,12 +78,26 @@ namespace SmartWings.API.Controllers
         [HttpPut("cancel/{referenceId}")]
         public async Task<IActionResult> CancelBooking(string referenceId)
         {
+            var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
+
+            if (booking == null)
+                return NotFound("Cannot cancel this booking.");
+
             var success = await _bookingService.CancelBookingAsync(referenceId);
 
-            return success
-                ? Ok("Booking cancelled successfully.")
-                : NotFound("Cannot cancel this booking."); // Failed to cancel
+            if (success)
+            {
+                await _notificationService.CreateNotificationAsync(
+                    booking.Userid,
+                    booking.BookingId,
+                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} " +
+                    $"from {booking.Origin} to {booking.Destination} has been cancelled."
+                );
+            }
+
+            return success ? Ok("Booking cancelled successfully.") : NotFound("Failed to cancel booking.");
         }
+
 
         /// <summary>
         /// Reschedules an existing booking to a new date.
@@ -81,11 +108,25 @@ namespace SmartWings.API.Controllers
         [HttpPut("reschedule/{referenceId}")]
         public async Task<IActionResult> RescheduleBooking(string referenceId, [FromQuery] DateTime newDate)
         {
+            var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
+
+            if (booking == null)
+                return NotFound("Booking not found.");
+
             var success = await _bookingService.RescheduleBookingAsync(referenceId, newDate);
 
-            return success
-                ? Ok("Booking rescheduled successfully.")
-                : NotFound("Cannot reschedule this booking."); // Reschedule failed
+            if (success)
+            {
+                await _notificationService.CreateNotificationAsync(
+                    booking.Userid,
+                    booking.BookingId,
+                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} " +
+                    $"from {booking.Origin} to {booking.Destination} has been rescheduled to {newDate:dd MMM yyyy}."
+                );
+            }
+
+            return success ? Ok("Booking rescheduled successfully.") : NotFound("Rescheduling failed.");
         }
+
     }
 }

@@ -13,6 +13,7 @@ namespace SmartWings.Application.DTO
     // DTO used to return clean booking data back to the client
     public class BookingDetailsDto
     {
+        public Guid Userid { get; set; }
         public Guid BookingId { get; set; }              // Unique identifier for the booking
         public string BookingReference { get; set; }     // Booking reference ID shown to the user
         public string FlightNumber { get; set; }         // Flight number (e.g., AI203)

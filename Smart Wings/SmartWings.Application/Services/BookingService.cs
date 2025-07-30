@@ -127,6 +127,8 @@ namespace SmartWings.Application.Services
         // Maps Booking entity to BookingDetailsDto.
         private BookingDetailsDto MapToDto(Booking b) => new BookingDetailsDto
         {
+            Userid=b.UserId,
+            BookingId=b.BookingId,
             BookingReference = b.BookingReferenceId,
             FlightNumber = b.Flight.FlightNumber,
             Origin = b.Flight.Origin,

@@ -5,13 +5,18 @@ using SmartWings.Application.DTO;
 
 namespace SmartWings.API.Controllers
 {
-    [Authorize(Roles = "Admin")]
+    /// <summary>
+    /// Controller responsible for managing aircrafts and flights.
+    /// </summary>
     [ApiController]
     [Route("api/flights")]
     public class FlightController : ControllerBase
     {
         private readonly IFlightService _flightService;
 
+        /// <summary>
+        /// Constructor injection of flight service.
+        /// </summary>
         public FlightController(IFlightService flightService)
         {
             _flightService = flightService;
@@ -21,6 +26,11 @@ namespace SmartWings.API.Controllers
         // ✈ AIRCRAFT ENDPOINTS
         // ===========================
 
+        /// <summary>
+        /// Adds a new aircraft.
+        /// Only accessible by Admins.
+        /// </summary>
+        [Authorize(Roles = "Admin")]
         [HttpPost("aircrafts")]
         public async Task<ActionResult<AirCraftReadDto>> AddAircraft([FromBody] AirCraftCreateDto dto)
         {
@@ -28,6 +38,11 @@ namespace SmartWings.API.Controllers
             return CreatedAtAction(nameof(GetAircraftById), new { aircraftId = result.AirCraftId }, result);
         }
 
+        /// <summary>
+        /// Updates an existing aircraft by ID.
+        /// Only accessible by Admins.
+        /// </summary>
+        [Authorize(Roles = "Admin")]
         [HttpPut("aircrafts/{aircraftId}")]
         public async Task<ActionResult<AirCraftReadDto>> UpdateAircraft(Guid aircraftId, [FromBody] AirCraftUpdateDto dto)
         {
@@ -38,6 +53,11 @@ namespace SmartWings.API.Controllers
             return result == null ? NotFound() : Ok(result);
         }
 
+        /// <summary>
+        /// Deletes an aircraft by ID.
+        /// Only accessible by Admins.
+        /// </summary>
+        [Authorize(Roles = "Admin")]
         [HttpDelete("aircrafts/{aircraftId}")]
         public async Task<IActionResult> DeleteAircraft(Guid aircraftId)
         {
@@ -45,6 +65,11 @@ namespace SmartWings.API.Controllers
             return deleted ? NoContent() : NotFound();
         }
 
+        /// <summary>
+        /// Gets a list of all aircrafts.
+        /// Accessible by both Admins and Users.
+        /// </summary>
+        [Authorize(Roles = "Admin,User")]
         [HttpGet("aircrafts")]
         public async Task<ActionResult<IEnumerable<AirCraftReadDto>>> GetAllAircrafts()
         {
@@ -52,6 +77,11 @@ namespace SmartWings.API.Controllers
             return Ok(aircrafts);
         }
 
+        /// <summary>
+        /// Gets an aircraft by its ID.
+        /// Accessible by both Admins and Users.
+        /// </summary>
+        [Authorize(Roles = "Admin,User")]
         [HttpGet("aircrafts/{aircraftId}")]
         public async Task<ActionResult<AirCraftReadDto>> GetAircraftById(Guid aircraftId)
         {
@@ -63,6 +93,11 @@ namespace SmartWings.API.Controllers
         // 🛫 FLIGHT ENDPOINTS
         // ===========================
 
+        /// <summary>
+        /// Schedules a new flight.
+        /// Only accessible by Admins.
+        /// </summary>
+        [Authorize(Roles = "Admin")]
         [HttpPost]
         public async Task<ActionResult<FlightReadDto>> ScheduleFlight([FromBody] FlightCreateDto dto)
         {
@@ -70,6 +105,11 @@ namespace SmartWings.API.Controllers
             return CreatedAtAction(nameof(GetFlightById), new { flightId = result.FlightId }, result);
         }
 
+        /// <summary>
+        /// Updates an existing flight by ID.
+        /// Only accessible by Admins.
+        /// </summary>
+        [Authorize(Roles = "Admin")]
         [HttpPut("{flightId}")]
         public async Task<ActionResult<FlightReadDto>> UpdateFlight(Guid flightId, [FromBody] FlightUpdateDto dto)
         {
@@ -80,17 +120,26 @@ namespace SmartWings.API.Controllers
             return result == null ? NotFound() : Ok(result);
         }
 
+        /// <summary>
+        /// Gets all flights, optionally filtered by origin, destination, and departure date.
+        /// Accessible by both Admins and Users.
+        /// </summary>
+        [Authorize(Roles = "Admin,User")]
         [HttpGet]
         public async Task<ActionResult<IEnumerable<FlightReadDto>>> GetAllFlights(
             [FromQuery] string? origin,
             [FromQuery] string? destination,
-            [FromQuery] DateTime? departureDate
-            )
+            [FromQuery] DateTime? departureDate)
         {
-            var flights = await _flightService.GetAllFlightsAsync(origin,destination,departureDate);
+            var flights = await _flightService.GetAllFlightsAsync(origin, destination, departureDate);
             return Ok(flights);
         }
 
+        /// <summary>
+        /// Gets all flights that are currently available for booking.
+        /// Accessible by both Admins and Users.
+        /// </summary>
+        [Authorize(Roles = "Admin,User")]
         [HttpGet("available")]
         public async Task<ActionResult<IEnumerable<FlightReadDto>>> GetAvailableFlights()
         {
@@ -98,14 +147,16 @@ namespace SmartWings.API.Controllers
             return Ok(flights);
         }
 
+        /// <summary>
+        /// Gets a flight by its ID.
+        /// Accessible by both Admins and Users.
+        /// </summary>
+        [Authorize(Roles = "Admin,User")]
         [HttpGet("{flightId}")]
         public async Task<ActionResult<FlightReadDto>> GetFlightById(Guid flightId)
         {
             var flight = await _flightService.GetFlightByIdAsync(flightId);
             return flight == null ? NotFound() : Ok(flight);
         }
-
-       
     }
-
 }

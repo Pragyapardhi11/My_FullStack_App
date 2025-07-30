@@ -6,6 +6,7 @@ using Microsoft.EntityFrameworkCore;
 using SmartWings.Domain;
 using SmartWings.Domain.Interfaces;
 using SmartWings.Infrastructure.DataContext;
+using SmartWings.Infrastructure.Contracts;
 
 namespace SmartWings.Infrastructure.Repositories
 {
@@ -18,13 +19,12 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        public async Task AddAsync(Notification notification)
+        public async Task AddNotificationAsync(Notification notification)
         {
             await _context.Notifications.AddAsync(notification);
             await _context.SaveChangesAsync();
         }
-
-        public async Task<IEnumerable<Notification>> GetUserNotificationsAsync(Guid userId)
+        public async Task<IEnumerable<Notification>> GetNotificationsByUserIdAsync(Guid userId)
         {
             return await _context.Notifications
                 .Where(n => n.UserId == userId)

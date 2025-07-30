@@ -476,19 +476,29 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.NotificationController",
-    "Method": "Send",
-    "RelativePath": "api/Notification/send",
-    "HttpMethod": "POST",
+    "Method": "GetNotificationsByUserId",
+    "RelativePath": "api/Notification/user/{userId}",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTOs.NotificationDto",
+        "Name": "userId",
+        "Type": "System.Guid",
         "IsRequired": true
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SmartWings.Domain.Notification, SmartWings.Domain, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "SmartWings.API.Controllers.PaymentController",
@@ -501,22 +511,6 @@
       {
         "Name": "dto",
         "Type": "SmartWings.Application.DTOs.PaymentRequestDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "SmartWings.API.Controllers.UserController",
-    "Method": "CreateUser",
-    "RelativePath": "api/users",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.UserCreateDto",
         "IsRequired": true
       }
     ],
@@ -580,22 +574,6 @@
       {
         "Name": "userId",
         "Type": "System.Guid",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "SmartWings.API.Controllers.UserController",
-    "Method": "ReactivateUser",
-    "RelativePath": "api/users/reactivate",
-    "HttpMethod": "PUT",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.UserReactivateDto",
         "IsRequired": true
       }
     ],

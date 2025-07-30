@@ -2,9 +2,12 @@
 using System.Net.Mail;
 using System.Threading.Tasks;
 using SmartWings.Application.DTOs;
-using SmartWings.Application.Interfaces;
+using SmartWings.Application.Contracts;
 using SmartWings.Domain;
-using SmartWings.Domain.Interfaces;
+using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.Repositories;
+using SmartWings.Infrastructure;
+
 
 namespace SmartWings.Application.Services
 {
@@ -17,39 +20,21 @@ namespace SmartWings.Application.Services
             _notificationRepository = notificationRepository;
         }
 
-        public async Task SendNotificationAsync(NotificationDto dto)
+        public async Task CreateNotificationAsync(Guid userId, Guid bookingId, string message)
         {
             var notification = new Notification
             {
-                UserId = dto.UserId,
-                BookingId = dto.BookingId,
-                Message = dto.Message,
-                CreatedAt = DateTime.UtcNow,
-                IsRead = false
+                UserId = userId,
+                BookingId = bookingId,
+                Message = message
             };
 
-            await _notificationRepository.AddAsync(notification);
-
-            // Optional: Send Email
-            SendEmail(dto.Email, "SmartWings - Booking Update", dto.Message);
+            await _notificationRepository.AddNotificationAsync(notification);
         }
-
-        private void SendEmail(string to, string subject, string body)
+        public async Task<IEnumerable<Notification>> GetNotificationsByUserIdAsync(Guid userId)
         {
-            try
-            {
-                var message = new MailMessage("noreply@smartwings.com", to, subject, body);
-                var client = new SmtpClient("smtp.gmail.com", 587)
-                {
-                    Credentials = new System.Net.NetworkCredential("your-email@gmail.com", "your-app-password"),
-                    EnableSsl = true
-                };
-                client.Send(message);
-            }
-            catch (Exception ex)
-            {
-                Console.WriteLine($"Email failed: {ex.Message}");
-            }
+            return await _notificationRepository.GetNotificationsByUserIdAsync(userId);
         }
+
     }
 }
