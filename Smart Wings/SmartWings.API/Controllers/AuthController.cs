@@ -13,21 +13,24 @@ using System.Threading.Tasks;
 
 namespace SmartWings.API.Controllers
 {
-    [ApiController]
-    [Route("api/auth")]
-    public class AuthController : ControllerBase
+    [ApiController] // 🔹 API Controller for Authentication
+    [Route("api/auth")] // 🔹 Base route for authentication endpoints
+    public class AuthController : ControllerBase // 🔹 Controller for managing authentication operations
     {
-        private readonly IAuthService _authService;
-        private readonly IConfiguration _configuration;
+        private readonly IAuthService _authService; // 🔹 Service for handling authentication logic
+        private readonly IConfiguration _configuration; // 🔹 Configuration for JWT settings
 
-        public AuthController(IAuthService authService, IConfiguration configuration)
+        public AuthController(IAuthService authService, IConfiguration configuration) // 🔹 Constructor to inject dependencies
         {
-            _authService = authService;
-            _configuration = configuration;
+            _authService = authService; // 🔹 Initialize the authentication service
+            _configuration = configuration; // 🔹 Initialize the configuration for JWT settings
         }
 
         // Register a new user
-        [HttpPost("register")]
+        // This endpoint allows new users to register by providing their details.
+        // It checks if the user already exists and returns an error if so.
+        // If the registration is successful, it returns the created user details.
+        [HttpPost("register")] // 🔹 Endpoint for user registration
         public async Task<IActionResult> Register([FromBody] UserRegisterDto dto)
         {
             var exists = await _authService.UserExistsAsync(new UserExistsDto { Email = dto.Email });
@@ -39,6 +42,9 @@ namespace SmartWings.API.Controllers
         }
 
         // 🔹 Login and generate JWT token
+        // This endpoint allows users to log in by providing their email and password.
+        // If the credentials are valid, it generates a JWT token and returns it along with user details.
+        // If the credentials are invalid, it returns an unauthorized error.
         [HttpPost("login")]
         [AllowAnonymous]
         public async Task<IActionResult> Login([FromBody] UserLoginDto login)
@@ -61,6 +67,9 @@ namespace SmartWings.API.Controllers
         }
 
         // 🔹 Logout
+        // This endpoint allows users to log out.
+        // It calls the logout method in the authentication service.
+        // It returns a success message upon successful logout.
         [HttpPost("logout")]
         public async Task<IActionResult> Logout()
         {
@@ -69,6 +78,9 @@ namespace SmartWings.API.Controllers
         }
 
         // 🔹 Reset password
+        // This endpoint allows users to reset their password by providing their email and new password.
+        // It checks if the user exists and updates the password if found.
+        // If the user is not found, it returns a not found error.
         [HttpPut("reset-password")]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
         {
@@ -77,6 +89,9 @@ namespace SmartWings.API.Controllers
         }
 
         // 🔹 Check if user exists
+        // This endpoint checks if a user exists by their email.
+        // It returns a boolean indicating whether the user exists or not.
+        // This is useful for registration and login processes.
         [HttpPost("exists")]
         [AllowAnonymous]
         public async Task<IActionResult> UserExists([FromBody] UserExistsDto dto)

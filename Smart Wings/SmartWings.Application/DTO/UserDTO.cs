@@ -22,9 +22,8 @@ namespace SmartWings.Application.DTO
         public string CurrentPassword { get; set; }  // Optional -  validate before change
         public string NewPassword { get; set; }
     }
-
-    public class UserDeleteDto
+    public class UserDeleteByEmailDto
     {
-        public Guid UserId { get; set; }
+        public string Email { get; set; }
     }
 }
