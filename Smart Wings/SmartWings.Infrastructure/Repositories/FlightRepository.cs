@@ -117,7 +117,7 @@ namespace SmartWings.Infrastructure.Repositories
         public async Task<IEnumerable<Flight>> GetAvailableFlightsAsync()
         {
             return await _context.Flights
-                                 .Where(f => f.Status == "Scheduled")
+                                 .Where(f => f.Status == "Available")
                                  .Include(f => f.AirCraft)
                                  .ToListAsync();
         }
