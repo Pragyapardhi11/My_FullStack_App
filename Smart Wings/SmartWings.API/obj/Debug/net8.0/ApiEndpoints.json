@@ -565,15 +565,15 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.UserController",
-    "Method": "DeleteUser",
-    "RelativePath": "api/users/{userId}",
+    "Method": "DeleteUserByEmail",
+    "RelativePath": "api/users/by-email",
     "HttpMethod": "DELETE",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "userId",
-        "Type": "System.Guid",
+        "Name": "dto",
+        "Type": "SmartWings.Application.DTO.UserDeleteByEmailDto",
         "IsRequired": true
       }
     ],

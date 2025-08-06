@@ -37,5 +37,25 @@ namespace SmartWings.Infrastructure.Contracts
         /// <param name="newDate">The new departure date and time.</param>
         /// <returns>True if rescheduling is successful; otherwise, false.</returns>
         Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate);
+
+
+        /// <summary>
+        /// Retrieves available seats for a given flight.
+        /// </summary>
+        /// <param name="flightId">The flight ID.</param>
+        /// <param name="count">Number of seats needed.</param>
+        /// <returns>List of available seats.</returns>
+        Task<List<Seat>> GetAvailableSeatsAsync(Guid flightId, string travelClass, int count);
+
+        /// <summary>
+        /// Marks the specified seats as booked.
+        /// </summary>
+        /// <param name="seatIds">List of seat IDs to mark as booked.</param>
+        /// <returns>Task representing the operation.</returns>
+        Task MarkSeatsAsBookedAsync(List<Guid> seatIds);
+
+
+
+
     }
 }

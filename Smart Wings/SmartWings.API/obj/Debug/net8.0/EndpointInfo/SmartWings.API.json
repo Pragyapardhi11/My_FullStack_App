@@ -980,22 +980,32 @@
             "description": "OK"
           }
         }
-      },
+      }
+    },
+    "/api/users/by-email": {
       "delete": {
         "tags": [
           "User"
         ],
-        "parameters": [
-          {
-            "name": "userId",
-            "in": "path",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "format": "uuid"
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDeleteByEmailDto"
+              }
+            },
+            "text/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDeleteByEmailDto"
+              }
+            },
+            "application/*+json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserDeleteByEmailDto"
+              }
             }
           }
-        ],
+        },
         "responses": {
           "200": {
             "description": "OK"
@@ -1121,7 +1131,7 @@
         "required": [
           "bookingReferenceId",
           "class",
-          "seatNumber",
+          "passengerCount",
           "status"
         ],
         "type": "object",
@@ -1137,11 +1147,6 @@
           "flightId": {
             "type": "string",
             "format": "uuid"
-          },
-          "seatNumber": {
-            "maxLength": 10,
-            "minLength": 0,
-            "type": "string"
           },
           "class": {
             "maxLength": 20,
@@ -1160,6 +1165,12 @@
             "maxLength": 20,
             "minLength": 0,
             "type": "string"
+          },
+          "passengerCount": {
+            "maximum": 10,
+            "minimum": 1,
+            "type": "integer",
+            "format": "int32"
           },
           "bookingReferenceId": {
             "maxLength": 25,
@@ -1181,6 +1192,13 @@
               "$ref": "#/components/schemas/Notification"
             },
             "nullable": true
+          },
+          "passengers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/Passenger"
+            },
+            "nullable": true
           }
         },
         "additionalProperties": false
@@ -1198,6 +1216,13 @@
           },
           "class": {
             "type": "string",
+            "nullable": true
+          },
+          "passengers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PassengerRequestDto"
+            },
             "nullable": true
           }
         },
@@ -1470,6 +1495,84 @@
         },
         "additionalProperties": false
       },
+      "Passenger": {
+        "required": [
+          "fullName",
+          "gender",
+          "passportNumber",
+          "seatNumber"
+        ],
+        "type": "object",
+        "properties": {
+          "passengerId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "fullName": {
+            "maxLength": 100,
+            "minLength": 0,
+            "type": "string"
+          },
+          "age": {
+            "maximum": 120,
+            "minimum": 0,
+            "type": "integer",
+            "format": "int32"
+          },
+          "gender": {
+            "maxLength": 10,
+            "minLength": 0,
+            "type": "string"
+          },
+          "passportNumber": {
+            "maxLength": 20,
+            "minLength": 0,
+            "type": "string"
+          },
+          "seatNumber": {
+            "maxLength": 5,
+            "minLength": 1,
+            "type": "string"
+          },
+          "bookingId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "booking": {
+            "$ref": "#/components/schemas/Booking"
+          },
+          "seatId": {
+            "type": "string",
+            "format": "uuid"
+          },
+          "seat": {
+            "$ref": "#/components/schemas/Seat"
+          }
+        },
+        "additionalProperties": false
+      },
+      "PassengerRequestDto": {
+        "type": "object",
+        "properties": {
+          "fullName": {
+            "type": "string",
+            "nullable": true
+          },
+          "age": {
+            "type": "integer",
+            "format": "int32"
+          },
+          "gender": {
+            "type": "string",
+            "nullable": true
+          },
+          "passportNumber": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
       "Payment": {
         "type": "object",
         "properties": {
@@ -1677,6 +1780,16 @@
             "items": {
               "$ref": "#/components/schemas/Notification"
             },
+            "nullable": true
+          }
+        },
+        "additionalProperties": false
+      },
+      "UserDeleteByEmailDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
             "nullable": true
           }
         },

@@ -140,6 +140,78 @@ namespace SmartWings.Infrastructure.Repositories
             }
         }
 
+        public async Task<List<Seat>> GetAvailableSeatsAsync(Guid flightId, string travelClass, int count)
+        {
+            try
+            {
+                return await _context.Seats
+                    .Where(s => s.FlightId == flightId
+                                && s.Class == travelClass
+                                && !s.IsBooked)
+                    .Take(count)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving available seats.", ex);
+            }
+        }
+
+
+
+        public async Task MarkSeatsAsBookedAsync(List<Guid> seatIds)
+        {
+            try
+            {
+                var seats = await _context.Seats
+                    .Where(s => seatIds.Contains(s.SeatId))
+                    .ToListAsync();
+
+                foreach (var seat in seats)
+                {
+                    seat.IsBooked = true;
+                }
+
+                await _context.SaveChangesAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while marking seats as booked.", ex);
+            }
+        }
+
+        public async Task<List<Booking>> GetBookingsByUserAsync(Guid userId)
+        {
+            try
+            {
+                return await _context.Bookings
+                    .Include(b => b.Flight)
+                    .Where(b => b.UserId == userId)
+                    .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving bookings for the user.", ex);
+            }
+        }
+
+        public async Task<Booking> GetBookingByIdAsync(Guid bookingId)
+        {
+            try
+            {
+                return await _context.Bookings
+                    .Include(b => b.Flight)
+                    .Include(b => b.User)
+                    .FirstOrDefaultAsync(b => b.BookingId == bookingId);
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving the booking by BookingId.", ex);
+            }
+        }
+
+
+
         /// <summary>
         /// Generates a unique reference ID for a booking using the current UTC timestamp and random number.
         /// </summary>

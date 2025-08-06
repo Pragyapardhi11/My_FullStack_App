@@ -5,17 +5,20 @@ using SmartWings.Infrastructure.Contracts;
 using System;
 using System.Collections.Generic;
 using System.Linq;
-using System.Text;
 using System.Threading.Tasks;
 
 namespace SmartWings.Application.Services
 {
     public class BookingService : IBookingService
     {
-        private readonly IBookingRepository _bookingRepo; // Booking data access
-        private readonly IFlightRepository _flightRepo;   // Flight data access
+        private readonly IBookingRepository _bookingRepo;
+        private readonly IFlightRepository _flightRepo;
 
-        public BookingService(IBookingRepository bookingRepo, IFlightRepository flightRepo)
+        private const int MaxPassengersPerBooking = 6;
+
+        public BookingService(
+            IBookingRepository bookingRepo,
+            IFlightRepository flightRepo)
         {
             _bookingRepo = bookingRepo;
             _flightRepo = flightRepo;
@@ -25,98 +28,92 @@ namespace SmartWings.Application.Services
         {
             try
             {
-                // Retrieve the selected flight's full details from the DB
                 var flight = await _flightRepo.GetFlightByIdAsync(dto.FlightId);
-                if (flight == null) return null; // Flight doesn't exist
+                if (flight == null) return null;
 
-                // Randomly assign seat number based on class and aircraft info
-                var seat = GenerateSeatNumber(dto.Class, flight.AirCraft);
+                // Validate passenger count
+                if (dto.Passengers == null || dto.Passengers.Count is < 1 or > MaxPassengersPerBooking)
+                {
+                    throw new ArgumentOutOfRangeException(nameof(dto.Passengers),
+                        $"You can book between 1 and {MaxPassengersPerBooking} passengers.");
+                }
 
-                // Determine fare for selected class
-                var fare = CalculateFare(dto.Class, flight);
+                // Check seat availability
+                var availableSeats = await _bookingRepo.GetAvailableSeatsAsync(dto.FlightId, dto.Class, dto.Passengers.Count);
+                if (availableSeats.Count < dto.Passengers.Count)
+                {
+                    throw new InvalidOperationException(
+                        $"Only {availableSeats.Count} seats available for travel class '{dto.Class}'. " +
+                        $"Cannot accommodate {dto.Passengers.Count} passengers.");
+                }
 
-                // Construct booking object
+                // Assign seats
+                var assignedSeats = availableSeats.Take(dto.Passengers.Count).ToList();
+                var passengers = dto.Passengers.Select((p, index) => new Passenger
+                {
+                    FullName = p.FullName,
+                    Age = p.Age,
+                    Gender = p.Gender,
+                    PassportNumber = p.PassportNumber,
+                    //SeatNumber = assignedSeats[index].SeatNumber,
+                    SeatId = assignedSeats[index].SeatId,
+                    SeatNumber = assignedSeats[index].SeatNumber // optional, for display
+                }).ToList();
+
+                // Calculate total fare
+                var farePerPassenger = CalculateFare(dto.Class, flight);
+                var totalFare = farePerPassenger * passengers.Count;
+
+                // Create booking
                 var booking = new Booking
                 {
-                    BookingId = Guid.NewGuid(), // Generate unique ID
+                    BookingId = Guid.NewGuid(),
+                    BookingReferenceId = GenerateReferenceId(),
                     UserId = dto.UserId,
                     FlightId = dto.FlightId,
-                    SeatNumber = seat,
                     Class = dto.Class,
-                    TotalAmount = fare
+                    TotalAmount = totalFare,
+                    Status = "Confirmed",
+                    BookingDate = DateTime.UtcNow,
+                    PassengerCount = passengers.Count,
+                    Passengers = passengers
                 };
 
-                // Save booking via repository (which sets date, status, reference ID)
                 var savedBooking = await _bookingRepo.CreateBookingAsync(booking);
+                await _bookingRepo.MarkSeatsAsBookedAsync(assignedSeats.Select(s => s.SeatId).ToList());
 
-                // Map entity to DTO and return it
-                return MapToDto(savedBooking);
+                return MapToDto(savedBooking, flight);
             }
             catch (Exception)
             {
-                // Log exception if needed
-                throw;
+                throw; // Optionally log and wrap exception
             }
         }
 
         public async Task<BookingDetailsDto> GetBookingDetailsAsync(string referenceId)
         {
-            try
-            {
-                var booking = await _bookingRepo.GetBookingByReferenceIdAsync(referenceId);
-                return booking == null ? null : MapToDto(booking); // Null if not found
-            }
-            catch (Exception)
-            {
-                // Log exception if needed
-                throw;
-            }
+            var booking = await _bookingRepo.GetBookingByReferenceIdAsync(referenceId);
+            if (booking == null) return null;
+
+            var flight = await _flightRepo.GetFlightByIdAsync(booking.FlightId);
+            return MapToDto(booking, flight);
         }
 
         public async Task<bool> CancelBookingAsync(string referenceId)
         {
-            try
-            {
-                return await _bookingRepo.CancelBookingAsync(referenceId);
-            }
-            catch (Exception)
-            {
-                // Log exception if needed
-                throw;
-            }
+            return await _bookingRepo.CancelBookingAsync(referenceId);
         }
 
         public async Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate)
         {
-            try
-            {
-                return await _bookingRepo.RescheduleBookingAsync(referenceId, newDate);
-            }
-            catch (Exception)
-            {
-                // Log exception if needed
-                throw;
-            }
+            return await _bookingRepo.RescheduleBookingAsync(referenceId, newDate);
         }
 
-        // ------------------------ Helper Methods ------------------------
+        // ------------------------ Helpers ------------------------
 
-        // Generates a random seat number based on travel class and aircraft.
-        private string GenerateSeatNumber(string travelClass, AirCraft aircraft)
-        {
-            int maxSeats = travelClass switch
-            {
-                "Business" => aircraft.BusinessSeats,
-                _ => aircraft.EconomySeats
-            };
+        private string GenerateReferenceId() =>
+            Guid.NewGuid().ToString().Substring(0, 8).ToUpper();
 
-            int number = new Random().Next(1, maxSeats + 1); // Random seat within class capacity
-            string prefix = travelClass.StartsWith("B") ? "B" : "E"; // Add prefix to visually differentiate
-
-            return $"{prefix}{number:D3}"; // Format: "B023" or "E104"
-        }
-
-        // Calculates the fare for the selected class from flight data.
         private decimal CalculateFare(string travelClass, Flight flight) =>
             travelClass switch
             {
@@ -124,20 +121,29 @@ namespace SmartWings.Application.Services
                 _ => flight.PriceEconomy
             };
 
-        // Maps Booking entity to BookingDetailsDto.
-        private BookingDetailsDto MapToDto(Booking b) => new BookingDetailsDto
+
+
+        private BookingDetailsDto MapToDto(Booking b, Flight flight) => new BookingDetailsDto
         {
-            Userid=b.UserId,
-            BookingId=b.BookingId,
+            BookingId = b.BookingId,
             BookingReference = b.BookingReferenceId,
-            FlightNumber = b.Flight.FlightNumber,
-            Origin = b.Flight.Origin,
-            Destination = b.Flight.Destination,
-            SeatNumber = b.SeatNumber,
+            Userid = b.UserId,
+            FlightNumber = flight.FlightNumber,
+            Origin = flight.Origin,
+            Destination = flight.Destination,
             Class = b.Class,
             TotalAmount = b.TotalAmount,
             Status = b.Status,
-            BookingDate = b.BookingDate
+            BookingDate = b.BookingDate,
+            PassengerCount = b.PassengerCount, // Reflect count in DTO
+            Passengers = b.Passengers.Select(p => new PassengerDetailsDto
+            {
+                FullName = p.FullName,
+                Age = p.Age,
+                Gender = p.Gender,
+                PassportNumber = p.PassportNumber,
+                SeatNumber = p.SeatNumber
+            }).ToList()
         };
     }
 }

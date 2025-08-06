@@ -14,7 +14,7 @@ namespace SmartWings.API.Controllers
         {
             _userService = userService; // Initialize the user service
         }
-        
+
 
         // Get all users
         // This endpoint retrieves all active users from the system.
@@ -54,6 +54,6 @@ namespace SmartWings.API.Controllers
             var deleted = await _userService.DeleteUserByEmailAsync(dto.Email);
             return deleted ? NoContent() : NotFound("User not found or already inactive.");
         }
-        
+
     }
 }

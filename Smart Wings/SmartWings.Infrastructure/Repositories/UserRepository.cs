@@ -19,7 +19,7 @@ namespace SmartWings.Infrastructure.Repositories
             _context = context;
         }
 
-        
+
         // Retrieves a user by their unique identifier.
         // Returns the user if found and active, otherwise returns null.
         public async Task<User> GetUserByIdAsync(Guid userId)
@@ -39,7 +39,7 @@ namespace SmartWings.Infrastructure.Repositories
         // Returns the updated user if successful, otherwise returns null.
         // If the user does not exist or is inactive, it returns null.
         // If the password hash is not provided, it retains the existing hash.
-        
+
         public async Task<User> UpdateUserAsync(User updatedUser)
         {
             var existingUser = await _context.Users.FirstOrDefaultAsync(u => u.UserId == updatedUser.UserId);
@@ -68,6 +68,6 @@ namespace SmartWings.Infrastructure.Repositories
             await _context.SaveChangesAsync();
             return true;
         }
-        
+
     }
 }

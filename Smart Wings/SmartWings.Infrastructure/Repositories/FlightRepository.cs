@@ -63,12 +63,59 @@ namespace SmartWings.Infrastructure.Repositories
 
         public async Task<Flight> ScheduleFlightAsync(Flight flight)
         {
-            
-            
             _context.Flights.Add(flight);
             await _context.SaveChangesAsync();
+
+            var aircraft = await _context.AirCrafts.FindAsync(flight.AircraftId);
+            if (aircraft != null)
+            {
+                await InitializeSeatsForFlightAsync(flight.FlightId);
+            }
+
             return flight;
         }
+
+
+
+        public async Task InitializeSeatsForFlightAsync(Guid flightId)
+        {
+            var flight = await _context.Flights
+                                       .Include(f => f.AirCraft)
+                                       .FirstOrDefaultAsync(f => f.FlightId == flightId);
+
+            if (flight == null || flight.AirCraft == null)
+                throw new InvalidOperationException("Flight or associated aircraft not found.");
+
+            var seats = new List<Seat>();
+
+            // Business Class Seats
+            for (int i = 1; i <= flight.AirCraft.BusinessSeats; i++)
+            {
+                seats.Add(new Seat
+                {
+                    FlightId = flight.FlightId,
+                    SeatNumber = $"B{i:D2}",      // B01, B02...
+                    Class = "Business",
+                    IsBooked = false
+                });
+            }
+
+            // Economy Class Seats
+            for (int i = 1; i <= flight.AirCraft.EconomySeats; i++)
+            {
+                seats.Add(new Seat
+                {
+                    FlightId = flight.FlightId,
+                    SeatNumber = $"E{i:D2}",      // E01, E02...
+                    Class = "Economy",
+                    IsBooked = false
+                });
+            }
+
+            await _context.Seats.AddRangeAsync(seats);
+            await _context.SaveChangesAsync();
+        }
+
 
         public async Task<Flight> UpdateFlightAsync(Flight flight)
         {
@@ -89,16 +136,16 @@ namespace SmartWings.Infrastructure.Repositories
                                  .FirstOrDefaultAsync(f => f.FlightId == flightId);
         }
 
-        public async Task<IEnumerable<Flight>> GetAllFlightsAsync(string? origin,string? destination, DateTime? departureDate)
+        public async Task<IEnumerable<Flight>> GetAllFlightsAsync(string? origin, string? destination, DateTime? departureDate)
         {
             var flights = _context.Flights.AsQueryable();
 
-            if(!string.IsNullOrEmpty(origin))
+            if (!string.IsNullOrEmpty(origin))
             {
                 flights = flights.Where(f => f.Origin == origin);
             }
 
-            if(!string.IsNullOrEmpty(destination))
+            if (!string.IsNullOrEmpty(destination))
             {
                 flights = flights.Where(f => f.Destination == destination);
             }

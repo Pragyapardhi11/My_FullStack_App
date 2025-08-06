@@ -49,8 +49,6 @@ namespace SmartWings.API.Controllers
          $"from {result.Origin} to {result.Destination} has been successfully confirmed."
      );
 
-
-
             return Ok(result); // Return booking confirmation
         }
 

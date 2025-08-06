@@ -20,11 +20,11 @@ namespace SmartWings.Application.Services
         {
             _userRepository = userRepository; // Initialize the user repository
         }
-        
+
 
         // Retrieves a user by their unique identifier.
         // Returns a UserReadDto if found, otherwise returns null.
-        public async Task<UserReadDto> GetUserByIdAsync(Guid userId) 
+        public async Task<UserReadDto> GetUserByIdAsync(Guid userId)
         {
             var user = await _userRepository.GetUserByIdAsync(userId);
             return user == null ? null : MapToReadDto(user);
@@ -107,6 +107,6 @@ namespace SmartWings.Application.Services
             var hash = HashPassword(password);
             return hash == storedHash;
         }
-        
+
     }
 }

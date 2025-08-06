@@ -25,6 +25,9 @@ namespace SmartWings.Domain
         public bool IsBooked { get; set; }
 
         public Flight Flight { get; set; }
+
+
+
     }
 
 }

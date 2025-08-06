@@ -6,7 +6,7 @@ using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Repositories
 {
-    public class PaymentRepository : IPaymentRepository
+    public class PaymentRepository : Domain.Interfaces.IPaymentRepository
     {
         private readonly FlightDbContext _context;
 

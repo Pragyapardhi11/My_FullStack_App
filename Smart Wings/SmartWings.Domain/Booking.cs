@@ -16,9 +16,6 @@ namespace SmartWings.Domain
         [ForeignKey("Flight")]
         public Guid FlightId { get; set; } // Foreign key to the Flight entity
 
-        [Required, StringLength(10)]
-        public required string SeatNumber { get; set; } // Seat number selected by the user
-
         [Required, StringLength(20)]
         public string Class { get; set; } // Travel class (e.g., Economy, Business)
 
@@ -30,6 +27,11 @@ namespace SmartWings.Domain
         [Required, StringLength(20)]
         public string Status { get; set; } // Booking status (Confirmed, Cancelled, etc.)
 
+        [Required]
+        [Range(1, 10, ErrorMessage = "Passenger count must be at least 1.")]
+        public int PassengerCount { get; set; } // Total number of passengers in the booking
+
+
         [Required, StringLength(25)]
         public string BookingReferenceId { get; set; } // Unique reference ID for tracking
 
@@ -40,5 +42,8 @@ namespace SmartWings.Domain
         public Payment Payment { get; set; } // Navigation property to Payment (one-to-one)
 
         public ICollection<Notification> Notifications { get; set; } = new List<Notification>(); // Related notifications; initialized to avoid null reference
+
+        public ICollection<Passenger> Passengers { get; set; } = new List<Passenger>();
+
     }
 }

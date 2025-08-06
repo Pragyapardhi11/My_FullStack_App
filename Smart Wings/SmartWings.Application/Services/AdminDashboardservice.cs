@@ -6,7 +6,7 @@ using SmartWings.Infrastructure.Contracts;
 
 namespace SmartWings.Application.Services
 {
-    public class AdminDashboardService: IAdminDashboardService
+    public class AdminDashboardService : IAdminDashboardService
     {
         private readonly IAdminDashboardContract _contract;
         public AdminDashboardService(IAdminDashboardContract contract)
@@ -22,7 +22,7 @@ namespace SmartWings.Application.Services
                 BookingId = b.BookingId,
                 UserFullName = b.User.UserName,
                 FlightNumber = b.Flight.FlightNumber,
-                SeatNumber = b.SeatNumber,
+                SeatNumbers = string.Join(", ", b.Passengers.Select(p => p.SeatNumber)),
                 Class = b.Class,
                 TotalAmount = b.Payment?.Booking?.TotalAmount ?? 0, // Fixed line
                 Status = b.Status

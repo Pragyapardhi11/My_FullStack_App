@@ -1,7 +1,7 @@
 ﻿
 namespace SmartWings.Application.DTO
-{ 
- public class DashBoardBookingDetailDto
+{
+    public class DashBoardBookingDetailDto
     {
         public Guid BookingId { get; set; }
         public string FlightNumber { get; set; }
@@ -13,4 +13,4 @@ namespace SmartWings.Application.DTO
         public DateTime BookingDate { get; set; }
     }
 
- }
+}
