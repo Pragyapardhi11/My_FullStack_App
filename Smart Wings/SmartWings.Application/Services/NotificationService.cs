@@ -4,6 +4,7 @@ using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
 using System;
 using System.Net.Mail;
+using System.Net;
 using System.Threading.Tasks;
 
 namespace SmartWings.Application.Services
@@ -30,21 +31,27 @@ namespace SmartWings.Application.Services
 
             await _notificationRepository.AddNotificationAsync(notification);
 
-            // Mandatory Email Sending
-            SendEmail(email, "SmartWings - Booking Notification", message);
+            // Send email with proper SMTP credentials
+            await SendEmailAsync(email, "SmartWings - Booking Notification", message);
         }
 
-        private void SendEmail(string to, string subject, string body)
+        private async Task SendEmailAsync(string to, string subject, string body)
         {
             try
             {
-                var mail = new MailMessage("noreply@smartwings.com", to, subject, body);
+                var fromEmail = "your-email@gmail.com";
+                var fromPassword = "your-app-password"; // App password or secure credential
+
+                var mail = new MailMessage(fromEmail, to, subject, body);
+                mail.IsBodyHtml = true;
+
                 var smtpClient = new SmtpClient("smtp.gmail.com", 587)
                 {
-                    Credentials = new System.Net.NetworkCredential("your-email@gmail.com", "your-app-password"),
+                    Credentials = new NetworkCredential(fromEmail, fromPassword),
                     EnableSsl = true
                 };
-                smtpClient.Send(mail);
+
+                await smtpClient.SendMailAsync(mail);
             }
             catch (Exception ex)
             {
@@ -58,4 +65,3 @@ namespace SmartWings.Application.Services
         }
     }
 }
-
