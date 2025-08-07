@@ -43,12 +43,12 @@ namespace SmartWings.Application.Services
             await SendEmailAsync(user.Email, "SmartWings - Booking Notification", message);
         }
 
-        private async Task SendEmailAsync(string to, string subject, string body)
+        public async Task SendEmailAsync(string to, string subject, string body)
         {
             try
             {
-                var fromEmail = "your-email@gmail.com";
-                var fromPassword = "your-app-password";
+                var fromEmail = "krishnapriyau03@gmail.com";
+                var fromPassword = "16-digit-password";
 
                 var mail = new MailMessage(fromEmail, to, subject, body)
                 {

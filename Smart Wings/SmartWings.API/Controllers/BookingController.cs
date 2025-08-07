@@ -14,17 +14,19 @@ namespace SmartWings.API.Controllers
     {
         private readonly IBookingService _bookingService;
         private readonly INotificationService _notificationService;
-
-        public BookingController(IBookingService bookingService, INotificationService notificationService)
+        private readonly IUserService _userService;
+        public BookingController(IBookingService bookingService, INotificationService notificationService, IUserService userService)
         {
             _bookingService = bookingService;
             _notificationService = notificationService;
+            _userService=userService;
         }
 
         [HttpPost("book")]
         public async Task<IActionResult> BookFlight([FromBody] BookingRequestDto dto)
         {
             var result = await _bookingService.CreateBookingAsync(dto);
+            var userdetails = await _userService.GetUserByIdAsync(result.Userid);
 
             if (result == null)
                 return BadRequest("Invalid flight selection or booking failed.");
@@ -34,6 +36,8 @@ namespace SmartWings.API.Controllers
                 result.BookingId,
                 $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed."
             );
+            await _notificationService.SendEmailAsync(userdetails.Email,"Booking confirmed..Congratulations", $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed.");
+          //  Task SendEmailAsync(string to, string subject, string body)// these are the parameters of sending email function
 
             return Ok(result);
         }
@@ -53,7 +57,7 @@ namespace SmartWings.API.Controllers
         public async Task<IActionResult> CancelBooking(string referenceId)
         {
             var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
-
+            var userdetails = await _userService.GetUserByIdAsync(booking.Userid);
             if (booking == null)
                 return NotFound("Cannot cancel this booking.");
 
@@ -66,6 +70,8 @@ namespace SmartWings.API.Controllers
                     booking.BookingId,
                     $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been cancelled."
                 );
+                await _notificationService.SendEmailAsync(userdetails.Email, "Booking Cancellation request accepted..", $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been cancelled");
+                //  Task SendEmailAsync(string to, string subject, string body)// these are the parameters of sending email function
             }
 
             return success ? Ok("Booking cancelled successfully.") : NotFound("Failed to cancel booking.");

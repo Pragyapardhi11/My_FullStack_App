@@ -12,8 +12,8 @@ using SmartWings.Infrastructure.DataContext;
 namespace SmartWings.Infrastructure.Migrations
 {
     [DbContext(typeof(FlightDbContext))]
-    [Migration("20250806191750_AddCommitsInitial")]
-    partial class AddCommitsInitial
+    [Migration("20250807110933_initial")]
+    partial class initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
