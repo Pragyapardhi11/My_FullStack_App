@@ -1,6 +1,4 @@
 using Microsoft.AspNetCore.Mvc;
-using SmartWings.Application.DTOs;
-using SmartWings.Application.Interfaces;
 using SmartWings.Domain;
 using System;
 using System.Collections.Generic;

@@ -1224,10 +1224,6 @@
               "$ref": "#/components/schemas/PassengerRequestDto"
             },
             "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
           }
         },
         "additionalProperties": false

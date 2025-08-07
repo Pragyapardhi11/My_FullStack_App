@@ -1,4 +1,5 @@
 ﻿using System;
+using System.Collections.Generic;
 
 namespace SmartWings.Application.DTO
 {
@@ -9,7 +10,6 @@ namespace SmartWings.Application.DTO
         public Guid FlightId { get; set; }         // ID of the selected flight
         public string Class { get; set; }          // Travel class: Economy, Business, etc.
         public List<PassengerRequestDto> Passengers { get; set; } // List of passengers to be booked
-        public string Email { get; set; }          // ✅ Added: Email for sending notifications
     }
 
     // DTO used to return clean booking data back to the client
@@ -23,11 +23,9 @@ namespace SmartWings.Application.DTO
         public string Destination { get; set; }          // Flight arrival location
         public string Class { get; set; }                // Travel class of the booking
         public decimal TotalAmount { get; set; }         // Total fare charged
-        public string Status { get; set; }               // Current booking status (Confirmed, Cancelled, etc.)
+        public string Status { get; set; }               // Current booking status
         public DateTime BookingDate { get; set; }        // Date and time when booking was made
         public int PassengerCount { get; set; }          // Total number of passengers
         public List<PassengerDetailsDto> Passengers { get; set; } // List of passengers
-
-        public string Email { get; set; }                // ✅ Added: Email for sending notifications
     }
 }

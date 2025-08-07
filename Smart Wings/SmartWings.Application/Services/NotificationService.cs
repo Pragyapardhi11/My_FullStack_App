@@ -1,25 +1,35 @@
 ﻿using SmartWings.Application.Contracts;
-using SmartWings.Application.DTOs;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.DataContext;
 using System;
 using System.Net.Mail;
 using System.Net;
 using System.Threading.Tasks;
+using Microsoft.EntityFrameworkCore;
 
 namespace SmartWings.Application.Services
 {
     public class NotificationService : INotificationService
     {
         private readonly INotificationRepository _notificationRepository;
+        private readonly FlightDbContext _context;
 
-        public NotificationService(INotificationRepository notificationRepository)
+        public NotificationService(INotificationRepository notificationRepository, FlightDbContext context)
         {
             _notificationRepository = notificationRepository;
+            _context = context;
         }
 
-        public async Task CreateNotificationAsync(Guid userId, Guid bookingId, string message, string email)
+        public async Task CreateNotificationAsync(Guid userId, Guid bookingId, string message)
         {
+            var user = await _context.Users.FirstOrDefaultAsync(u => u.UserId == userId);
+            if (user == null || string.IsNullOrWhiteSpace(user.Email))
+            {
+                Console.WriteLine("Email sending skipped: User email not found.");
+                return;
+            }
+
             var notification = new Notification
             {
                 UserId = userId,
@@ -30,9 +40,7 @@ namespace SmartWings.Application.Services
             };
 
             await _notificationRepository.AddNotificationAsync(notification);
-
-            // Send email with proper SMTP credentials
-            await SendEmailAsync(email, "SmartWings - Booking Notification", message);
+            await SendEmailAsync(user.Email, "SmartWings - Booking Notification", message);
         }
 
         private async Task SendEmailAsync(string to, string subject, string body)
@@ -40,10 +48,12 @@ namespace SmartWings.Application.Services
             try
             {
                 var fromEmail = "your-email@gmail.com";
-                var fromPassword = "your-app-password"; // App password or secure credential
+                var fromPassword = "your-app-password";
 
-                var mail = new MailMessage(fromEmail, to, subject, body);
-                mail.IsBodyHtml = true;
+                var mail = new MailMessage(fromEmail, to, subject, body)
+                {
+                    IsBodyHtml = true
+                };
 
                 var smtpClient = new SmtpClient("smtp.gmail.com", 587)
                 {
