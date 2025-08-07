@@ -1,24 +1,51 @@
 ﻿using System;
 using System.Threading.Tasks;
 using SmartWings.Application.Interfaces;
+using SmartWings.Domain;
+using SmartWings.Domain.Interfaces;
 
 namespace SmartWings.Application.Services
 {
     public class PaymentService : IPaymentService
     {
-        public async Task<bool> ProcessPaymentAsync(Guid bookingId, string upiId)
+        private readonly IPaymentRepository _paymentRepository;
+
+        public PaymentService(IPaymentRepository paymentRepository)
         {
-            // Basic UPI format validation
-            if (string.IsNullOrWhiteSpace(upiId) || !upiId.Contains("@"))
-                return false;
+            _paymentRepository = paymentRepository;
+        }
 
-            // Simulate success - in real life, connect to a payment gateway
-            Console.WriteLine($"[PaymentService] UPI Payment successful for Booking ID: {bookingId} via UPI: {upiId}");
+        public async Task<bool> ProcessPaymentAsync(Guid bookingId, Guid userId, string? upiId, string? cardNumber, string? cvv, string paymentMethod)
+        {
+            bool isValid = false;
 
-            // Simulated delay (e.g., external service call)
-            await Task.Delay(500);
+            switch (paymentMethod.ToLower())
+            {
+                case "upi":
+                    isValid = !string.IsNullOrWhiteSpace(upiId) && upiId.Contains("@");
+                    break;
+                case "creditcard":
+                case "debitcard":
+                    isValid = !string.IsNullOrWhiteSpace(cardNumber) && cardNumber.Length == 16 && !string.IsNullOrWhiteSpace(cvv) && cvv.Length == 3;
+                    break;
+                default:
+                    return false;
+            }
 
+            if (!isValid) return false;
+
+            var payment = new Payment
+            {
+                BookingId = bookingId,
+                UserId = userId,
+                PaymentMethod = paymentMethod,
+                PaymentDate = DateTime.UtcNow,
+                Status = "Completed"
+            };
+
+            await _paymentRepository.AddAsync(payment);
             return true;
         }
     }
 }
+

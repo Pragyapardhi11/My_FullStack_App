@@ -18,17 +18,16 @@ namespace SmartWings.API.Controllers
             _paymentService = paymentService;
         }
 
-        [HttpPost("upi")]
-        public async Task<IActionResult> ProcessUpiPayment([FromBody] PaymentRequestDto dto)
+        [HttpPost("process")]
+        public async Task<IActionResult> ProcessPayment([FromBody] PaymentRequestDto dto)
         {
             if (!ModelState.IsValid)
                 return BadRequest(ModelState);
 
-            // Updated to use the correct method from IPaymentService
-            var isSuccess = await _paymentService.ProcessPaymentAsync(dto.BookingId, dto.UpiId);
+            var isSuccess = await _paymentService.ProcessPaymentAsync(dto.BookingId, dto.UserId, dto.UpiId, dto.CardNumber, dto.CVV, dto.PaymentMethod);
 
             if (!isSuccess)
-                return BadRequest(new { message = "UPI Payment Failed. Invalid UPI ID." });
+                return BadRequest(new { message = $"{dto.PaymentMethod} Payment Failed. Invalid credentials." });
 
             return Ok(new
             {

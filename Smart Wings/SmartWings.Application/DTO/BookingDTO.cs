@@ -1,17 +1,15 @@
 ﻿using System;
 
-
 namespace SmartWings.Application.DTO
 {
     // DTO used when a user submits a booking request
     public class BookingRequestDto
     {
-
         public Guid UserId { get; set; }           // ID of the user making the booking
         public Guid FlightId { get; set; }         // ID of the selected flight
         public string Class { get; set; }          // Travel class: Economy, Business, etc.
-
         public List<PassengerRequestDto> Passengers { get; set; } // List of passengers to be booked
+        public string Email { get; set; }          // ✅ Added: Email for sending notifications
     }
 
     // DTO used to return clean booking data back to the client
@@ -23,13 +21,13 @@ namespace SmartWings.Application.DTO
         public string FlightNumber { get; set; }         // Flight number (e.g., AI203)
         public string Origin { get; set; }               // Flight departure location
         public string Destination { get; set; }          // Flight arrival location
-        //public string SeatNumber { get; set; }           // Assigned seat number
         public string Class { get; set; }                // Travel class of the booking
         public decimal TotalAmount { get; set; }         // Total fare charged
         public string Status { get; set; }               // Current booking status (Confirmed, Cancelled, etc.)
         public DateTime BookingDate { get; set; }        // Date and time when booking was made
+        public int PassengerCount { get; set; }          // Total number of passengers
+        public List<PassengerDetailsDto> Passengers { get; set; } // List of passengers
 
-        public int PassengerCount { get; set; }           //total number of passenger booking 
-        public List<PassengerDetailsDto> Passengers { get; set; } // Updated to support multiple passengers
+        public string Email { get; set; }                // ✅ Added: Email for sending notifications
     }
 }

@@ -5,7 +5,6 @@ using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 
-
 namespace SmartWings.API.Controllers
 {
     /// <summary>
@@ -33,46 +32,41 @@ namespace SmartWings.API.Controllers
         /// </summary>
         /// <param name="dto">Booking input details.</param>
         /// <returns>Booking confirmation or error.</returns>
-        //[Authorize(Roles = "User")]
         [HttpPost("book")]
         public async Task<IActionResult> BookFlight([FromBody] BookingRequestDto dto)
         {
             var result = await _bookingService.CreateBookingAsync(dto);
 
             if (result == null)
-                return BadRequest("Invalid flight selection or booking failed."); // Return error if booking fails
+                return BadRequest("Invalid flight selection or booking failed.");
 
             await _notificationService.CreateNotificationAsync(
-         dto.UserId,
-         result.BookingId,
-         $"Your booking for flight {result.FlightNumber} " +
-         $"from {result.Origin} to {result.Destination} has been successfully confirmed."
-     );
+                dto.UserId,
+                result.BookingId,
+                $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed.",
+                dto.Email // ✅ Added email
+            );
 
-            return Ok(result); // Return booking confirmation
+            return Ok(result);
         }
 
         /// <summary>
         /// Gets booking info by reference ID.
         /// </summary>
-        /// <param name="referenceId">Booking reference ID.</param>
-        /// <returns>Booking details or 404.</returns>
         [HttpGet("track/{referenceId}")]
         public async Task<IActionResult> TrackBooking(string referenceId)
         {
             var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
 
             if (booking == null)
-                return NotFound($"No booking found for reference: {referenceId}"); // Not found
+                return NotFound($"No booking found for reference: {referenceId}");
 
-            return Ok(booking); // Return booking details
+            return Ok(booking);
         }
 
         /// <summary>
         /// Cancels an existing booking.
         /// </summary>
-        /// <param name="referenceId">Booking reference ID.</param>
-        /// <returns>Success or failure message.</returns>
         [HttpPut("cancel/{referenceId}")]
         public async Task<IActionResult> CancelBooking(string referenceId)
         {
@@ -88,21 +82,17 @@ namespace SmartWings.API.Controllers
                 await _notificationService.CreateNotificationAsync(
                     booking.Userid,
                     booking.BookingId,
-                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} " +
-                    $"from {booking.Origin} to {booking.Destination} has been cancelled."
+                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been cancelled.",
+                    booking.Email // ✅ Added email
                 );
             }
 
             return success ? Ok("Booking cancelled successfully.") : NotFound("Failed to cancel booking.");
         }
 
-
         /// <summary>
         /// Reschedules an existing booking to a new date.
         /// </summary>
-        /// <param name="referenceId">Booking reference ID.</param>
-        /// <param name="newDate">New date for the booking.</param>
-        /// <returns>Success or failure message.</returns>
         [HttpPut("reschedule/{referenceId}")]
         public async Task<IActionResult> RescheduleBooking(string referenceId, [FromQuery] DateTime newDate)
         {
@@ -118,13 +108,12 @@ namespace SmartWings.API.Controllers
                 await _notificationService.CreateNotificationAsync(
                     booking.Userid,
                     booking.BookingId,
-                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} " +
-                    $"from {booking.Origin} to {booking.Destination} has been rescheduled to {newDate:dd MMM yyyy}."
+                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been rescheduled to {newDate:dd MMM yyyy}.",
+                    booking.Email // ✅ Added email
                 );
             }
 
             return success ? Ok("Booking rescheduled successfully.") : NotFound("Rescheduling failed.");
         }
-
     }
 }

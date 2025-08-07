@@ -502,8 +502,8 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.PaymentController",
-    "Method": "ProcessUpiPayment",
-    "RelativePath": "api/Payment/upi",
+    "Method": "ProcessPayment",
+    "RelativePath": "api/Payment/process",
     "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,

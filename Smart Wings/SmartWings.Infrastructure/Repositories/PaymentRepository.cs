@@ -1,12 +1,11 @@
 ﻿using System.Threading.Tasks;
 using SmartWings.Domain;
 using SmartWings.Domain.Interfaces;
-using SmartWings.Infrastructure.Contracts;
 using SmartWings.Infrastructure.DataContext;
 
 namespace SmartWings.Infrastructure.Repositories
 {
-    public class PaymentRepository : Domain.Interfaces.IPaymentRepository
+    public class PaymentRepository : IPaymentRepository
     {
         private readonly FlightDbContext _context;
 

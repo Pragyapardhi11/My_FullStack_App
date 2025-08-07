@@ -7,6 +7,9 @@ namespace SmartWings.Application.DTOs
         public Guid BookingId { get; set; }
         public Guid UserId { get; set; }
         public string? UpiId { get; set; }
+        public string? CardNumber { get; set; }
+        public string? CVV { get; set; }
+        public string PaymentMethod { get; set; } = "UPI";
         public decimal Amount { get; set; }
     }
 

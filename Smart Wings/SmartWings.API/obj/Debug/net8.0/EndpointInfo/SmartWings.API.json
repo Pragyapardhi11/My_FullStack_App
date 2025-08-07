@@ -876,7 +876,7 @@
         }
       }
     },
-    "/api/Payment/upi": {
+    "/api/Payment/process": {
       "post": {
         "tags": [
           "Payment"
@@ -1223,6 +1223,10 @@
             "items": {
               "$ref": "#/components/schemas/PassengerRequestDto"
             },
+            "nullable": true
+          },
+          "email": {
+            "type": "string",
             "nullable": true
           }
         },
@@ -1621,6 +1625,18 @@
             "format": "uuid"
           },
           "upiId": {
+            "type": "string",
+            "nullable": true
+          },
+          "cardNumber": {
+            "type": "string",
+            "nullable": true
+          },
+          "cvv": {
+            "type": "string",
+            "nullable": true
+          },
+          "paymentMethod": {
             "type": "string",
             "nullable": true
           },
