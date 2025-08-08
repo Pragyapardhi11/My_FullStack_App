@@ -117,11 +117,23 @@ namespace SmartWings.API
             // User module
             builder.Services.AddScoped<IUserService, UserService>();
             builder.Services.AddScoped<IUserRepository, UserRepository>();
+            builder.Services.AddCors(options =>
+            {
+                options.AddPolicy("AllowAngularApp", policy =>
+                {
+                    policy.WithOrigins("http://localhost:4200") // or "http://localhost:5173" for Vite
+                          .AllowAnyHeader()
+                          .AllowAnyMethod()
+                          .AllowCredentials(); // required if using cookies or Authorization header
+                });
+            });
+
 
             var app = builder.Build();
 
             //Global exception handler 
             app.UseGlobalExceptionHandler();
+            app.UseCors("AllowAngularApp");
 
             // Configure middleware
             if (app.Environment.IsDevelopment())
@@ -129,6 +141,7 @@ namespace SmartWings.API
                 app.UseSwagger();
                 app.UseSwaggerUI();
             }
+           
 
             app.UseAuthentication();
             app.UseAuthorization();

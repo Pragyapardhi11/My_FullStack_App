@@ -22,8 +22,9 @@ namespace SmartWings.Infrastructure.Repositories
             try
             {
                 return await _context.Bookings
-                    .Include(b => b.User)          // Eagerly load related User entity
-                    .Include(b => b.Flight)        // Eagerly load related Flight entity
+                    .Include(b => b.User)
+                    .Include(b => b.Flight)
+                    .Include(b => b.Passengers) // Include passengers to access seat numbers
                     .ToListAsync();
             }
             catch (Exception ex)
@@ -32,6 +33,7 @@ namespace SmartWings.Infrastructure.Repositories
                 return new List<Booking>();
             }
         }
+
 
         // Retrieves bookings within a specified date range, including user and aircraft details
         public async Task<List<Booking>> GetBookingsByDateRangeAsync(DateTime start, DateTime end)

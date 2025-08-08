@@ -3,7 +3,6 @@ using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
-
 namespace SmartWings.Application.Services
 {
     public class AdminDashboardService : IAdminDashboardService
@@ -23,10 +22,12 @@ namespace SmartWings.Application.Services
                 UserFullName = b.User.UserName,
                 FlightNumber = b.Flight.FlightNumber,
                 SeatNumbers = string.Join(", ", b.Passengers.Select(p => p.SeatNumber)),
+                PassengerDetails = string.Join(", ", b.Passengers.Select(p => $"{p.FullName} ({p.SeatNumber})")),
                 Class = b.Class,
-                TotalAmount = b.Payment?.Booking?.TotalAmount ?? 0, // Fixed line
+                TotalAmount = b.TotalAmount,
                 Status = b.Status
             });
+
         }
         public async Task<List<DashBoardBookingDetailDto>> GetBookingsByDateRangeAsync(DateTime start, DateTime end)
         {

@@ -9,7 +9,7 @@ using SmartWings.Infrastructure.Contracts;
 namespace SmartWings.API.Controllers
 {
     // Marks this class as an API controller and sets the route for incoming HTTP requests.
-    [Authorize(Roles = "Admin")]
+  //  [Authorize(Roles = "Admin")]
     [ApiController]
     [Route("api/[controller]")]
     public class DashboardController : ControllerBase
@@ -25,6 +25,7 @@ namespace SmartWings.API.Controllers
 
         // GET: api/Dashboard/GetAllBookings
         // Retrieves all bookings from the system.
+        [AllowAnonymous]
         [HttpGet("GetAllBookings")]
         public async Task<IActionResult> Get()
         {

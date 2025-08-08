@@ -9,5 +9,6 @@
         public string Class { get; set; }
         public decimal TotalAmount { get; set; }
         public string Status { get; set; }
+        public string PassengerDetails { get; set; }
     }
 }
