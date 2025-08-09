@@ -1,0 +1,22 @@
+/* Style placeholder text */
+::placeholder {
+  font-size: 0.9rem; /* smaller text */
+  color: #aaa; /* light grey */
+  opacity: 1; /* ensure it's visible */
+}
+
+/* Optional: for older browsers */
+input::-webkit-input-placeholder {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+input:-ms-input-placeholder {
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+input::-ms-input-placeholder {
+  font-size: 0.9rem;
+  color: #aaa;
+}

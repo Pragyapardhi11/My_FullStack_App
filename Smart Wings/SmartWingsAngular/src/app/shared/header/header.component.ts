@@ -5,7 +5,7 @@ import { isPlatformBrowser } from '@angular/common';
 @Component({
   selector: 'app-header',
   standalone: true,
-  imports: [RouterLink, RouterLinkActive],
+  imports: [RouterLink, ],
   templateUrl: './header.component.html',
   styleUrls: ['./header.component.css']
 })
