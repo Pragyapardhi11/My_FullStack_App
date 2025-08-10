@@ -20,3 +20,79 @@ input::-ms-input-placeholder {
   font-size: 0.9rem;
   color: #aaa;
 }
+
+.container-bg {
+  background: url("../../../assets/planebg.png"); /* background image */
+  background-size: cover; /* scale image to cover entire container */
+  background-position: center; /* center the image */
+  background-repeat: no-repeat; /* don't repeat the image */
+  width: 100%;
+  height: 100vh; /* full viewport height */
+  padding: 20px; /* add some padding */
+  border-radius: 5px; /* rounded corners */
+  display: flex; /* enable flexbox */
+  justify-content: center; /* center horizontally */
+  align-items: center; /* center vertically */
+}
+
+.container-content {
+  background-color: rgba(
+    255,
+    255,
+    255,
+    0.9
+  ); /* semi-transparent white background */
+  max-width: 500px; /* maximum width */
+  width: 90%; /* responsive width */
+  min-height: 400px; /* minimum height */
+  border-radius: 20px; /* rounded corners */
+  padding: 40px; /* add padding */
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1); /* subtle shadow */
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  backdrop-filter: blur(2px); /* blur effect for background */
+}
+
+/* Responsive breakpoints */
+@media (max-width: 768px) {
+  .container-content {
+    width: 95%;
+    padding: 30px 20px;
+    min-height: 350px;
+  }
+}
+
+@media (max-width: 480px) {
+  .container-content {
+    width: 98%;
+    padding: 20px 15px;
+    min-height: 300px;
+  }
+}
+
+.container-main {
+  width: 100%;
+  max-width: 400px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* Additional responsive styles for forms */
+@media (max-width: 480px) {
+  .container-main {
+    max-width: 100%;
+  }
+
+  .container-main h2 {
+    font-size: 1.5rem;
+    margin-bottom: 1.5rem;
+  }
+}
+
+.btn-primary {
+  margin-top: 20px; /* space above the button */
+}

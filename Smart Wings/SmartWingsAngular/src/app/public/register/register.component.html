@@ -1,52 +1,56 @@
 <!-- <p>register works!</p> -->
-<div class="container mt-5" style="max-width: 500px;">
-    <h2 [align]="'center'">Register</h2>
+<div class="container-bg">
+    <div class="container-content">
+        <div class="container-main" style="max-width: 500px;">
+            <h2 [align]="'center'">Register</h2>
 
-    <!-- Success Alert -->
-    <div *ngIf="successMessage" class="alert alert-success">
-        {{ successMessage }}
+            <!-- Success Alert -->
+            <div *ngIf="successMessage" class="alert alert-success">
+                {{ successMessage }}
+            </div>
+
+            <!-- Error Alert -->
+            <div *ngIf="errorMessage" class="alert alert-danger">
+                {{ errorMessage }}
+            </div>
+
+            <form (ngSubmit)="register()" #registerForm="ngForm">
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" placeholder="Enter your username" [(ngModel)]="username"
+                        name="username" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Email</label>
+                    <input type="email" class="form-control" placeholder="Enter your email" [(ngModel)]="email"
+                        name="email" required email />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Password</label>
+                    <input type="password" class="form-control" placeholder="Enter your password" [(ngModel)]="password"
+                        name="password" required minlength="6" />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Confirm Password</label>
+                    <input type="password" class="form-control" placeholder="Confirm your password"
+                        [(ngModel)]="confirmPassword" name="confirmPassword" required />
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Role</label>
+                    <select class="form-select" [(ngModel)]="role" name="role" required>
+                        <option value="Admin">Admin</option>
+                        <option value="Customer">Customer</option>
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary w-100" [disabled]="!registerForm.form.valid || isLoading">
+                    {{ isLoading ? 'Registering...' : 'Register' }}
+                </button>
+            </form>
+        </div>
     </div>
-
-    <!-- Error Alert -->
-    <div *ngIf="errorMessage" class="alert alert-danger">
-        {{ errorMessage }}
-    </div>
-
-    <form (ngSubmit)="register()" #registerForm="ngForm">
-        <div class="mb-3">
-            <label class="form-label">Username</label>
-            <input type="text" class="form-control" placeholder="Enter your username" [(ngModel)]="username"
-                name="username" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control" placeholder="Enter your email" [(ngModel)]="email" name="email"
-                required email />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control" placeholder="Enter your password" [(ngModel)]="password"
-                name="password" required minlength="6" />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Confirm Password</label>
-            <input type="password" class="form-control" placeholder="Confirm your password"
-                [(ngModel)]="confirmPassword" name="confirmPassword" required />
-        </div>
-
-        <div class="mb-3">
-            <label class="form-label">Role</label>
-            <select class="form-select" [(ngModel)]="role" name="role" required>
-                <option value="Admin">Admin</option>
-                <option value="Customer">Customer</option>
-            </select>
-        </div>
-
-        <button type="submit" class="btn btn-primary w-100" [disabled]="!registerForm.form.valid || isLoading">
-            {{ isLoading ? 'Registering...' : 'Register' }}
-        </button>
-    </form>
 </div>
