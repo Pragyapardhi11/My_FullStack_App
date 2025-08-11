@@ -1,35 +1,90 @@
 .booking-container {
-  max-width: 600px;
-  margin: auto;
-  padding: 20px;
-  font-family: Arial, sans-serif;
+  max-width: 800px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f9f9fc;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', sans-serif;
 }
 
-.flight-details, .passenger-form {
-  background-color: #f9f9f9;
-  padding: 15px;
-  margin-bottom: 20px;
-  border-radius: 8px;
+.booking-container h2 {
+  text-align: center;
+  color: #2c3e50;
+  margin-bottom: 30px;
+}
+
+.booking-container h3 {
+  margin-top: 30px;
+  color: #34495e;
+}
+
+.booking-container p {
+  font-size: 16px;
+  margin: 8px 0;
 }
 
 input, select {
   display: block;
-  margin: 8px 0;
-  padding: 8px;
   width: 100%;
-  box-sizing: border-box;
+  padding: 10px 12px;
+  margin: 8px 0;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 15px;
+  background-color: #fff;
+  transition: border-color 0.3s ease;
+}
+
+input:focus, select:focus {
+  border-color: #3498db;
+  outline: none;
+}
+
+label {
+  font-weight: 600;
+  margin-top: 20px;
+  display: block;
+  color: #2c3e50;
+}
+
+hr {
+  margin: 20px 0;
+  border: none;
+  border-top: 1px solid #ddd;
 }
 
 button {
-  padding: 10px 20px;
-  background-color: #007bff;
+  background-color: #3498db;
   color: white;
+  padding: 12px 20px;
   border: none;
+  border-radius: 6px;
   font-size: 16px;
   cursor: pointer;
-  border-radius: 4px;
+  margin-top: 20px;
+  transition: background-color 0.3s ease;
 }
 
 button:hover {
-  background-color: #0056b3;
+  background-color: #2980b9;
+}
+
+button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .booking-container {
+    padding: 20px;
+  }
+
+  input, select {
+    font-size: 14px;
+  }
+
+  button {
+    width: 100%;
+  }
 }

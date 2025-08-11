@@ -30,6 +30,7 @@
         <th>Origin</th>
         <th>Destination</th>
         <th>Departure Date</th>
+        <th>Action</th> <!-- This is crucial -->
       </tr>
     </thead>
     <tbody *ngIf="flights.length > 0">
@@ -38,7 +39,12 @@
         <td>{{ flight.origin }}</td>
         <td>{{ flight.destination }}</td>
         <td>{{ flight.departureTime | date:'short' }}</td>
+        <td>
+           <button (click)="bookFlight(flight.flightId)">Book Now</button>
+
+        </td>
       </tr>
+
     </tbody>
   </table>
 </div>
