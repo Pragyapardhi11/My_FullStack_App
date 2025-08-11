@@ -144,57 +144,46 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "GetByDateRange",
-    "RelativePath": "api/Dashboard/by-dates",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.DateRangeDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "GetByRoute",
-    "RelativePath": "api/Dashboard/by-route",
-    "HttpMethod": "POST",
-    "IsController": true,
-    "Order": 0,
-    "Parameters": [
-      {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.RouteInputDto",
-        "IsRequired": true
-      }
-    ],
-    "ReturnTypes": []
-  },
-  {
-    "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "Get",
-    "RelativePath": "api/Dashboard/GetAllBookings",
+    "Method": "GetBookingsByFlight",
+    "RelativePath": "api/Dashboard/bookings",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
-    "Parameters": [],
-    "ReturnTypes": []
+    "Parameters": [
+      {
+        "Name": "flightNumber",
+        "Type": "System.String",
+        "IsRequired": false
+      },
+      {
+        "Name": "departureDate",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
+      }
+    ],
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SmartWings.Application.DTO.DashboardBookingDetailsDto, SmartWings.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "GetRevenue",
-    "RelativePath": "api/Dashboard/revenue-by-flight",
-    "HttpMethod": "POST",
+    "Method": "GetRevenueByAircraftModel",
+    "RelativePath": "api/Dashboard/revenue/{aircraftModel}",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.FlightInputDto",
+        "Name": "aircraftModel",
+        "Type": "System.String",
         "IsRequired": true
       }
     ],
@@ -202,19 +191,29 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "GetUsersByFlight",
-    "RelativePath": "api/Dashboard/users-by-flight",
-    "HttpMethod": "POST",
+    "Method": "GetUpcomingFlights",
+    "RelativePath": "api/Dashboard/upcoming-flights",
+    "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
-        "Name": "dto",
-        "Type": "SmartWings.Application.DTO.FlightInputDto",
-        "IsRequired": true
+        "Name": "fromDate",
+        "Type": "System.Nullable\u00601[[System.DateTime, System.Private.CoreLib, Version=8.0.0.0, Culture=neutral, PublicKeyToken=7cec85d7bea7798e]]",
+        "IsRequired": false
       }
     ],
-    "ReturnTypes": []
+    "ReturnTypes": [
+      {
+        "Type": "System.Collections.Generic.IEnumerable\u00601[[SmartWings.Application.DTO.UpcomingFlightDto, SmartWings.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
+        "MediaTypes": [
+          "text/plain",
+          "application/json",
+          "text/json"
+        ],
+        "StatusCode": 200
+      }
+    ]
   },
   {
     "ContainingType": "SmartWings.API.Controllers.FlightController",

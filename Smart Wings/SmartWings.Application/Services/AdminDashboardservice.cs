@@ -3,6 +3,7 @@ using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.Repositories;
 namespace SmartWings.Application.Services
 {
     public class AdminDashboardService : IAdminDashboardService
@@ -13,53 +14,48 @@ namespace SmartWings.Application.Services
             _contract = contract;
         }
 
-        public async Task<IEnumerable<DashboardBookingDto>> GetAllBookingsAsync()
+        public decimal GetTotalRevenueByAircraftModel(string aircraftModel)
         {
-            var bookings = await _contract.GetAllBookingsAsync();
-            return bookings.Select(b => new DashboardBookingDto
+            return _contract.GetTotalRevenueByAircraftModel(aircraftModel);
+        }
+        public async Task<IEnumerable<DashboardBookingDetailsDto>> GetBookingsByFlightNumberAndDepartureDateAsync(string flightNumber, DateTime? departureDate)
+        {
+            var bookings = await _contract.GetBookingsByFlightNumberAndDepartureDateAsync(flightNumber, departureDate);
+
+            return bookings.Select(b => new DashboardBookingDetailsDto
             {
                 BookingId = b.BookingId,
-                UserFullName = b.User.UserName,
+                FlightId = b.FlightId,
                 FlightNumber = b.Flight.FlightNumber,
-                SeatNumbers = string.Join(", ", b.Passengers.Select(p => p.SeatNumber)),
-                PassengerDetails = string.Join(", ", b.Passengers.Select(p => $"{p.FullName} ({p.SeatNumber})")),
-                Class = b.Class,
-                TotalAmount = b.TotalAmount,
-                Status = b.Status
-            });
+                Origin = b.Flight.Origin,
+                Destination = b.Flight.Destination,
+                DepartureTime = b.Flight.DepartureTime, // added to show actual departure date/time
+                BookingDate = b.BookingDate,
+                UserId = b.UserId,
+                UserName = b.User.UserName,
+                Email = b.User.Email,
+                Price = b.TotalAmount
+                // Seat = b.PassengerCount
+            }).ToList();
+        }
+        public async Task<IEnumerable<UpcomingFlightDto>> GetUpcomingFlightsAsync(DateTime? fromDate = null)
+        {
+            var flights = await _contract.GetUpcomingFlightsAsync(fromDate ?? DateTime.Now);
 
-        }
-        public async Task<List<DashBoardBookingDetailDto>> GetBookingsByDateRangeAsync(DateTime start, DateTime end)
-        {
-            var bookings = await _contract.GetBookingsByDateRangeAsync(start, end);
-            return bookings.Select(MapToDto).ToList();
-        }
-        public async Task<List<DashBoardBookingDetailDto>> GetUsersByFlightAsync(string flightNumber)
-        {
-            var bookings = await _contract.GetBookingsByFlightNumberAsync(flightNumber);
-            return bookings.Select(MapToDto).ToList();
-        }
-        public async Task<decimal> GetRevenueByFlightAsync(string flightNumber)
-        {
-            return await _contract.GetRevenueByFlightNumberAsync(flightNumber);
-        }
-        public async Task<List<DashBoardBookingDetailDto>> GetBookingsByRouteAsync(string origin, string destination)
-        {
-            var bookings = await _contract.GetBookingsByRouteAsync(origin, destination);
-            return bookings.Select(MapToDto).ToList();
+            return flights.Select(f => new UpcomingFlightDto
+            {
+                FlightId = f.FlightId,
+                FlightNumber = f.FlightNumber,
+                Origin = f.Origin,
+                Destination = f.Destination,
+                DepartureTime = f.DepartureTime,
+                AircraftModel = f.AirCraft.Model,
+                AvailableSeats = f.AirCraft.TotalSeats - (f.Bookings?.Sum(b => b.PassengerCount) ?? 0),
+                BasePrice = f.PriceEconomy // Or choose business price based on requirement
+            }).ToList();
         }
 
-        private DashBoardBookingDetailDto MapToDto(Booking booking) => new()
-        {
-            BookingId = booking.BookingId,
-            FlightNumber = booking.Flight.FlightNumber,
-            UserName = booking.User.UserName,
-            Origin = booking.Flight.Origin,
-            Destination = booking.Flight.Destination,
-            AircraftModel = booking.Flight.AirCraft?.Model,
-            TotalAmount = booking.TotalAmount,
-            BookingDate = booking.BookingDate
-        };
+
 
 
     }
