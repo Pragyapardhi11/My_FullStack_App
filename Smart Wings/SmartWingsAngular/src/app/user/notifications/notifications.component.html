@@ -1,1 +1,19 @@
-<p>notifications works!</p>
+<div class="notifications-container">
+  <h2>🔔 Your Notifications</h2>
+
+  <div *ngIf="loading" class="loading">Loading notifications...</div>
+  <div *ngIf="errorMessage" class="error">{{ errorMessage }}</div>
+
+  <div *ngIf="!loading && notifications.length === 0" class="empty">
+    No notifications found.
+  </div>
+
+  <ul *ngIf="!loading && notifications.length > 0" class="notifications-list">
+    <li *ngFor="let notification of notifications">
+      <div class="notification-item">
+        <div class="notification-message">{{ notification.message }}</div>
+        <div class="notification-date">{{ notification.createdAt | date: 'medium' }}</div>
+      </div>
+    </li>
+  </ul>
+</div>
