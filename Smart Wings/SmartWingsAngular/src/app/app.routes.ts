@@ -21,6 +21,7 @@ import { DashboardComponent } from './admin/dashboard/dashboard.component';
 import { FlightRevenueComponent } from './admin/flight-revenue/flight-revenue.component';
 import { ViewAircraftComponent } from './admin/view-aircraft/view-aircraft.component';
 import { ViewFlightsComponent } from './admin/view-flights/view-flights.component';
+import { GetallbookingsComponent } from './admin/getallbookings/getallbookings.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -46,6 +47,7 @@ export const routes: Routes = [
       { path: 'add-aircraft', component: AddAircraftComponent },
       { path: 'view-aircraft', component: ViewAircraftComponent },
       { path: 'flight-revenue', component: FlightRevenueComponent },
+      {path:'getallbookings',component:GetallbookingsComponent},
       { path: '', redirectTo: 'view-flights', pathMatch: 'full' },
     ],
   },

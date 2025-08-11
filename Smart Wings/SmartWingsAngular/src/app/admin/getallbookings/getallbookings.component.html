@@ -1,0 +1,66 @@
+<div class="container mt-4">
+  <h2>Get All Bookings by Aircraft Model and Date</h2>
+
+  <form (ngSubmit)="fetchBookings()" #bookingForm="ngForm" class="mb-3">
+    <div class="mb-2">
+      <label for="flightNumber" class="form-label">Aircraft Model (Flight Number)</label>
+      <input
+        type="text"
+        id="flightNumber"
+        name="flightNumber"
+        [(ngModel)]="flightNumber"
+        class="form-control"
+        placeholder="Enter aircraft model"
+        required
+      />
+    </div>
+
+    <div class="mb-2">
+      <label for="departureDate" class="form-label">Departure Date (optional)</label>
+      <input
+        type="date"
+        id="departureDate"
+        name="departureDate"
+        [(ngModel)]="departureDate"
+        class="form-control"
+      />
+    </div>
+
+    <button type="submit" class="btn btn-primary" [disabled]="!flightNumber">Search</button>
+  </form>
+
+  <div *ngIf="loading">Loading bookings...</div>
+
+  <table *ngIf="bookings && bookings.length > 0" class="table table-striped">
+    <thead>
+      <tr>
+        <th>Booking ID</th>
+        <th>Flight Number</th>
+        <th>Origin</th>
+        <th>Destination</th>
+        <th>Departure Time</th>
+        <th>Booking Date</th>
+        <th>User Name</th>
+        <th>Email</th>
+        <th>Price</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr *ngFor="let booking of bookings">
+        <td>{{ booking.bookingId }}</td>
+        <td>{{ booking.flightNumber }}</td>
+        <td>{{ booking.origin }}</td>
+        <td>{{ booking.destination }}</td>
+        <td>{{ booking.departureTime | date: 'short' }}</td>
+        <td>{{ booking.bookingDate | date: 'short' }}</td>
+        <td>{{ booking.userName }}</td>
+        <td>{{ booking.email }}</td>
+        <td>{{ booking.price | currency }}</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div *ngIf="bookings && bookings.length === 0 && !loading">
+    No bookings found.
+  </div>
+</div>

@@ -295,8 +295,7 @@
               "RelativeToolTip": "SmartWings.API\\Controllers\\AuthController.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAIoAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-27T13:37:46.087Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-27T13:37:46.087Z"
             },
             {
               "$type": "Document",
@@ -306,7 +305,7 @@
               "RelativeDocumentMoniker": "SmartWings.API\\Controllers\\Dashboardcontroller.cs",
               "ToolTip": "D:\\clone11\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\Controllers\\Dashboardcontroller.cs",
               "RelativeToolTip": "SmartWings.API\\Controllers\\Dashboardcontroller.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAAAYAAAAAAAAAAAAAABUAAAAJAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-07-27T13:37:51.416Z",
               "EditorCaption": ""
@@ -321,8 +320,7 @@
               "RelativeToolTip": "SmartWings.Application\\Services\\AdminDashboardservice.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAD4AAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-28T06:01:58.376Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-28T06:01:58.376Z"
             },
             {
               "$type": "Document",
@@ -334,8 +332,7 @@
               "RelativeToolTip": "SmartWings.Application\\DTO\\UpcomingFlightDto.cs",
               "ViewState": "AgIAAAYAAAAAAAAAAAAAABUAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-11T21:49:37.133Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-11T21:49:37.133Z"
             },
             {
               "$type": "Document",
@@ -347,8 +344,7 @@
               "RelativeToolTip": "SmartWings.Application\\Contracts\\IAdminDashboardService.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-30T08:50:38.87Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-30T08:50:38.87Z"
             },
             {
               "$type": "Document",
@@ -360,8 +356,7 @@
               "RelativeToolTip": "SmartWings.Application\\DTO\\DashBoardBookingDetailDto.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABEAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-08-06T18:04:24.594Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-08-06T18:04:24.594Z"
             },
             {
               "$type": "Document",
@@ -373,8 +368,7 @@
               "RelativeToolTip": "SmartWings.Infrastructure\\Contracts\\IAdminDashboardContract.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAABMAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-27T13:57:12.609Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-27T13:57:12.609Z"
             },
             {
               "$type": "Document",
@@ -386,8 +380,7 @@
               "RelativeToolTip": "SmartWings.Infrastructure\\Repositories\\AdminDashboardRepository.cs",
               "ViewState": "AgIAACIAAAAAAAAAAAAiwDkAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2025-07-27T13:58:09.492Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-27T13:58:09.492Z"
             },
             {
               "$type": "Document",
@@ -399,8 +392,7 @@
               "RelativeToolTip": "SmartWings.API\\appsettings.json",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAkAAACFAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-27T14:34:29.904Z",
-              "EditorCaption": ""
+              "WhenOpened": "2025-07-27T14:34:29.904Z"
             },
             {
               "$type": "Document",
