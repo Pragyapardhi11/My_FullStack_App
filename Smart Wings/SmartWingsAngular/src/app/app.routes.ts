@@ -36,14 +36,20 @@ export const routes: Routes = [
   { path: 'user/payment', component: PaymentComponent },
   { path: 'user/notifications', component: NotificationsComponent },
 
-  // Admin routes
-  { path: 'admin/dashboard', component: DashboardComponent },
-  { path: 'admin/view-flights', component: ViewFlightsComponent },
-  { path: 'admin/add-flight', component: AddFlightComponent },
-  { path: 'admin/add-aircraft', component: AddAircraftComponent },
-  { path: 'admin/view-aircraft', component: ViewAircraftComponent },
-  { path: 'admin/flight-revenue', component: FlightRevenueComponent },
+  // Admin routes with children
+  {
+    path: 'admin/dashboard',
+    component: DashboardComponent,
+    children: [
+      { path: 'view-flights', component: ViewFlightsComponent },
+      { path: 'add-flight', component: AddFlightComponent },
+      { path: 'add-aircraft', component: AddAircraftComponent },
+      { path: 'view-aircraft', component: ViewAircraftComponent },
+      { path: 'flight-revenue', component: FlightRevenueComponent },
+      { path: '', redirectTo: 'view-flights', pathMatch: 'full' },
+    ],
+  },
 
-  // Fallback route
-  { path: '**', redirectTo: '', pathMatch: 'full' }
+  // Fallback
+  { path: '**', redirectTo: '', pathMatch: 'full' },
 ];

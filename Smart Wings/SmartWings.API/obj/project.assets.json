@@ -4914,11 +4914,11 @@
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "projectUniqueName": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "projectName": "SmartWings.API",
-      "projectPath": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "projectPath": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
-      "outputPath": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\obj\\",
+      "outputPath": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
         "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
@@ -4939,14 +4939,14 @@
         "net8.0": {
           "targetAlias": "net8.0",
           "projectReferences": {
-            "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {
-              "projectPath": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj"
+            "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {
+              "projectPath": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj"
             },
-            "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
-              "projectPath": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
+            "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+              "projectPath": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
             },
-            "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
-              "projectPath": "D:\\clone8\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj"
+            "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
+              "projectPath": "D:\\clone9\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj"
             }
           }
         }
