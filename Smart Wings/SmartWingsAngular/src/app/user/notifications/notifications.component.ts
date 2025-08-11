@@ -20,7 +20,7 @@ export class NotificationsComponent implements OnInit {
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
-    const userId = localStorage.getItem('userId');
+    const userId = sessionStorage.getItem('userId');
     if (!userId) {
       this.errorMessage = 'User not logged in.';
       this.loading = false;

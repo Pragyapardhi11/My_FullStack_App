@@ -48,7 +48,7 @@ export class BookFlightComponent implements OnInit {
   }
 
   proceedToPayment() {
-    const userId = localStorage.getItem('userId');
+    const userId = sessionStorage.getItem('userId');
     if (!userId) {
       alert('User not logged in.');
       this.router.navigate(['/login']);
@@ -62,7 +62,7 @@ export class BookFlightComponent implements OnInit {
       passengers: this.passengers
     };
 
-    localStorage.setItem('pendingBooking', JSON.stringify(bookingData));
+    sessionStorage.setItem('pendingBooking', JSON.stringify(bookingData));
     this.router.navigate(['/user/payment']);
   }
 }

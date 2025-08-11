@@ -14,7 +14,6 @@ import { SearchFlightsComponent } from './user/search-flights/search-flights.com
 import { ViewBookingsComponent } from './user/view-bookings/view-bookings.component';
 
 // Import admin components
-
 import { AddAircraftComponent } from './admin/add-aircraft/add-aircraft.component';
 import { AddFlightComponent } from './admin/add-flight/add-flight.component';
 import { DashboardComponent } from './admin/dashboard/dashboard.component';
@@ -23,6 +22,9 @@ import { ViewAircraftComponent } from './admin/view-aircraft/view-aircraft.compo
 import { ViewFlightsComponent } from './admin/view-flights/view-flights.component';
 import { GetallbookingsComponent } from './admin/getallbookings/getallbookings.component';
 
+// Import guards
+import { authGuard, adminGuard } from './core/guards/auth.guard';
+
 export const routes: Routes = [
   { path: '', component: HomeComponent },
   { path: 'about', component: AboutComponent },
@@ -30,17 +32,18 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
 
-  // User routes
-  { path: 'user/search-flights', component: SearchFlightsComponent },
-  { path: 'user/book-flight/:id', component: BookFlightComponent },
-  { path: 'user/view-bookings', component: ViewBookingsComponent },
-  { path: 'user/payment', component: PaymentComponent },
-  { path: 'user/notifications', component: NotificationsComponent },
+  // User routes - protected by auth guard
+  { path: 'user/search-flights', component: SearchFlightsComponent, canActivate: [authGuard] },
+  { path: 'user/book-flight/:id', component: BookFlightComponent, canActivate: [authGuard] },
+  { path: 'user/view-bookings', component: ViewBookingsComponent, canActivate: [authGuard] },
+  { path: 'user/payment', component: PaymentComponent, canActivate: [authGuard] },
+  { path: 'user/notifications', component: NotificationsComponent, canActivate: [authGuard] },
 
-  // Admin routes with children
+  // Admin routes with children - protected by admin guard
   {
     path: 'admin/dashboard',
     component: DashboardComponent,
+    canActivate: [adminGuard],
     children: [
       { path: 'view-flights', component: ViewFlightsComponent },
       { path: 'add-flight', component: AddFlightComponent },

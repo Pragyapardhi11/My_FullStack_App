@@ -31,6 +31,7 @@ export class LoginComponent {
           // Save token and user info in sessionStorage
           sessionStorage.setItem('token', res.token);
           sessionStorage.setItem('user', JSON.stringify(res.user));
+          sessionStorage.setItem('userId', res.user.id); // Store userId separately for easy access
 
           // Redirect based on role
           if (res.user.role === 'Admin') {

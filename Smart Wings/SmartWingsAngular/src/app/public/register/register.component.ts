@@ -16,7 +16,7 @@ export class RegisterComponent {
   email = '';
   password = '';
   confirmPassword = '';
-  role = 'Customer';
+  role = 'User';
   isLoading = false;
   errorMessage = '';
   successMessage = '';

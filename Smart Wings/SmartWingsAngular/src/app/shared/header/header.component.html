@@ -1,15 +1,8 @@
-
-
 <!-- Navbar -->
 <nav class="navbar navbar-expand-lg navbar-dark bg-primary">
   <div class="container">
     <a class="navbar-brand fw-bold" routerLink="/home">SmartWings</a>
-    <button
-      class="navbar-toggler"
-      type="button"
-      data-bs-toggle="collapse"
-      data-bs-target="#navbarNav"
-    >
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
       <span class="navbar-toggler-icon"></span>
     </button>
 
@@ -24,14 +17,21 @@
         <li class="nav-item">
           <a class="nav-link" routerLink="/contact">Contact</a>
         </li>
-        <li class="nav-item">
+
+        <!-- Show Login/Register buttons only when not logged in and not on respective pages -->
+        <li class="nav-item" *ngIf="!isLoggedIn && !isOnLoginPage">
           <a class="btn btn-outline-light me-2" routerLink="/login">Login</a>
         </li>
-        <li class="nav-item">
-          <a class="btn btn-light text-primary" routerLink="/register"
-            >Register</a
-          >
-       
+        <li class="nav-item" *ngIf="!isLoggedIn && !isOnRegisterPage">
+          <a class="btn btn-light text-primary" routerLink="/register">Register</a>
+        </li>
+
+        <!-- Show Logout button when logged in -->
+        <li class="nav-item" *ngIf="isLoggedIn">
+          <button class="btn btn-outline-light" (click)="logout()" type="button" style="cursor: pointer;">
+            Logout
+          </button>
+        </li>
       </ul>
     </div>
   </div>
