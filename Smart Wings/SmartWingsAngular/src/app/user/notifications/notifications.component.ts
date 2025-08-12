@@ -1,42 +1,52 @@
-import { CommonModule } from '@angular/common';
-import { HttpClient } from '@angular/common/http';
 import { Component, OnInit } from '@angular/core';
-import { RouterModule } from '@angular/router';
+import { HttpClient } from '@angular/common/http';
+import { FormsModule } from '@angular/forms';
+import { CommonModule } from '@angular/common';
+
+interface Notification {
+  id: string;
+  userId: string;
+  bookingId: string;
+  message: string;
+  createdAt: string;
+  isRead: boolean;
+}
 
 @Component({
   selector: 'app-notifications',
-  standalone: true,
-  imports: [CommonModule, RouterModule],
+  imports: [FormsModule, CommonModule],
   templateUrl: './notifications.component.html',
-  styleUrls: ['./notifications.component.css']
+  styleUrls: ['./notifications.component.css'],
 })
 export class NotificationsComponent implements OnInit {
-  notifications: any[] = [];
-  loading = true;
-  errorMessage = '';
-
-  private notificationsUrl = '/api/notifications'; // Adjust to match your backend route
+  notifications: Notification[] = [];
+  userId: string | null = null;
+  errorMsg: string = '';
 
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
-    const userId = sessionStorage.getItem('userId');
-    if (!userId) {
-      this.errorMessage = 'User not logged in.';
-      this.loading = false;
-      return;
+    const userJson = sessionStorage.getItem('user');
+    const user = userJson ? JSON.parse(userJson) : null;
+    const userId = user?.userId;
+    this.userId = userId;
+    if (this.userId) {
+      this.fetchNotifications(this.userId);
+    } else {
+      this.errorMsg = 'User not logged in';
     }
+  }
 
-    this.http.get<any[]>(`${this.notificationsUrl}/user/${userId}`).subscribe({
+  fetchNotifications(userId: string) {
+    const url = `http://localhost:5152/api/Notification/user/${userId}`;
+    this.http.get<Notification[]>(url).subscribe({
       next: (data) => {
         this.notifications = data;
-        this.loading = false;
       },
       error: (err) => {
+        this.errorMsg = 'Failed to load notifications';
         console.error(err);
-        this.errorMessage = 'Failed to load notifications.';
-        this.loading = false;
-      }
+      },
     });
   }
 }

@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { ViewBookingsComponent } from './view-bookings.component';
+import { UserdashboardComponent } from './userdashboard.component';
 
-describe('ViewBookingsComponent', () => {
-  let component: ViewBookingsComponent;
-  let fixture: ComponentFixture<ViewBookingsComponent>;
+describe('UserdashboardComponent', () => {
+  let component: UserdashboardComponent;
+  let fixture: ComponentFixture<UserdashboardComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ViewBookingsComponent]
+      imports: [UserdashboardComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(ViewBookingsComponent);
+    fixture = TestBed.createComponent(UserdashboardComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

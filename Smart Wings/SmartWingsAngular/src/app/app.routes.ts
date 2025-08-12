@@ -7,11 +7,14 @@ import { LoginComponent } from './public/login/login.component';
 import { RegisterComponent } from './public/register/register.component';
 
 // Import user components
+import { UserdashboardComponent } from './user/userdashboard/userdashboard.component';
 import { BookFlightComponent } from './user/book-flight/book-flight.component';
 import { NotificationsComponent } from './user/notifications/notifications.component';
 import { PaymentComponent } from './user/payment/payment.component';
 import { SearchFlightsComponent } from './user/search-flights/search-flights.component';
-import { ViewBookingsComponent } from './user/view-bookings/view-bookings.component';
+import { ViewpastbookingsComponent } from './user/viewpastbookings/viewpastbookings.component';
+import { LandingpageComponent } from './user/landingpage/landingpage.component';
+import { SearchbookingbyrefidComponent } from './user/searchbookingbyrefid/searchbookingbyrefid.component';
 
 // Import admin components
 import { AddAircraftComponent } from './admin/add-aircraft/add-aircraft.component';
@@ -23,6 +26,7 @@ import { ViewFlightsComponent } from './admin/view-flights/view-flights.componen
 import { GetallbookingsComponent } from './admin/getallbookings/getallbookings.component';
 import { AircraftRevenueComponent } from './admin/aircraft-revenue/aircraft-revenue.component';
 import { UpcomingflightsComponent } from './admin/upcomingflights/upcomingflights.component';
+
 // Import guards
 import { authGuard, adminGuard } from './core/guards/auth.guard';
 
@@ -33,31 +37,57 @@ export const routes: Routes = [
   { path: 'login', component: LoginComponent },
   { path: 'register', component: RegisterComponent },
 
-  // User routes - protected by auth guard
+  // User dashboard route as layout with children
   {
-    path: 'user/search-flights',
-    component: SearchFlightsComponent,
+    path: 'user/dashboard',
+    component: UserdashboardComponent,
     canActivate: [authGuard],
-  },
-  {
-    path: 'user/book-flight/:id',
-    component: BookFlightComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'user/view-bookings',
-    component: ViewBookingsComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'user/payment',
-    component: PaymentComponent,
-    canActivate: [authGuard],
-  },
-  {
-    path: 'user/notifications',
-    component: NotificationsComponent,
-    canActivate: [authGuard],
+    children: [
+      {
+        path: '',
+        component: LandingpageComponent,
+      },
+      {
+        path: 'search-flights',
+        component: SearchFlightsComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'book-flight/:id',
+        component: BookFlightComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'viewpastbookings',
+        component: ViewpastbookingsComponent,
+        canActivate: [authGuard],
+      },
+       {
+        path: 'searchbookingbyrefid',
+        component: SearchbookingbyrefidComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'payment',
+        component: PaymentComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'notifications',
+        component: NotificationsComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: 'landingpage',
+        component: LandingpageComponent,
+        canActivate: [authGuard],
+      },
+      {
+        path: '',
+        redirectTo: 'search-flights',
+        pathMatch: 'full',
+      },
+    ],
   },
 
   // Admin routes with children - protected by admin guard
@@ -70,7 +100,7 @@ export const routes: Routes = [
       { path: 'add-flight', component: AddFlightComponent },
       { path: 'add-aircraft', component: AddAircraftComponent },
       { path: 'view-aircraft', component: ViewAircraftComponent },
-
+      
       { path: 'getallbookings', component: GetallbookingsComponent },
       { path: 'aircraft-revenue', component: AircraftRevenueComponent },
       { path: 'upcomingflights', component: UpcomingflightsComponent },

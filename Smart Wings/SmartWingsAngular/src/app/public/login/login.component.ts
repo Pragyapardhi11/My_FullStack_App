@@ -9,7 +9,7 @@ import { FormsModule } from '@angular/forms';
   standalone: true,
   imports: [CommonModule, FormsModule, HttpClientModule],
   templateUrl: './login.component.html',
-  styleUrls: ['./login.component.css']
+  styleUrls: ['./login.component.css'],
 })
 export class LoginComponent {
   email = '';
@@ -25,7 +25,8 @@ export class LoginComponent {
       return;
     }
 
-    this.http.post<any>(this.loginUrl, { email: this.email, password: this.password })
+    this.http
+      .post<any>(this.loginUrl, { email: this.email, password: this.password })
       .subscribe({
         next: (res) => {
           // Save token and user info in sessionStorage
@@ -37,13 +38,13 @@ export class LoginComponent {
           if (res.user.role === 'Admin') {
             this.router.navigate(['/admin/dashboard']);
           } else {
-            this.router.navigate(['/user/search-flights']);
+            this.router.navigate(['/user/dashboard']);
           }
         },
         error: (err) => {
           alert('Login failed: Invalid email or password');
           console.error(err);
-        }
+        },
       });
   }
 }
