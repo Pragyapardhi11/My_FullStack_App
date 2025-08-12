@@ -15,21 +15,28 @@ namespace SmartWings.Application.Services
             _paymentRepository = paymentRepository;
         }
 
-        public async Task<bool> ProcessPaymentAsync(Guid bookingId, Guid userId, string? upiId, string? cardNumber, string? cvv, string paymentMethod)
+        public async Task<bool> ProcessPaymentAsync(Guid bookingId, Guid userId, string? upiId, string? cardNumber, string? cvv, string paymentMethod, decimal amount)
+
         {
             bool isValid = false;
+            var method = paymentMethod.ToLower();
 
-            switch (paymentMethod.ToLower())
+            switch (method)
             {
                 case "upi":
                     isValid = !string.IsNullOrWhiteSpace(upiId) && upiId.Contains("@");
                     break;
-                case "creditcard":
-                case "debitcard":
-                    isValid = !string.IsNullOrWhiteSpace(cardNumber) && cardNumber.Length == 16 && !string.IsNullOrWhiteSpace(cvv) && cvv.Length == 3;
+
+                case "card":
+                    isValid =
+                        !string.IsNullOrWhiteSpace(cardNumber) &&
+                        cardNumber.Length == 16 &&
+                        !string.IsNullOrWhiteSpace(cvv) &&
+                        cvv.Length == 3;
                     break;
+
                 default:
-                    return false;
+                    return false; // Unsupported method
             }
 
             if (!isValid) return false;
@@ -38,14 +45,16 @@ namespace SmartWings.Application.Services
             {
                 BookingId = bookingId,
                 UserId = userId,
-                PaymentMethod = paymentMethod,
+                PaymentMethod = method,
                 PaymentDate = DateTime.UtcNow,
-                Status = "Completed"
+                Status = "Completed",
+                Amount = amount // ✅ Add this
             };
 
             await _paymentRepository.AddAsync(payment);
             return true;
         }
+
     }
 }
 

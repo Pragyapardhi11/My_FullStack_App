@@ -37,5 +37,13 @@ namespace SmartWings.Application.Contracts
         /// <param name="newDate">The new departure date and time.</param>
         /// <returns>True if the booking was successfully rescheduled; otherwise, false.</returns>
         Task<bool> RescheduleBookingAsync(string bookingReferenceId, DateTime newDate);
+
+        /// <summary>
+        /// Retrieves booking details using the internal booking ID.
+        /// </summary>
+        /// <param name="bookingId">The unique booking ID (GUID).</param>
+        /// <returns>The booking details if found.</returns>
+        Task<BookingDetailsDto> GetBookingByIdAsync(Guid bookingId);
+
     }
 }

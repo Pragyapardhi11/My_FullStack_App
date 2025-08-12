@@ -1615,6 +1615,10 @@
             "type": "string",
             "format": "date-time"
           },
+          "amount": {
+            "type": "number",
+            "format": "double"
+          },
           "booking": {
             "$ref": "#/components/schemas/Booking"
           },

@@ -54,7 +54,7 @@ namespace SmartWings.Infrastructure.Contracts
         /// <returns>Task representing the operation.</returns>
         Task MarkSeatsAsBookedAsync(List<Guid> seatIds);
 
-
+        Task<Booking> GetBookingByIdAsync(Guid bookingId);
 
 
     }

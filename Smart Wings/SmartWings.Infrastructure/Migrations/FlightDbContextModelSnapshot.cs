@@ -222,6 +222,9 @@ namespace SmartWings.Infrastructure.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uniqueidentifier");
 
+                    b.Property<decimal>("AmountToPay")
+                        .HasColumnType("decimal(18,2)");
+
                     b.Property<Guid>("BookingId")
                         .HasColumnType("uniqueidentifier");
 

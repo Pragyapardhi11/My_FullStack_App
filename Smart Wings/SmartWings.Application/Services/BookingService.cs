@@ -2,6 +2,7 @@
 using SmartWings.Application.DTO;
 using SmartWings.Domain;
 using SmartWings.Infrastructure.Contracts;
+using SmartWings.Infrastructure.Repositories;
 using System;
 using System.Collections.Generic;
 using System.Linq;
@@ -107,6 +108,34 @@ namespace SmartWings.Application.Services
         public async Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate)
         {
             return await _bookingRepo.RescheduleBookingAsync(referenceId, newDate);
+        }
+
+        public async Task<BookingDetailsDto> GetBookingByIdAsync(Guid bookingId)
+        {
+            var booking = await _bookingRepo.GetBookingByIdAsync(bookingId);
+            if (booking == null) return null;
+
+            return new BookingDetailsDto
+            {
+                BookingId = booking.BookingId,
+                BookingReference = booking.BookingReferenceId,
+                FlightNumber = booking.Flight.FlightNumber,
+                Origin = booking.Flight.Origin,
+                Destination = booking.Flight.Destination,
+                Class = booking.Class,
+                TotalAmount = booking.TotalAmount,
+                Status = booking.Status,
+                BookingDate = booking.BookingDate,
+                PassengerCount = booking.Passengers?.Count ?? 0,
+                Passengers = booking.Passengers?.Select(p => new PassengerDetailsDto
+                {
+                    FullName = p.FullName,
+                    Age = p.Age,
+                    Gender = p.Gender,
+                    PassportNumber = p.PassportNumber,
+                    SeatNumber = p.SeatNumber
+                }).ToList()
+            };
         }
 
         // ------------------------ Helpers ------------------------

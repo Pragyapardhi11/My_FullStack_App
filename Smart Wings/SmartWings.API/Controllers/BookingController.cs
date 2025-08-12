@@ -31,12 +31,12 @@ namespace SmartWings.API.Controllers
             if (result == null)
                 return BadRequest("Invalid flight selection or booking failed.");
 
-            await _notificationService.CreateNotificationAsync(
-                dto.UserId,
-                result.BookingId,
-                $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed."
-            );
-            await _notificationService.SendEmailAsync(userdetails.Email,"Booking confirmed..Congratulations", $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed.");
+            //await _notificationService.CreateNotificationAsync(
+            //    dto.UserId,
+            //    result.BookingId,
+            //    $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed."
+            //);
+            //await _notificationService.SendEmailAsync(userdetails.Email,"Booking confirmed..Congratulations", $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed.");
           //  Task SendEmailAsync(string to, string subject, string body)// these are the parameters of sending email function
 
             return Ok(result);
