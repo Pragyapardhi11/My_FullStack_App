@@ -1,1 +1,26 @@
-<p>view-aircraft works!</p>
+
+<h2>Available Aircrafts</h2>
+<table>
+  <thead>
+    <tr>
+      <th>Model</th>
+      <th>Total Seats</th>
+      <th>Economy Seats</th>
+      <th>Business Seats</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr *ngFor="let aircraft of aircrafts">
+      <td>{{ aircraft.model }}</td>
+      <td>{{ aircraft.totalSeats }}</td>
+      <td>{{ aircraft.economySeats }}</td>
+      <td>{{ aircraft.businessSeats }}</td>
+      <td>
+        <button (click)="editAircraft(aircraft)" class="btn btn-primary">Edit</button>
+        <button (click)="deleteAircraft(aircraft.aircraftId)" class="btn btn-danger">Delete</button>
+      </td>
+    </tr>
+  </tbody>
+</table>
+
+
