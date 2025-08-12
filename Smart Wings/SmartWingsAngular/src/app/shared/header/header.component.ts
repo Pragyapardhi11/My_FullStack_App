@@ -34,10 +34,6 @@ export class HeaderComponent {
     return this.router.url === '/login';
   }
 
-  get isOnRegisterPage(): boolean {
-    return this.router.url === '/register';
-  }
-
   logout() {
     if (!this.isBrowser) {
       return;

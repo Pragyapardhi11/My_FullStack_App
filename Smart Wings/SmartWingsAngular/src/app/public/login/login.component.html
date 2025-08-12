@@ -1,22 +1,103 @@
 <div class="container-bg">
   <div class="container-content">
-    <div class="container-main" style="max-width: 400px;">
-      <h2 [align]="'center'">Login</h2>
-      <form (ngSubmit)="login()" #loginForm="ngForm">
-        <div class="mb-3">
-          <label for="email" class="form-label">Email Address</label>
-          <input type="email" id="email" class="form-control" placeholder="Enter your Email Address" [(ngModel)]="email"
-            name="email" required />
+    <div class="container-main">
+
+      <!-- Login Form -->
+      <div *ngIf="!showRegister" class="form-container">
+        <h2 class="form-title">Login</h2>
+
+        <!-- Error Alert for Login -->
+        <div *ngIf="loginErrorMessage" class="alert alert-danger alert-responsive">
+          {{ loginErrorMessage }}
         </div>
 
-        <div class="mb-3">
-          <label for="password" class="form-label">Password</label>
-          <input type="password" id="password" class="form-control" placeholder="Enter your Password"
-            [(ngModel)]="password" name="password" required />
+        <form (ngSubmit)="login()" #loginForm="ngForm" class="responsive-form">
+          <div class="form-group">
+            <label for="email" class="form-label">Email Address</label>
+            <input type="email" id="email" class="form-control responsive-input" placeholder="Enter your Email Address"
+              [(ngModel)]="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password" class="form-label">Password</label>
+            <input type="password" id="password" class="form-control responsive-input" placeholder="Enter your Password"
+              [(ngModel)]="password" name="password" required />
+          </div>
+
+          <button type="submit" class="btn btn-primary responsive-btn" [disabled]="!loginForm.form.valid || isLoading">
+            {{ isLoading ? 'Logging in...' : 'Login' }}
+          </button>
+        </form>
+
+        <!-- Register Link -->
+        <div class="toggle-link">
+          <p class="toggle-text">Not a user?
+            <span class="link-text" (click)="toggleRegister()">Register</span>
+          </p>
+        </div>
+      </div>
+
+      <!-- Registration Form -->
+      <div *ngIf="showRegister" class="form-container">
+        <h2 class="form-title">Register</h2>
+
+        <!-- Success Alert -->
+        <div *ngIf="successMessage" class="alert alert-success alert-responsive">
+          {{ successMessage }}
         </div>
 
-        <button type="submit" class="btn btn-primary w-100" [disabled]="!loginForm.form.valid">Login</button>
-      </form>
+        <!-- Error Alert -->
+        <div *ngIf="errorMessage" class="alert alert-danger alert-responsive">
+          {{ errorMessage }}
+        </div>
+
+        <form (ngSubmit)="register()" #registerForm="ngForm" class="responsive-form">
+          <div class="form-group">
+            <label class="form-label">Username</label>
+            <input type="text" class="form-control responsive-input" placeholder="Enter your username"
+              [(ngModel)]="username" name="username" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Email</label>
+            <input type="email" class="form-control responsive-input" placeholder="Enter your email"
+              [(ngModel)]="registerEmail" name="registerEmail" required email />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Password</label>
+            <input type="password" class="form-control responsive-input" placeholder="Enter your password"
+              [(ngModel)]="registerPassword" name="registerPassword" required minlength="6" />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Confirm Password</label>
+            <input type="password" class="form-control responsive-input" placeholder="Confirm your password"
+              [(ngModel)]="confirmPassword" name="confirmPassword" required />
+          </div>
+
+          <div class="form-group">
+            <label class="form-label">Role</label>
+            <select class="form-select responsive-input" [(ngModel)]="role" name="role" required>
+              <option value="User">User</option>
+              <option value="Admin">Admin</option>
+            </select>
+          </div>
+
+          <button type="submit" class="btn btn-primary responsive-btn"
+            [disabled]="!registerForm.form.valid || isRegistering">
+            {{ isRegistering ? 'Registering...' : 'Register' }}
+          </button>
+        </form>
+
+        <!-- Back to Login Link -->
+        <div class="toggle-link">
+          <p class="toggle-text">Already have an account?
+            <span class="link-text" (click)="toggleRegister()">Login</span>
+          </p>
+        </div>
+      </div>
+
     </div>
   </div>
 </div>

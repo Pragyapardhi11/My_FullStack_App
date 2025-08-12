@@ -18,12 +18,9 @@
           <a class="nav-link" routerLink="/contact">Contact</a>
         </li>
 
-        <!-- Show Login/Register buttons only when not logged in and not on respective pages -->
+        <!-- Show Login button only when not logged in and not on login page -->
         <li class="nav-item" *ngIf="!isLoggedIn && !isOnLoginPage">
           <a class="btn btn-outline-light me-2" routerLink="/login">Login</a>
-        </li>
-        <li class="nav-item" *ngIf="!isLoggedIn && !isOnRegisterPage">
-          <a class="btn btn-light text-primary" routerLink="/register">Register</a>
         </li>
 
         <!-- Show Logout button when logged in -->

@@ -4,7 +4,6 @@ import { AboutComponent } from './public/about/about.component';
 import { ContactComponent } from './public/contact/contact.component';
 import { HomeComponent } from './public/home/home.component';
 import { LoginComponent } from './public/login/login.component';
-import { RegisterComponent } from './public/register/register.component';
 
 // Import user components
 import { UserdashboardComponent } from './user/userdashboard/userdashboard.component';
@@ -35,7 +34,6 @@ export const routes: Routes = [
   { path: 'about', component: AboutComponent },
   { path: 'contact', component: ContactComponent },
   { path: 'login', component: LoginComponent },
-  { path: 'register', component: RegisterComponent },
 
   // User dashboard route as layout with children
   {
@@ -109,5 +107,6 @@ export const routes: Routes = [
   },
 
   // Fallback
+  { path: 'register', redirectTo: '/login', pathMatch: 'full' }, // Redirect old register route to login
   { path: '**', redirectTo: '', pathMatch: 'full' },
 ];
