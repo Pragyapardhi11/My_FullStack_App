@@ -76,14 +76,6 @@
               [(ngModel)]="confirmPassword" name="confirmPassword" required />
           </div>
 
-          <div class="form-group">
-            <label class="form-label">Role</label>
-            <select class="form-select responsive-input" [(ngModel)]="role" name="role" required>
-              <option value="User">User</option>
-              <option value="Admin">Admin</option>
-            </select>
-          </div>
-
           <button type="submit" class="btn btn-primary responsive-btn"
             [disabled]="!registerForm.form.valid || isRegistering">
             {{ isRegistering ? 'Registering...' : 'Register' }}

@@ -25,7 +25,7 @@ export class LoginComponent {
   registerEmail = '';
   registerPassword = '';
   confirmPassword = '';
-  role = 'User';
+  private readonly role = 'User'; // Fixed role for all registrations
   isRegistering = false;
   errorMessage = '';
   successMessage = '';
@@ -100,7 +100,7 @@ export class LoginComponent {
         this.registerEmail = '';
         this.registerPassword = '';
         this.confirmPassword = '';
-        this.role = 'User';
+        // Role is always 'User' and doesn't need to be reset
         
         // Switch back to login form after a delay
         setTimeout(() => {
@@ -119,9 +119,7 @@ export class LoginComponent {
   }
 
   toggleRegister() {
-    console.log('toggleRegister called, current showRegister:', this.showRegister);
     this.showRegister = !this.showRegister;
-    console.log('toggleRegister new showRegister:', this.showRegister);
     // Clear all error messages when toggling
     this.loginErrorMessage = '';
     this.errorMessage = '';
