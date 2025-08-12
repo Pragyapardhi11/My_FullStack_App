@@ -1,7 +1,7 @@
 import { HttpClient, HttpParams } from '@angular/common/http';
 import { Injectable } from '@angular/core';
 import { Observable } from 'rxjs';
-import SearchFlight from '../../search-flight';
+import SearchFlight from './search-flight';
 
 @Injectable({
   providedIn: 'root'

@@ -1,1 +1,61 @@
-<p>add-flight works!</p>
+<h2>Add Flight</h2>
+<form (ngSubmit)="addFlight()" #flightForm="ngForm">
+  <div>
+    <label for="flightNumber">Flight Number</label>
+    <input id="flightNumber" [(ngModel)]="newFlight.flightNumber" name="flightNumber" required />
+  </div>
+
+  <div>
+    <label for="origin">Origin</label>
+    <input id="origin" [(ngModel)]="newFlight.origin" name="origin" required />
+  </div>
+
+  <div>
+    <label for="destination">Destination</label>
+    <input id="destination" [(ngModel)]="newFlight.destination" name="destination" required />
+  </div>
+
+  <div>
+    <label for="departureTime">Departure Time</label>
+    <input type="datetime-local" id="departureTime" [(ngModel)]="newFlight.departureTime" name="departureTime" required />
+  </div>
+
+  <div>
+    <label for="arrivalTime">Arrival Time</label>
+    <input type="datetime-local" id="arrivalTime" [(ngModel)]="newFlight.arrivalTime" name="arrivalTime" required />
+  </div>
+
+  <div>
+    <label for="aircraftId">Aircraft</label>
+    <select id="aircraftId" [(ngModel)]="newFlight.aircraftId" name="aircraftId" required>
+      <option value="" disabled selected>Select Aircraft</option>
+      <option *ngFor="let aircraft of aircraftList" [value]="aircraft.aircraftId">
+        {{ aircraft.model }}
+      </option>
+    </select>
+  </div>
+
+  <div>
+    <label for="status">Status</label>
+    <select id="status" [(ngModel)]="newFlight.status" name="status">
+      <option value="Scheduled">Available</option>
+      <option value="Cancelled">Cancelled</option>
+      <option value="Delayed">Delayed</option>
+    </select>
+  </div>
+
+  <div>
+    <label for="priceEconomy">Price Economy</label>
+    <input type="number" id="priceEconomy" [(ngModel)]="newFlight.priceEconomy" name="priceEconomy" required />
+  </div>
+
+  <div>
+    <label for="priceBusiness">Price Business</label>
+    <input type="number" id="priceBusiness" [(ngModel)]="newFlight.priceBusiness" name="priceBusiness" required />
+  </div>
+
+  <button type="submit">Add Flight</button>
+</form>
+
+<p *ngIf="isAdded">{{ successMessage }}</p>
+<p *ngIf="errorMessage" class="error">{{ errorMessage }}</p>

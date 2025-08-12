@@ -246,3 +246,16 @@ D:\clone12\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\
 D:\clone12\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
 D:\clone12\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
 D:\clone12\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.deps.json
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.runtimeconfig.json
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.dll
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\bin\Debug\net8.0\SmartWings.Domain.pdb
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.GeneratedMSBuildEditorConfig.editorconfig
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfoInputs.cache
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.AssemblyInfo.cs
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.csproj.CoreCompileInputs.cache
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.dll
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\refint\SmartWings.Domain.dll
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.pdb
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\SmartWings.Domain.genruntimeconfig.cache
+F:\flight-booking-app_ttp1adda2510_team-2\Smart Wings\SmartWings.Domain\obj\Debug\net8.0\ref\SmartWings.Domain.dll

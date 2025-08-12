@@ -84,6 +84,11 @@ namespace SmartWings.Infrastructure.DataContext
             modelBuilder.Entity<Seat>()
                 .HasIndex(s => new { s.FlightId, s.SeatNumber })
                 .IsUnique(); // Prevent duplicate seat assignment
+
+            modelBuilder.Entity<Payment>()
+                .Property(p => p.Amount)
+                .HasPrecision(18, 2); // or .HasColumnType("decimal(18,2)")
+
         }
 
         public DbSet<User> Users { get; set; }

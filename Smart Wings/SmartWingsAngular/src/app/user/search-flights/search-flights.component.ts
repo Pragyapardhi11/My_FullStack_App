@@ -3,7 +3,7 @@ import { Component } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 import SearchFlight from '../../search-flight';
-import { SearchFlightService } from './search-flight.service';
+import { SearchFlightService } from '../../search-flight.service';
 
 
 
