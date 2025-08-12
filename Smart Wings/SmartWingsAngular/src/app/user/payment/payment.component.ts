@@ -4,6 +4,7 @@ import { Component, OnInit } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { Router } from '@angular/router';
 
+
 @Component({
   selector: 'app-payment',
   standalone: true,
@@ -21,6 +22,9 @@ export class PaymentComponent implements OnInit {
   bookingId: string = '';
   userId: string = '';
   showSuccessModal: boolean = false;
+  isProcessing: boolean = false;
+
+
   private paymentUrl = 'http://localhost:5152/api/payment/process';
 
   constructor(private http: HttpClient, private router: Router) {}
@@ -40,15 +44,17 @@ export class PaymentComponent implements OnInit {
 
     this.bookingId = booking.bookingId;
     this.amount = booking.totalAmount;
-    this.userId = user.id;
+    this.userId = user.userId || user.id; // ✅ handles both cases
   }
 
   processPayment() {
+    // Validate payment method
     if (!this.paymentMethod) {
       alert('❌ Please select a payment method.');
       return;
     }
 
+    // Validate UPI
     if (this.paymentMethod === 'UPI') {
       if (!this.upiId || !this.upiId.includes('@')) {
         alert('❌ Please enter a valid UPI ID.');
@@ -56,6 +62,7 @@ export class PaymentComponent implements OnInit {
       }
     }
 
+    // Validate Card
     if (this.paymentMethod === 'Credit Card') {
       const expiryValid = /^\d{4}-\d{2}$/.test(this.expiryDate); // YYYY-MM format
       if (!this.cardNumber || this.cardNumber.length !== 16 || !this.cvv || this.cvv.length !== 3 || !expiryValid) {
@@ -64,26 +71,31 @@ export class PaymentComponent implements OnInit {
       }
     }
 
+    // ✅ Payload matches backend PaymentRequestDto exactly
     const payload = {
       bookingId: this.bookingId,
       userId: this.userId,
-      paymentMethod: this.paymentMethod,
       upiId: this.paymentMethod === 'UPI' ? this.upiId : null,
       cardNumber: this.paymentMethod === 'Credit Card' ? this.cardNumber : null,
-      expiryDate: this.paymentMethod === 'Credit Card' ? this.expiryDate : null,
-      cvv: this.paymentMethod === 'Credit Card' ? this.cvv : null
+      cvv: this.paymentMethod === 'Credit Card' ? this.cvv : null,
+      paymentMethod: this.paymentMethod,
+      amount: this.amount
     };
 
-    this.http.post(this.paymentUrl, payload).subscribe({
-      next: (res: any) => {
-        sessionStorage.removeItem('pendingBooking');
-        this.bookingId = res.bookingId;
-        this.showSuccessModal = true; // Show modal
-      },
-      error: (err) => {
-        alert(err.error?.message || '❌ Payment failed. Please try again.');
-      }
-    });
+
+  this.isProcessing = true;
+  this.http.post(this.paymentUrl, payload).subscribe({
+    next: (res: any) => {
+      this.isProcessing = false;
+      sessionStorage.removeItem('pendingBooking');
+      this.bookingId = res.bookingId || this.bookingId;
+      this.showSuccessModal = true;
+    },
+    error: (err) => {
+      this.isProcessing = false;
+      alert(err.error?.message || '❌ Payment failed. Please try again.');
+    }
+  });
   }
 
   closeModal() {

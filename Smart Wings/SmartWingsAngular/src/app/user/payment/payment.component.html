@@ -38,7 +38,11 @@
       </div>
     </div>
 
-    <button type="submit" class="pay-button">Pay Now</button>
+    <!-- <button type="submit" class="pay-button">Pay Now</button> -->
+    <button type="submit" class="pay-button" [disabled]="isProcessing">
+  {{ isProcessing ? 'Processing...' : 'Pay Now' }}
+</button>
+
   </form>
 
   <div class="modal-backdrop" *ngIf="showSuccessModal">
