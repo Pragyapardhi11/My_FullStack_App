@@ -1,18 +1,18 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 
-import { FlightRevenueComponent } from './flight-revenue.component';
+import { AircraftRevenueComponent } from './aircraft-revenue.component';
 
-describe('FlightRevenueComponent', () => {
-  let component: FlightRevenueComponent;
-  let fixture: ComponentFixture<FlightRevenueComponent>;
+describe('AircraftRevenueComponent', () => {
+  let component: AircraftRevenueComponent;
+  let fixture: ComponentFixture<AircraftRevenueComponent>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [FlightRevenueComponent]
+      imports: [AircraftRevenueComponent]
     })
     .compileComponents();
 
-    fixture = TestBed.createComponent(FlightRevenueComponent);
+    fixture = TestBed.createComponent(AircraftRevenueComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();
   });

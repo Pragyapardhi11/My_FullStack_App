@@ -17,11 +17,11 @@ import { ViewBookingsComponent } from './user/view-bookings/view-bookings.compon
 import { AddAircraftComponent } from './admin/add-aircraft/add-aircraft.component';
 import { AddFlightComponent } from './admin/add-flight/add-flight.component';
 import { DashboardComponent } from './admin/dashboard/dashboard.component';
-import { FlightRevenueComponent } from './admin/flight-revenue/flight-revenue.component';
+
 import { ViewAircraftComponent } from './admin/view-aircraft/view-aircraft.component';
 import { ViewFlightsComponent } from './admin/view-flights/view-flights.component';
 import { GetallbookingsComponent } from './admin/getallbookings/getallbookings.component';
-
+import { AircraftRevenueComponent } from './admin/aircraft-revenue/aircraft-revenue.component';
 // Import guards
 import { authGuard, adminGuard } from './core/guards/auth.guard';
 
@@ -33,11 +33,31 @@ export const routes: Routes = [
   { path: 'register', component: RegisterComponent },
 
   // User routes - protected by auth guard
-  { path: 'user/search-flights', component: SearchFlightsComponent, canActivate: [authGuard] },
-  { path: 'user/book-flight/:id', component: BookFlightComponent, canActivate: [authGuard] },
-  { path: 'user/view-bookings', component: ViewBookingsComponent, canActivate: [authGuard] },
-  { path: 'user/payment', component: PaymentComponent, canActivate: [authGuard] },
-  { path: 'user/notifications', component: NotificationsComponent, canActivate: [authGuard] },
+  {
+    path: 'user/search-flights',
+    component: SearchFlightsComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'user/book-flight/:id',
+    component: BookFlightComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'user/view-bookings',
+    component: ViewBookingsComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'user/payment',
+    component: PaymentComponent,
+    canActivate: [authGuard],
+  },
+  {
+    path: 'user/notifications',
+    component: NotificationsComponent,
+    canActivate: [authGuard],
+  },
 
   // Admin routes with children - protected by admin guard
   {
@@ -49,8 +69,9 @@ export const routes: Routes = [
       { path: 'add-flight', component: AddFlightComponent },
       { path: 'add-aircraft', component: AddAircraftComponent },
       { path: 'view-aircraft', component: ViewAircraftComponent },
-      { path: 'flight-revenue', component: FlightRevenueComponent },
-      {path:'getallbookings',component:GetallbookingsComponent},
+
+      { path: 'getallbookings', component: GetallbookingsComponent },
+      { path: 'aircraft-revenue', component: AircraftRevenueComponent },
       { path: '', redirectTo: 'view-flights', pathMatch: 'full' },
     ],
   },

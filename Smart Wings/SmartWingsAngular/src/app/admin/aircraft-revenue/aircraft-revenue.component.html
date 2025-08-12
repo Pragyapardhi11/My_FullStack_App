@@ -1,0 +1,29 @@
+<div class="container mt-4" style="max-width: 400px;">
+  <h3>Check Aircraft Revenue</h3>
+  <div class="mb-3">
+    <input
+      type="text"
+      class="form-control"
+      placeholder="Enter Aircraft Model"
+      [(ngModel)]="aircraftModel"
+      (keyup.enter)="getRevenue()"
+    />
+  </div>
+  <button class="btn btn-primary mb-3" (click)="getRevenue()" [disabled]="loading">
+    {{ loading ? 'Loading...' : 'Get Revenue' }}
+  </button>
+
+  <div *ngIf="errorMessage" class="alert alert-danger">
+    {{ errorMessage }}
+  </div>
+
+  <div *ngIf="revenue !== null" class="card text-center">
+    <div class="card-header">
+      {{ aircraftModel }}
+    </div>
+    <div class="card-body">
+      <h5 class="card-title">Total Revenue</h5>
+      <p class="card-text display-6">{{ revenue | currency:'USD':'symbol':'1.0-0' }}</p>
+    </div>
+  </div>
+</div>
