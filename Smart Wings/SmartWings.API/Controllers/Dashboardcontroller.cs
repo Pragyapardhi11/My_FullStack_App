@@ -10,6 +10,7 @@ namespace SmartWings.API.Controllers
 {
     // Marks this class as an API controller and sets the route for incoming HTTP requests.
     //  [Authorize(Roles = "Admin")]
+
     [ApiController]
     [Route("api/[controller]")]
     public class DashboardController : ControllerBase
@@ -28,7 +29,7 @@ namespace SmartWings.API.Controllers
             var revenue = _contract.GetTotalRevenueByAircraftModel(aircraftModel);
             return Ok(revenue);
         }
-
+        
         [HttpGet("bookings")]
         public async Task<ActionResult<IEnumerable<DashboardBookingDetailsDto>>> GetBookingsByFlight(
            [FromQuery] string flightNumber,

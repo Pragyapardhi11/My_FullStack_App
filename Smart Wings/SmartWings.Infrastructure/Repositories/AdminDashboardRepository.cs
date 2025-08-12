@@ -46,7 +46,7 @@ namespace SmartWings.Infrastructure.Repositories
         {
             return await _context.Flights
                 .Include(f => f.AirCraft)
-                .Where(f => f.DepartureTime > fromDate && f.Status == "Scheduled") // Only upcoming scheduled flights
+                .Where(f => f.DepartureTime > fromDate && f.Status == "Available") // Only upcoming scheduled flights
                 .OrderBy(f => f.DepartureTime)
                 .ToListAsync();
         }

@@ -22,6 +22,7 @@ import { ViewAircraftComponent } from './admin/view-aircraft/view-aircraft.compo
 import { ViewFlightsComponent } from './admin/view-flights/view-flights.component';
 import { GetallbookingsComponent } from './admin/getallbookings/getallbookings.component';
 import { AircraftRevenueComponent } from './admin/aircraft-revenue/aircraft-revenue.component';
+import { UpcomingflightsComponent } from './admin/upcomingflights/upcomingflights.component';
 // Import guards
 import { authGuard, adminGuard } from './core/guards/auth.guard';
 
@@ -72,6 +73,7 @@ export const routes: Routes = [
 
       { path: 'getallbookings', component: GetallbookingsComponent },
       { path: 'aircraft-revenue', component: AircraftRevenueComponent },
+      { path: 'upcomingflights', component: UpcomingflightsComponent },
       { path: '', redirectTo: 'view-flights', pathMatch: 'full' },
     ],
   },
