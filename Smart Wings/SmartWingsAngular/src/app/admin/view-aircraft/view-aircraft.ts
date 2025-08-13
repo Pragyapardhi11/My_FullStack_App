@@ -1,5 +1,5 @@
 export interface ViewAircraft {
-    aircraftId:string;
+    airCraftId:string;
     model: string;
     totalSeats: number;
     economySeats: number;
