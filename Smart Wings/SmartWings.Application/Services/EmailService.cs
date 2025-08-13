@@ -29,7 +29,7 @@ public class EmailService : IEmailService // Implements the IEmailService interf
             {
                 From = new MailAddress(_configuration["Email:FromAddress"]),
                 Subject = "Password Reset OTP",
-                Body = $"Your OTP for password reset is: {otp}. This OTP will expire in 5 minutes.",
+                Body = $"Your OTP for SmartWings Services is: {otp}. This OTP will expire in 5 minutes.",
                 IsBodyHtml = false,
             };
             mailMessage.To.Add(email);

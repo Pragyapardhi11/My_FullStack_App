@@ -58,6 +58,18 @@ namespace SmartWings.Application.DTO
         UserNotFound,
         InvalidOtp
     }
+    
+    // DTO used to request OTP for pre-registration
+    public class RequestOtpPreRegistrationDto
+    {
+        public string Email { get; set; }
+    }
+    
+    // DTO used to verify OTP for pre-registration
+    public class VerifyOtpPreRegistrationDto
+    {
+        public string Otp { get; set; }
+    }
 
     // DTO used to check if a user exists by email
     public class UserExistsDto

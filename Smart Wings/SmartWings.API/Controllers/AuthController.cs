@@ -118,6 +118,83 @@ namespace SmartWings.API.Controllers
             else
                 return NotFound("User not found.");
         }
+        
+        // 🔹 Request OTP for pre-registration
+        [HttpPost("request-otp-pre-registration")]
+       public async Task<IActionResult> RequestOtpPreRegistration([FromBody] RequestOtpPreRegistrationDto request)
+       {
+           try
+           {
+               if (string.IsNullOrEmpty(request.Email) || !IsValidEmailFormat(request.Email))
+               {
+                   return BadRequest(new { message = "Invalid email format" });
+               }
+       
+               var userExists = await _authService.UserExistsAsync(new UserExistsDto { Email = request.Email });
+               if (userExists)
+               {
+                   return BadRequest(new { message = "User already exists with this email" });
+               }
+       
+               // Use the new pre-registration OTP method
+               var result = await _authService.RequestOtpPreRegistrationAsync(new RequestOtpDto { Email = request.Email });
+       
+               if (result)
+               {
+                   return Ok(new { message = "OTP sent successfully for pre-registration verification" });
+               }
+               else
+               {
+                   return StatusCode(500, new { message = "Failed to send OTP" });
+               }
+           }
+           catch (Exception ex)
+           {
+               return StatusCode(500, new { message = "Internal server error" });
+           }
+       }
+       
+       private bool IsValidEmailFormat(string email)
+       {
+           try
+           {
+               var addr = new System.Net.Mail.MailAddress(email);
+               return addr.Address == email;
+           }
+           catch
+           {
+               return false;
+           }
+       }
+       
+        // 🔹 Verify OTP for pre-registration
+        [HttpPost("verify-otp-pre-registration")]
+        public async Task<IActionResult> VerifyOtpPreRegistration([FromBody] VerifyOtpPreRegistrationDto request)
+        {
+            try
+            {
+                if (string.IsNullOrEmpty(request.Otp))
+                {
+                    return BadRequest(new { message = "OTP is required" });
+                }
+        
+                var result = await _authService.VerifyOtpPreRegistrationAsync(request.Otp);
+        
+                if (result)
+                {
+                    return Ok(new { message = "OTP verified successfully for pre-registration" });
+                }
+                else
+                {
+                    return BadRequest(new { message = "Invalid or expired OTP" });
+                }
+            }
+            catch (Exception ex)
+            {
+                return StatusCode(500, new { message = "Internal server error" });
+            }
+        }
+
 
         // 🔹 Check if user exists
         // This endpoint checks if a user exists by their email.

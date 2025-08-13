@@ -125,6 +125,62 @@ namespace SmartWings.Application.Services
         {
             return await _authRepository.ResetPasswordAsync(dto.Email, dto.NewPassword);
         }
+        
+        // 🔹 Request OTP for pre-registration
+        public async Task<bool> RequestOtpPreRegistrationAsync(RequestOtpDto dto)
+        {
+            try
+            {
+                // Generate OTP
+                var otp = GenerateOtp();
+        
+                // Create OTP record for pre-registration
+                var otpRecord = new OtpRecord
+                {
+                    Email = dto.Email,
+                    Otp = otp,
+                    CreatedAt = DateTime.UtcNow,
+                    ExpiresAt = DateTime.UtcNow.AddMinutes(10),
+                    IsUsed = false
+                };
+        
+                // Save OTP record
+                await _otpRepository.AddAsync(otpRecord);
+        
+                // Send OTP email
+                await _emailService.SendOtpEmailAsync(dto.Email, otp);
+        
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
+        
+        // 🔹 Verify OTP for pre-registration
+        public async Task<bool> VerifyOtpPreRegistrationAsync(string otp)
+        {
+            try
+            {
+                var otpRecord = await _otpRepository.GetByOtpAsync(otp);
+        
+                if (otpRecord == null || otpRecord.IsUsed || otpRecord.ExpiresAt < DateTime.UtcNow)
+                {
+                    return false;
+                }
+        
+                // Mark OTP as used
+                otpRecord.IsUsed = true;
+                await _otpRepository.UpdateAsync(otpRecord);
+        
+                return true;
+            }
+            catch
+            {
+                return false;
+            }
+        }
 
         public async Task<bool> UserExistsAsync(UserExistsDto dto)
         {
