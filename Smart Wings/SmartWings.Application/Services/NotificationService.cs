@@ -48,7 +48,7 @@ namespace SmartWings.Application.Services
             try
             {
                 var fromEmail = "pardhipragya135@gmail.com";
-                var fromPassword = "pmmz nyax flcn wttp";
+                var fromPassword = "your-16-digit-password";
 
                 var mail = new MailMessage(fromEmail, to, subject, body)
                 {
