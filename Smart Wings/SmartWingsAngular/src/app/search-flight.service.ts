@@ -26,4 +26,13 @@ export class SearchFlightService {
 
     return this.http.get<SearchFlight[]>(this.apiUrl, { params });
   }
+
+  getFlightById(id: string): Observable<SearchFlight> {
+    return this.http.get<SearchFlight>(`${this.apiUrl}/${id}`);
+  }
+
+  updateFlight(flight: SearchFlight): Observable<SearchFlight> {
+    return this.http.put<SearchFlight>(`${this.apiUrl}/${flight.flightId}`, flight);
+  }
 }
+

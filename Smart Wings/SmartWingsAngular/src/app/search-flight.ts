@@ -5,6 +5,7 @@ export default interface SearchFlight {
   destination: string;
   departureTime: Date;
   arrivalTime: Date;
+  airCraftId:string;
   status: string;
   priceEconomy: number;
   priceBusiness: number;

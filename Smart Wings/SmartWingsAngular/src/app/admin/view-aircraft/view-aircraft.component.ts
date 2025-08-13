@@ -13,8 +13,9 @@ import { Router,RouterOutlet } from '@angular/router';
 })
 export class ViewAircraftComponent {
   aircrafts: ViewAircraft[] = [];
+  aircraftToBeDeleted: ViewAircraft | null = null;
 
-  constructor(private http: HttpClient,private router: Router) {}
+  constructor(private http: HttpClient,private router: Router,) {}
 
   ngOnInit(){
     this.loadAircrafts();
@@ -31,6 +32,19 @@ export class ViewAircraftComponent {
     );
   }
 
+  private loadAirCraftById(airCraftId: string) {
+    this.http.get<ViewAircraft>(`http://localhost:5152/api/flights/aircrafts/${airCraftId}`).subscribe(
+      (data: ViewAircraft) => {
+        // Handle the aircraft data
+        this.aircraftToBeDeleted = data;
+
+      },
+      (error: any) => {
+        console.error('Error fetching aircraft:', error);
+      }
+    );
+  }
+
   editAircraft(airCraftId: string) {
     // Implement edit functionality
     console.log(airCraftId);
@@ -38,10 +52,12 @@ export class ViewAircraftComponent {
   }
 
   deleteAircraft(airCraftId: string) {
+    this.loadAirCraftById(airCraftId);
     if (confirm("Are you sure you want to delete this aircraft?")) {
       this.http.delete(`http://localhost:5152/api/flights/aircrafts/${airCraftId}`).subscribe(
         () => {
           this.aircrafts = this.aircrafts.filter(a => a.airCraftId !== airCraftId);
+          alert(`Aircraft ${this.aircraftToBeDeleted?.model} deleted successfully.`);
         },
         (error: any) => {
           console.error('Error deleting aircraft:', error);

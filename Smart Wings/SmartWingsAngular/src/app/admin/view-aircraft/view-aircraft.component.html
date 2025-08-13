@@ -1,26 +1,18 @@
+<h2 class="section-title">Available Aircrafts</h2>
 
-<h2>Available Aircrafts</h2>
-<table>
-  <thead>
-    <tr>
-      <th>Model</th>
-      <th>Total Seats</th>
-      <th>Economy Seats</th>
-      <th>Business Seats</th>
-    </tr>
-  </thead>
-  <tbody>
-    <tr *ngFor="let aircraft of aircrafts">
-      <td>{{ aircraft.model }}</td>
-      <td>{{ aircraft.totalSeats }}</td>
-      <td>{{ aircraft.economySeats }}</td>
-      <td>{{ aircraft.businessSeats }}</td>
-      <td>
-        <button (click)="editAircraft(aircraft.airCraftId)" class="btn btn-primary">Edit</button>
-        <button (click)="deleteAircraft(aircraft.airCraftId)" class="btn btn-danger">Delete</button>
-      </td>
-    </tr>
-  </tbody>
-</table>
-
-
+<div class="aircraft-list">
+  <div class="aircraft-card" *ngFor="let aircraft of aircrafts">
+    <div class="aircraft-details">
+      <h3 class="aircraft-model">{{ aircraft.model }}</h3>
+      <div class="aircraft-stats">
+        <span>Total: {{ aircraft.totalSeats }}</span>
+        <span>Economy: {{ aircraft.economySeats }}</span>
+        <span>Business: {{ aircraft.businessSeats }}</span>
+      </div>
+    </div>
+    <div class="aircraft-actions">
+      <button (click)="editAircraft(aircraft.airCraftId)" class="btn btn-primary">✏ Edit</button>
+      <button (click)="deleteAircraft(aircraft.airCraftId)" class="btn btn-danger">🗑 Delete</button>
+    </div>
+  </div>
+</div>

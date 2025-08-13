@@ -1402,6 +1402,10 @@
             "type": "string",
             "format": "date-time"
           },
+          "aircraftId": {
+            "type": "string",
+            "format": "uuid"
+          },
           "status": {
             "type": "string",
             "nullable": true

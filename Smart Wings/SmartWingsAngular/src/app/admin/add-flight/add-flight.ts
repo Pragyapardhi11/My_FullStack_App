@@ -11,7 +11,7 @@ export interface AddFlight {
 }
 
 export interface Aircraft {
-  aircraftId: string;
+  airCraftId: string;
   model: string;
   totalSeats: number;
   economySeats: number;

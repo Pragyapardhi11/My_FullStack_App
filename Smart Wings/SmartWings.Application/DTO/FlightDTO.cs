@@ -27,6 +27,8 @@ namespace SmartWings.Application.DTO
         public string Destination { get; set; }
         public DateTime DepartureTime { get; set; }
         public DateTime ArrivalTime { get; set; }
+
+        public Guid AircraftId {get;set;}
         public string Status { get; set; }
         public decimal PriceEconomy { get; set; }
         public decimal PriceBusiness { get; set; }

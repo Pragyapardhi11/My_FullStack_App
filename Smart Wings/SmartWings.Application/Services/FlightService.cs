@@ -173,6 +173,7 @@ namespace SmartWings.Application.Services
                 Destination = f.Destination,
                 DepartureTime = f.DepartureTime,
                 ArrivalTime = f.ArrivalTime,
+                AircraftId = f.AircraftId,  
                 Status = f.Status,
                 PriceEconomy = f.PriceEconomy,
                 PriceBusiness = f.PriceBusiness

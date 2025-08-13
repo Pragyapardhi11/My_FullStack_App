@@ -29,6 +29,7 @@ import { UpcomingflightsComponent } from './admin/upcomingflights/upcomingflight
 // Import guards
 import { authGuard, adminGuard } from './core/guards/auth.guard';
 import { EditAircraftComponent } from './admin/edit-aircraft/edit-aircraft.component';
+import { RescheduleFlightComponent } from './admin/reschedule-flight/reschedule-flight.component';
 
 export const routes: Routes = [
   { path: '', component: HomeComponent },
@@ -100,6 +101,8 @@ export const routes: Routes = [
       { path: 'add-aircraft', component: AddAircraftComponent },
       { path: 'view-aircraft', component: ViewAircraftComponent },
       { path: 'edit-aircraft/:id', component: EditAircraftComponent },
+      { path: 'reschedule-flight/:id', component: RescheduleFlightComponent },
+
 
       { path: 'getallbookings', component: GetallbookingsComponent },
       { path: 'aircraft-revenue', component: AircraftRevenueComponent },

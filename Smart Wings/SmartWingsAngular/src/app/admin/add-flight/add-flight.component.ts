@@ -24,6 +24,16 @@ export class AddFlightComponent {
     priceBusiness: 0
   };
 
+   cities = [
+      "Agartala","Agatti","Ahmedabad","Aizawl","Akola","Allahabad","Amritsar","Aurangabad","Ayodhya",
+      "Bagdogra","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Daman","Darbhanga",
+      "Dehradun","Delhi","Dibrugarh","Dimapur","Goa","Guwahati","Hyderabad","Imphal","Indore","Itanagar",
+      "Jaipur","Jammu","Jamnagar","Jeypore","Jodhpur","Kannur","Kanpur","Kochi","Kolkata","Kozhikode",
+      "Lucknow","Madurai","Mangaluru","Mumbai","Nagpur","Nashik","Pune","Rajkot","Ranchi","Shillong",
+      "Shimla","Siliguri","Srinagar","Surat","Thiruvananthapuram","Tiruchirappalli","Tirupati","Udaipur",
+      "Vadodara","Varanasi","Vijayawada","Visakhapatnam"
+    ];
+
   aircraftList: Aircraft[] = [];
 
   successMessage: string | null = null;
@@ -48,6 +58,12 @@ export class AddFlightComponent {
   }
 
   addFlight() {
+
+if(!this.newFlight.aircraftId || !this.newFlight.flightNumber || !this.newFlight.origin || !this.newFlight.destination || !this.newFlight.departureTime || !this.newFlight.arrivalTime || !this.newFlight.status || !this.newFlight.priceEconomy || !this.newFlight.priceBusiness) {
+    this.errorMessage = 'Please fill in all required fields.';
+    return;
+}
+
   const flightToSend = {
     ...this.newFlight,
     departureTime: new Date(this.newFlight.departureTime).toISOString(),
@@ -64,6 +80,7 @@ export class AddFlightComponent {
     (error) => {
       console.error('Error adding flight:', error);
       this.errorMessage = 'Failed to add flight. Please try again.';
+      this.isAdded = false;
     }
   );
 

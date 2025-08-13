@@ -1,63 +1,73 @@
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin-top: 20px;
-  background: #ffffff;
-  border-radius: 8px;
-  overflow: hidden;
-  font-family: Arial, sans-serif;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+.flights-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 16px;
+  padding: 10px;
 }
 
-thead {
-  background-color: #007bff;
+.flight-card {
+  border-radius: 8px;
+  padding: 16px;
+  box-shadow: 0px 2px 6px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease;
+  display: flex;
+  flex-direction: column;
+}
+.flight-card:hover {
+  transform: translateY(-4px);
+}
+
+
+/* Status colors for card backgrounds */
+.status-scheduled {
+  background-color: #e6f7ff; /* light blue */
+  border-left: 6px solid #1890ff; /* blue border */
+}
+.status-delayed {
+  background-color: #fffbe6; /* light yellow */
+  border-left: 6px solid #faad14; /* orange border */
+}
+.status-cancelled {
+  background-color: #fff1f0; /* light red */
+  border-left: 6px solid #f5222d; /* red border */
+}
+
+/* Badge styles */
+.badge {
+  padding: 4px 8px;
+  border-radius: 4px;
+  font-weight: bold;
+  font-size: 12px;
+  text-transform: uppercase;
+}
+.badge-scheduled {
+  background-color: #1890ff;
+  color: white;
+}
+.badge-delayed {
+  background-color: #faad14;
+  color: black;
+}
+.badge-cancelled {
+  background-color: #f5222d;
   color: white;
 }
 
-thead th {
-  padding: 12px 15px;
-  text-align: left;
-  font-weight: bold;
-  font-size: 14px;
-}
-
-tbody td {
-  padding: 10px 15px;
-  border-bottom: 1px solid #ddd;
-  font-size: 14px;
-}
-
-tbody tr:hover {
-  background-color: #f5f9ff;
-}
-
-/* Buttons */
 button {
   padding: 6px 12px;
-  font-size: 13px;
   border: none;
-  border-radius: 5px;
+  border-radius: 4px;
   cursor: pointer;
-  margin-right: 6px;
-  transition: background-color 0.25s ease;
 }
 
-/* Reschedule button - Green */
-button:first-child {
-  background-color: #28a745;
+.btn-reschedule {
+  background-color: #007bff;
   color: white;
+  margin-right: 10px;
 }
 
-button:first-child:hover {
-  background-color: #218838;
-}
-
-/* Cancel button - Red */
-button:last-child {
+.btn-cancel {
   background-color: #dc3545;
   color: white;
 }
 
-button:last-child:hover {
-  background-color: #c82333;
-}
