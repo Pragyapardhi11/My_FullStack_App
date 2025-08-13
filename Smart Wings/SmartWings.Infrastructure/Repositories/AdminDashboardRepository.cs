@@ -2,6 +2,10 @@
 using SmartWings.Infrastructure.Contracts;
 using Microsoft.EntityFrameworkCore;
 using SmartWings.Infrastructure.DataContext;
+using System;
+using System.Collections.Generic;
+using System.Linq;
+using System.Threading.Tasks;
 
 namespace SmartWings.Infrastructure.Repositories
 {
@@ -37,21 +41,21 @@ namespace SmartWings.Infrastructure.Repositories
 
             if (departureDate.HasValue)
             {
+                // Keep date-only match here since this is for specific date searches
                 query = query.Where(b => b.Flight.DepartureTime.Date == departureDate.Value.Date);
             }
 
             return await query.ToListAsync();
         }
+
         public async Task<IEnumerable<Flight>> GetUpcomingFlightsAsync(DateTime fromDate)
         {
             return await _context.Flights
                 .Include(f => f.AirCraft)
-                .Where(f => f.DepartureTime > fromDate && f.Status == "Available") // Only upcoming scheduled flights
+                .Where(f => f.DepartureTime >= fromDate )
                 .OrderBy(f => f.DepartureTime)
                 .ToListAsync();
         }
-
-
 
     }
 }

@@ -12,8 +12,8 @@ using SmartWings.Infrastructure.DataContext;
 namespace SmartWings.Infrastructure.Migrations
 {
     [DbContext(typeof(FlightDbContext))]
-    [Migration("20250813121827_AddOtpRecord")]
-    partial class AddOtpRecord
+    [Migration("20250813193422_initial")]
+    partial class initial
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)

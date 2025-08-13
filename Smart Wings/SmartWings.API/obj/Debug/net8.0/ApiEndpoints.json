@@ -59,15 +59,47 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.AuthController",
-    "Method": "ResetPassword",
-    "RelativePath": "api/auth/reset-password",
-    "HttpMethod": "PUT",
+    "Method": "RequestOtp",
+    "RelativePath": "api/auth/request-otp",
+    "HttpMethod": "POST",
     "IsController": true,
     "Order": 0,
     "Parameters": [
       {
         "Name": "dto",
-        "Type": "SmartWings.Application.DTO.ResetPasswordDto",
+        "Type": "SmartWings.Application.DTO.RequestOtpDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartWings.API.Controllers.AuthController",
+    "Method": "ResetPassword",
+    "RelativePath": "api/auth/reset-password",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SmartWings.Application.DTO.ResetPasswordWithOtpDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartWings.API.Controllers.AuthController",
+    "Method": "VerifyOtp",
+    "RelativePath": "api/auth/verify-otp",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "dto",
+        "Type": "SmartWings.Application.DTO.VerifyOtpDto",
         "IsRequired": true
       }
     ],
