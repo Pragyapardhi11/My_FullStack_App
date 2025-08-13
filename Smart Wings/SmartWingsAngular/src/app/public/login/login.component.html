@@ -46,48 +46,117 @@
 
       <!-- Registration Form -->
       <div *ngIf="showRegister && !showForgotPassword" class="form-container">
-        <h2 class="form-title">Register</h2>
+        <!-- Step 1: Enter Registration Details -->
+        <div *ngIf="registrationStep === 1">
+          <h2 class="form-title">Register</h2>
 
-        <!-- Success Alert -->
-        <div *ngIf="successMessage" class="alert alert-success alert-responsive">
-          {{ successMessage }}
+          <!-- Success Alert -->
+          <div *ngIf="successMessage" class="alert alert-success alert-responsive">
+            {{ successMessage }}
+          </div>
+
+          <!-- Error Alert -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-responsive">
+            {{ errorMessage }}
+          </div>
+
+          <!-- OTP Message Alert -->
+          <div *ngIf="registerOtpMessage" class="alert alert-success alert-responsive">
+            {{ registerOtpMessage }}
+          </div>
+
+          <form (ngSubmit)="requestRegistrationOtp()" #registerForm="ngForm" class="responsive-form">
+            <div class="form-group">
+              <label class="form-label">Username</label>
+              <input type="text" class="form-control responsive-input" placeholder="Enter your username"
+                [(ngModel)]="username" name="username" required />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Email</label>
+              <input type="email" class="form-control responsive-input" placeholder="Enter your email"
+                [(ngModel)]="registerEmail" name="registerEmail" required email />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Password</label>
+              <input type="password" class="form-control responsive-input" placeholder="Enter your password"
+                [(ngModel)]="registerPassword" name="registerPassword" required minlength="6" />
+            </div>
+
+            <div class="form-group">
+              <label class="form-label">Confirm Password</label>
+              <input type="password" class="form-control responsive-input" placeholder="Confirm your password"
+                [(ngModel)]="confirmPassword" name="confirmPassword" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary responsive-btn"
+              [disabled]="!registerForm.form.valid || isRequestingRegisterOtp">
+              {{ isRequestingRegisterOtp ? 'Sending OTP...' : 'Send OTP' }}
+            </button>
+          </form>
         </div>
 
-        <!-- Error Alert -->
-        <div *ngIf="errorMessage" class="alert alert-danger alert-responsive">
-          {{ errorMessage }}
+        <!-- Step 2: Verify OTP -->
+        <div *ngIf="registrationStep === 2">
+          <h2 class="form-title">Verify Email</h2>
+          <p class="forgot-description">Enter the OTP sent to {{ registerEmail }} to complete your registration.</p>
+
+          <!-- Error Alert -->
+          <div *ngIf="errorMessage" class="alert alert-danger alert-responsive">
+            {{ errorMessage }}
+          </div>
+
+          <!-- Success Alert -->
+          <div *ngIf="successMessage" class="alert alert-success alert-responsive">
+            {{ successMessage }}
+          </div>
+
+          <!-- OTP Message Alert -->
+          <div *ngIf="registerOtpMessage" class="alert alert-success alert-responsive">
+            {{ registerOtpMessage }}
+          </div>
+
+          <!-- Show form only if there's no success message -->
+          <form *ngIf="!successMessage" (ngSubmit)="verifyOtpAndRegister()" #otpForm="ngForm" class="responsive-form">
+            <div class="form-group">
+              <label for="registerOtp" class="form-label">OTP</label>
+              <input type="text" id="registerOtp" class="form-control responsive-input" placeholder="Enter the OTP"
+                [(ngModel)]="registerOtp" name="registerOtp" required />
+            </div>
+
+            <button type="submit" class="btn btn-primary responsive-btn"
+              [disabled]="!otpForm.form.valid || isVerifyingOtp">
+              {{ isVerifyingOtp ? 'Verifying...' : 'Verify OTP & Register' }}
+            </button>
+          </form>
+
+          <!-- Success message with option to go to login -->
+          <div *ngIf="successMessage" class="text-center" style="margin-top: 20px;">
+            <button type="button" class="btn btn-primary responsive-btn"
+              (click)="showRegister = false; successMessage = ''; registrationStep = 1">
+              Go to Login
+            </button>
+          </div>
+
+          <!-- Resend OTP - only show if no success message -->
+          <div *ngIf="!successMessage" class="toggle-link">
+            <p class="toggle-text">
+              <span class="link-text" (click)="resendRegistrationOtp()" [class.disabled]="isRequestingRegisterOtp">
+                {{ isRequestingRegisterOtp ? 'Sending OTP...' : 'Resend OTP' }}
+              </span>
+            </p>
+          </div>
+
+          <!-- Back to Step 1 -->
+          <div *ngIf="!successMessage" class="toggle-link">
+            <p class="toggle-text">
+              <span class="link-text" (click)="registrationStep = 1; errorMessage = ''; registerOtpMessage = ''">
+                Back to Registration Form
+              </span>
+            </p>
+          </div>
         </div>
-
-        <form (ngSubmit)="register()" #registerForm="ngForm" class="responsive-form">
-          <div class="form-group">
-            <label class="form-label">Username</label>
-            <input type="text" class="form-control responsive-input" placeholder="Enter your username"
-              [(ngModel)]="username" name="username" required />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Email</label>
-            <input type="email" class="form-control responsive-input" placeholder="Enter your email"
-              [(ngModel)]="registerEmail" name="registerEmail" required email />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Password</label>
-            <input type="password" class="form-control responsive-input" placeholder="Enter your password"
-              [(ngModel)]="registerPassword" name="registerPassword" required minlength="6" />
-          </div>
-
-          <div class="form-group">
-            <label class="form-label">Confirm Password</label>
-            <input type="password" class="form-control responsive-input" placeholder="Confirm your password"
-              [(ngModel)]="confirmPassword" name="confirmPassword" required />
-          </div>
-
-          <button type="submit" class="btn btn-primary responsive-btn"
-            [disabled]="!registerForm.form.valid || isRegistering">
-            {{ isRegistering ? 'Registering...' : 'Register' }}
-          </button>
-        </form>
 
         <!-- Back to Login Link -->
         <div class="toggle-link">

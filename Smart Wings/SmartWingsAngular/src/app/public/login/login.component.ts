@@ -21,14 +21,19 @@ export class LoginComponent {
 
   // Registration properties
   showRegister = false;
+  registrationStep = 1; // 1: Enter details, 2: Verify OTP
   username = '';
   registerEmail = '';
   registerPassword = '';
   confirmPassword = '';
+  registerOtp = '';
   private readonly role = 'User'; // Fixed role for all registrations
   isRegistering = false;
+  isRequestingRegisterOtp = false;
+  isVerifyingOtp = false;
   errorMessage = '';
   successMessage = '';
+  registerOtpMessage = '';
 
   // Forgot password properties
   showForgotPassword = false;
@@ -46,6 +51,8 @@ export class LoginComponent {
   private registerUrl = `${environment.apiBaseUrl}/auth/register`;
   private requestOtpUrl = `${environment.apiBaseUrl}/auth/request-otp`;
   private resetPasswordUrl = `${environment.apiBaseUrl}/auth/reset-password`;
+  private requestRegisterOtpUrl = `${environment.apiBaseUrl}/auth/request-otp-pre-registration`;
+  private verifyRegisterOtpUrl = `${environment.apiBaseUrl}/auth/verify-otp-pre-registration`;
 
   constructor(private http: HttpClient, private router: Router) {}
 
@@ -84,7 +91,8 @@ export class LoginComponent {
       });
   }
 
-  register() {
+  // Step 1: Request OTP for registration
+  requestRegistrationOtp() {
     if (!this.username || !this.registerEmail || !this.registerPassword || !this.confirmPassword) {
       this.errorMessage = 'Please fill all the fields';
       return;
@@ -95,10 +103,94 @@ export class LoginComponent {
       return;
     }
 
-    this.isRegistering = true;
-    this.errorMessage = '';
-    this.successMessage = '';
+    if (this.registerPassword.length < 6) {
+      this.errorMessage = 'Password must be at least 6 characters long';
+      return;
+    }
 
+    // Basic email validation
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (!emailRegex.test(this.registerEmail)) {
+      this.errorMessage = 'Please enter a valid email address';
+      return;
+    }
+
+    this.isRequestingRegisterOtp = true;
+    this.errorMessage = '';
+    this.registerOtpMessage = '';
+
+    const body = {
+      email: this.registerEmail
+    };
+
+    this.http.post(this.requestRegisterOtpUrl, body, { responseType: 'text' }).subscribe({
+      next: (response) => {
+        console.log('Registration OTP Response:', response);
+        this.registerOtpMessage = 'OTP has been sent to your email address';
+        // Move to step 2 after a short delay to show the success message
+        setTimeout(() => {
+          this.registerOtpMessage = '';
+          this.registrationStep = 2;
+        }, 2000);
+      },
+      error: (err) => {
+        console.error('Registration OTP Error:', err);
+        
+        // Handle the case where the status is 200 but response type causes an error
+        if (err.status === 200 && err.error && err.error.includes('OTP sent')) {
+          this.registerOtpMessage = 'OTP has been sent to your email address';
+          setTimeout(() => {
+            this.registerOtpMessage = '';
+            this.registrationStep = 2;
+          }, 2000);
+        } else {
+          this.errorMessage = err.error || 'Failed to send OTP. Please try again.';
+        }
+      },
+      complete: () => {
+        this.isRequestingRegisterOtp = false;
+      }
+    });
+  }
+
+  // Step 2: Verify OTP and complete registration
+  verifyOtpAndRegister() {
+    if (!this.registerOtp) {
+      this.errorMessage = 'Please enter the OTP';
+      return;
+    }
+
+    this.isVerifyingOtp = true;
+    this.errorMessage = '';
+    this.registerOtpMessage = '';
+
+    const verifyBody = {
+      email: this.registerEmail,
+      otp: this.registerOtp
+    };
+
+    this.http.post(this.verifyRegisterOtpUrl, verifyBody, { responseType: 'text' }).subscribe({
+      next: (response) => {
+        console.log('OTP Verification Response:', response);
+        // OTP verified, now proceed with registration
+        this.completeRegistration();
+      },
+      error: (err) => {
+        console.error('OTP Verification Error:', err);
+        
+        // Handle the case where the status is 200 but response type causes an error
+        if (err.status === 200 && (err.error.includes('verified') || err.error.includes('valid'))) {
+          this.completeRegistration();
+        } else {
+          this.errorMessage = err.error || 'Invalid OTP. Please try again.';
+          this.isVerifyingOtp = false;
+        }
+      }
+    });
+  }
+
+  // Complete the registration after OTP verification
+  completeRegistration() {
     const body = {
       username: this.username,
       email: this.registerEmail,
@@ -110,16 +202,13 @@ export class LoginComponent {
       next: (res) => {
         this.successMessage = 'Registration successful! You can now login.';
         // Clear registration form
-        this.username = '';
-        this.registerEmail = '';
-        this.registerPassword = '';
-        this.confirmPassword = '';
-        // Role is always 'User' and doesn't need to be reset
+        this.clearRegistrationForm();
         
         // Switch back to login form after a delay
         setTimeout(() => {
           this.showRegister = false;
           this.successMessage = '';
+          this.registrationStep = 1;
         }, 2000);
       },
       error: (err) => {
@@ -127,9 +216,71 @@ export class LoginComponent {
         console.error(err);
       },
       complete: () => {
+        this.isVerifyingOtp = false;
         this.isRegistering = false;
       }
     });
+  }
+
+  // Resend OTP for registration
+  resendRegistrationOtp() {
+    if (!this.registerEmail) {
+      this.errorMessage = 'Email address is required to resend OTP';
+      return;
+    }
+
+    this.isRequestingRegisterOtp = true;
+    this.errorMessage = '';
+    this.registerOtpMessage = '';
+
+    const body = {
+      email: this.registerEmail
+    };
+
+    this.http.post(this.requestRegisterOtpUrl, body, { responseType: 'text' }).subscribe({
+      next: (response) => {
+        console.log('Resend Registration OTP Response:', response);
+        this.registerOtpMessage = 'OTP has been resent to your email address';
+        // Clear the success message after a short delay
+        setTimeout(() => {
+          this.registerOtpMessage = '';
+        }, 3000);
+      },
+      error: (err) => {
+        console.error('Resend Registration OTP Error:', err);
+        
+        // Handle the case where the status is 200 but response type causes an error
+        if (err.status === 200 && err.error && err.error.includes('OTP sent')) {
+          this.registerOtpMessage = 'OTP has been resent to your email address';
+          setTimeout(() => {
+            this.registerOtpMessage = '';
+          }, 3000);
+        } else {
+          this.errorMessage = err.error || 'Failed to resend OTP. Please try again.';
+        }
+      },
+      complete: () => {
+        this.isRequestingRegisterOtp = false;
+      }
+    });
+  }
+
+  // Clear registration form
+  clearRegistrationForm() {
+    this.username = '';
+    this.registerEmail = '';
+    this.registerPassword = '';
+    this.confirmPassword = '';
+    this.registerOtp = '';
+    this.registrationStep = 1;
+    this.errorMessage = '';
+    this.registerOtpMessage = '';
+  }
+
+  register() {
+    // This method is now replaced by the OTP flow
+    // Keeping it for backward compatibility but redirecting to OTP flow
+    this.requestRegistrationOtp();
   }
 
   toggleRegister() {
@@ -139,7 +290,13 @@ export class LoginComponent {
     this.loginErrorMessage = '';
     this.errorMessage = '';
     this.successMessage = '';
+    this.registerOtpMessage = '';
+    this.registrationStep = 1;
     this.clearForgotPasswordForm();
+    // Clear registration form when toggling
+    if (!this.showRegister) {
+      this.clearRegistrationForm();
+    }
   }
 
   toggleForgotPassword() {
