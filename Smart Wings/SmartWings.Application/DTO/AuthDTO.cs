@@ -29,6 +29,35 @@ namespace SmartWings.Application.DTO
         public string Email { get; set; }
         public string NewPassword { get; set; }
     }
+    
+    // RequestOtpDto
+    public class RequestOtpDto
+    {
+        public string Email { get; set; }
+    }
+    
+    // VerifyOtpDto
+    public class VerifyOtpDto
+    {
+        public string Email { get; set; }
+        public string Otp { get; set; }
+    }
+    
+    // ResetPasswordWithOtpDto
+    public class ResetPasswordWithOtpDto
+    {
+        public string Email { get; set; }
+        public string Otp { get; set; }
+        public string NewPassword { get; set; }
+    }
+    
+    // ResetPasswordResult
+    public enum ResetPasswordResult
+    {
+        Success,
+        UserNotFound,
+        InvalidOtp
+    }
 
     // DTO used to check if a user exists by email
     public class UserExistsDto

@@ -21,4 +21,8 @@
     <ProjectReference Include="..\SmartWings.Infrastructure\SmartWings.Infrastructure.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="System.Net.Mail" Version="1.0.0-rtm-00002" />
+  </ItemGroup>
+
 </Project>

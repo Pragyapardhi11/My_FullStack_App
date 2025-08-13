@@ -77,15 +77,46 @@ namespace SmartWings.API.Controllers
             return Ok("Logged out successfully.");
         }
 
-        // 🔹 Reset password
-        // This endpoint allows users to reset their password by providing their email and new password.
-        // It checks if the user exists and updates the password if found.
-        // If the user is not found, it returns a not found error.
-        [HttpPut("reset-password")]
-        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordDto dto)
+        // 🔹 Request OTP for password reset 
+        [HttpPost("request-otp")]
+        [AllowAnonymous]
+        public async Task<IActionResult> RequestOtp([FromBody] RequestOtpDto dto)
         {
-            var result = await _authService.ResetPasswordAsync(dto);
-            return result ? Ok("Password reset successfully.") : NotFound("User not found.");
+            if (string.IsNullOrEmpty(dto.Email))
+                return BadRequest("Email is required.");
+        
+            var result = await _authService.RequestOtpAsync(dto);
+            return result ? Ok("OTP sent to your email.") : NotFound("User not found.");
+        }
+        
+        // 🔹 Verify OTP for password reset
+        [HttpPost("verify-otp")]
+        [AllowAnonymous]
+        public async Task<IActionResult> VerifyOtp([FromBody] VerifyOtpDto dto)
+        {
+            if (string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Otp))
+                return BadRequest("Email and OTP are required.");
+        
+            var result = await _authService.VerifyOtpAsync(dto);
+            return result ? Ok("OTP verified successfully.") : BadRequest("Invalid or expired OTP.");
+        }
+        
+        // 🔹 Reset password with OTP verification for password reset
+        [HttpPut("reset-password")]
+        [AllowAnonymous]
+        public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordWithOtpDto dto)
+        {
+            if (string.IsNullOrEmpty(dto.Email) || string.IsNullOrEmpty(dto.Otp) || string.IsNullOrEmpty(dto.NewPassword))
+                return BadRequest("Email, OTP, and new password are required.");
+        
+            var result = await _authService.ResetPasswordWithOtpAsync(dto);
+            
+            if (result == ResetPasswordResult.Success)
+                return Ok("Password reset successfully.");
+            else if (result == ResetPasswordResult.InvalidOtp)
+                return BadRequest("Invalid or expired OTP.");
+            else
+                return NotFound("User not found.");
         }
 
         // 🔹 Check if user exists

@@ -99,5 +99,7 @@ namespace SmartWings.Infrastructure.DataContext
         public DbSet<Passenger> Passengers { get; set; }
         public DbSet<Payment> Payments { get; set; }
         public DbSet<Notification> Notifications { get; set; }
+        
+        public DbSet<OtpRecord> OtpRecords { get; set; } // For OTP functionality for password reset
     }
 }
