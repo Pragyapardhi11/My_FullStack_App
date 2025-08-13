@@ -102,7 +102,7 @@ namespace SmartWings.API.Controllers
         }
         
         // 🔹 Reset password with OTP verification for password reset
-        [HttpPut("reset-password")]
+        [HttpPost("reset-password")]
         [AllowAnonymous]
         public async Task<IActionResult> ResetPassword([FromBody] ResetPasswordWithOtpDto dto)
         {
