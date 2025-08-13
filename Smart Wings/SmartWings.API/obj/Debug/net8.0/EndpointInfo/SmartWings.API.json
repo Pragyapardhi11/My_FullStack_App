@@ -216,26 +216,19 @@
         }
       }
     },
-    "/api/Booking/reschedule/{referenceId}": {
-      "put": {
+    "/api/Booking/user/{userId}/bookings": {
+      "get": {
         "tags": [
           "Booking"
         ],
         "parameters": [
           {
-            "name": "referenceId",
+            "name": "userId",
             "in": "path",
             "required": true,
             "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "newDate",
-            "in": "query",
-            "schema": {
               "type": "string",
-              "format": "date-time"
+              "format": "uuid"
             }
           }
         ],

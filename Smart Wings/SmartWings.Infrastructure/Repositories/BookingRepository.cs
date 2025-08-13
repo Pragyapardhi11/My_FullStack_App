@@ -68,6 +68,7 @@ namespace SmartWings.Infrastructure.Repositories
                 return await _context.Bookings
                     .Include(b => b.Flight) // Eager load Flight data
                     .Include(b => b.User)   // Eager load User data
+                    .Include(b => b.Passengers) // ✅ Add this line
                     .FirstOrDefaultAsync(b => b.BookingReferenceId == bookingreferenceId);
             }
             catch (Exception ex)
@@ -207,6 +208,22 @@ namespace SmartWings.Infrastructure.Repositories
             catch (Exception ex)
             {
                 throw new Exception("An error occurred while retrieving the booking by BookingId.", ex);
+            }
+        }
+
+        public async Task<List<Booking>> GetAllBookingsByUserIdAsync(Guid userId)
+        {
+            try
+            {
+                return await _context.Bookings
+                .Include(b => b.Flight)
+                .Include(b => b.Passengers)
+                .Where(b => b.UserId == userId)
+                .ToListAsync();
+            }
+            catch (Exception ex)
+            {
+                throw new Exception("An error occurred while retrieving bookings for the user.", ex);
             }
         }
 

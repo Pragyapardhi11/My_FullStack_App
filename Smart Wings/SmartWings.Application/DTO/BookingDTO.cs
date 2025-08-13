@@ -21,6 +21,9 @@ namespace SmartWings.Application.DTO
         public string FlightNumber { get; set; }         // Flight number (e.g., AI203)
         public string Origin { get; set; }               // Flight departure location
         public string Destination { get; set; }          // Flight arrival location
+
+        public DateTime DepartureTime { get; set; }   // Scheduled departure time
+        public DateTime ArrivalTime { get; set; }     // Scheduled arrival time
         public string Class { get; set; }                // Travel class of the booking
         public decimal TotalAmount { get; set; }         // Total fare charged
         public string Status { get; set; }               // Current booking status

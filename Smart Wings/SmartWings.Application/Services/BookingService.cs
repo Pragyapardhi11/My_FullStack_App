@@ -138,6 +138,46 @@ namespace SmartWings.Application.Services
             };
         }
 
+
+        public async Task<List<BookingDetailsDto>> GetAllBookingsByUserIdAsync(Guid userId)
+        {
+            var bookings = await _bookingRepo.GetAllBookingsByUserIdAsync(userId);
+            var bookingDtos = new List<BookingDetailsDto>();
+
+            foreach (var booking in bookings)
+            {
+                var flight = await _flightRepo.GetFlightByIdAsync(booking.FlightId);
+                if (flight == null) continue;
+
+                bookingDtos.Add(new BookingDetailsDto
+                {
+                    BookingId = booking.BookingId,
+                    BookingReference = booking.BookingReferenceId,
+                    Userid = booking.UserId,
+                    FlightNumber = flight.FlightNumber,
+                    Origin = flight.Origin,
+                    Destination = flight.Destination,
+                    Class = booking.Class,
+                    TotalAmount = booking.TotalAmount,
+                    Status = booking.Status,
+                    BookingDate = booking.BookingDate,
+                    DepartureTime = flight.DepartureTime,
+                    ArrivalTime = flight.ArrivalTime,
+                    PassengerCount = booking.Passengers?.Count ?? 0,
+                    Passengers = booking.Passengers?.Select(p => new PassengerDetailsDto
+                    {
+                        FullName = p.FullName,
+                        Age = p.Age,
+                        Gender = p.Gender,
+                        PassportNumber = p.PassportNumber,
+                        SeatNumber = p.SeatNumber
+                    }).ToList()
+                });
+            }
+
+            return bookingDtos;
+        }
+
         // ------------------------ Helpers ------------------------
 
         private string GenerateReferenceId() =>
@@ -164,6 +204,8 @@ namespace SmartWings.Application.Services
             TotalAmount = b.TotalAmount,
             Status = b.Status,
             BookingDate = b.BookingDate,
+            DepartureTime = flight.DepartureTime, // ✅ Add this
+            ArrivalTime = flight.ArrivalTime,     // ✅ Add this
             PassengerCount = b.PassengerCount, // Reflect count in DTO
             Passengers = b.Passengers.Select(p => new PassengerDetailsDto
             {

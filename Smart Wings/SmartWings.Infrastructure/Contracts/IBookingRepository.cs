@@ -57,5 +57,12 @@ namespace SmartWings.Infrastructure.Contracts
         Task<Booking> GetBookingByIdAsync(Guid bookingId);
 
 
+        /// <summary>
+        /// Retrieves all bookings for a specific user.
+        /// </summary>
+        /// <param name="userId">The user's unique ID.</param>
+        /// <returns>List of bookings made by the user.</returns>
+        Task<List<Booking>> GetAllBookingsByUserIdAsync(Guid userId);
+
     }
 }

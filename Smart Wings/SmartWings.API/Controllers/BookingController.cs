@@ -19,7 +19,7 @@ namespace SmartWings.API.Controllers
         {
             _bookingService = bookingService;
             _notificationService = notificationService;
-            _userService=userService;
+            _userService = userService;
         }
 
         [HttpPost("book")]
@@ -37,7 +37,7 @@ namespace SmartWings.API.Controllers
             //    $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed."
             //);
             //await _notificationService.SendEmailAsync(userdetails.Email,"Booking confirmed..Congratulations", $"Your booking for flight {result.FlightNumber} from {result.Origin} to {result.Destination} has been successfully confirmed.");
-          //  Task SendEmailAsync(string to, string subject, string body)// these are the parameters of sending email function
+            //  Task SendEmailAsync(string to, string subject, string body)// these are the parameters of sending email function
 
             return Ok(result);
         }
@@ -77,26 +77,36 @@ namespace SmartWings.API.Controllers
             return success ? Ok("Booking cancelled successfully.") : NotFound("Failed to cancel booking.");
         }
 
-        [HttpPut("reschedule/{referenceId}")]
-        public async Task<IActionResult> RescheduleBooking(string referenceId, [FromQuery] DateTime newDate)
+
+
+        //[HttpPut("reschedule/{referenceId}")]
+        //public async Task<IActionResult> RescheduleBooking(string referenceId, [FromQuery] DateTime newDate)
+        //{
+        //    var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
+
+        //    if (booking == null)
+        //        return NotFound("Booking not found.");
+
+        //    var success = await _bookingService.RescheduleBookingAsync(referenceId, newDate);
+
+        //    if (success)
+        //    {
+        //        await _notificationService.CreateNotificationAsync(
+        //            booking.Userid,
+        //            booking.BookingId,
+        //            $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been rescheduled to {newDate:dd MMM yyyy}."
+        //        );
+        //    }
+
+        //    return success ? Ok("Booking rescheduled successfully.") : NotFound("Rescheduling failed.");
+        //}
+
+        [HttpGet("user/{userId}/bookings")]
+        public async Task<IActionResult> GetBookingsByUserId(Guid userId)
         {
-            var booking = await _bookingService.GetBookingDetailsAsync(referenceId);
-
-            if (booking == null)
-                return NotFound("Booking not found.");
-
-            var success = await _bookingService.RescheduleBookingAsync(referenceId, newDate);
-
-            if (success)
-            {
-                await _notificationService.CreateNotificationAsync(
-                    booking.Userid,
-                    booking.BookingId,
-                    $"Your booking (Ref: {booking.BookingReference}) for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been rescheduled to {newDate:dd MMM yyyy}."
-                );
-            }
-
-            return success ? Ok("Booking rescheduled successfully.") : NotFound("Rescheduling failed.");
+            var bookings = await _bookingService.GetAllBookingsByUserIdAsync(userId);
+            return Ok(bookings);
         }
+
     }
 }

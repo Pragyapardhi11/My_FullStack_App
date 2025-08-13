@@ -45,5 +45,7 @@ namespace SmartWings.Application.Contracts
         /// <returns>The booking details if found.</returns>
         Task<BookingDetailsDto> GetBookingByIdAsync(Guid bookingId);
 
+        Task<List<BookingDetailsDto>> GetAllBookingsByUserIdAsync(Guid userId);
+
     }
 }
