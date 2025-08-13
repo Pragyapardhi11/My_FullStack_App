@@ -89,7 +89,7 @@ proceedToPayment() {
         passengers: res.passengers,
         flightId: res.flightId
       }));
-      this.router.navigate(['/user/payment']);
+      this.router.navigate(['/user/dashboard/payment']);
     },
     error: err => {
       alert('❌ Booking failed. Please try again.');
