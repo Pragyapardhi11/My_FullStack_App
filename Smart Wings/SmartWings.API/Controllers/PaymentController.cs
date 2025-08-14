@@ -55,7 +55,7 @@ namespace SmartWings.API.Controllers
             await _notificationService.SendEmailAsync(
                 user.Email,
                 "Booking confirmed ??",
-                $"Dear {user.UserName},\n\nYour booking for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been successfully confirmed.\n\nThank you for choosing SmartWings!"
+                $"Dear {user.UserName},\n\nYour booking for flight {booking.FlightNumber} from {booking.Origin} to {booking.Destination} has been successfully confirmed.Your booking reference number is {booking.BookingReference}\n\nThank you for choosing SmartWings!"
             );
 
             return Ok(new

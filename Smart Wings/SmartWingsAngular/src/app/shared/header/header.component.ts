@@ -8,18 +8,43 @@ import { HttpClient, HttpClientModule } from '@angular/common/http';
   standalone: true,
   imports: [RouterLink, CommonModule, HttpClientModule],
   templateUrl: './header.component.html',
-  styleUrls: ['./header.component.css']
+  styleUrls: ['./header.component.css'],
 })
 export class HeaderComponent {
   private isBrowser: boolean;
   private logoutUrl = 'http://localhost:5152/api/auth/logout';
 
   constructor(
-    private router: Router, 
+    private router: Router,
     @Inject(PLATFORM_ID) private platformId: Object,
     private http: HttpClient
   ) {
     this.isBrowser = isPlatformBrowser(this.platformId);
+  }
+
+  get showDashboardUser(): boolean {
+    if (this.isBrowser) {
+      const token = sessionStorage.getItem('token');
+      const userString = sessionStorage.getItem('user');
+
+      if (token && userString) {
+        const user = JSON.parse(userString);
+        return user.role === 'User'; // case-sensitive
+      }
+    }
+    return false;
+  }
+    get showDashboardAdmin(): boolean {
+    if (this.isBrowser) {
+      const token = sessionStorage.getItem('token');
+      const userString = sessionStorage.getItem('user');
+
+      if (token && userString) {
+        const user = JSON.parse(userString);
+        return user.role === 'Admin'; // case-sensitive
+      }
+    }
+    return false;
   }
 
   get isLoggedIn(): boolean {
@@ -40,7 +65,7 @@ export class HeaderComponent {
     }
 
     const token = sessionStorage.getItem('token');
-    
+
     if (token) {
       // Call backend logout endpoint to revoke token
       this.http.post(this.logoutUrl, {}, { responseType: 'text' }).subscribe({
@@ -53,7 +78,7 @@ export class HeaderComponent {
         complete: () => {
           // Clear local storage regardless of backend response
           this.clearLocalSession();
-        }
+        },
       });
     } else {
       // No token, just clear local storage

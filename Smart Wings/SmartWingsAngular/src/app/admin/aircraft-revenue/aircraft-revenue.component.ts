@@ -14,7 +14,7 @@ export class AircraftRevenueComponent {
   revenue: number | null = null;
   errorMessage: string = '';
   loading: boolean = false;
-
+  
   constructor(private http: HttpClient) {}
 
   getRevenue() {
