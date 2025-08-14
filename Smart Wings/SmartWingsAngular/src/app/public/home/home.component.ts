@@ -15,11 +15,11 @@ export class HomeComponent {
   ctaText = 'Book Now';
 
   destinations = [
-    { name: 'Paris', image: 'assets/destinations/paris.jpg' },
-    { name: 'Tokyo', image: 'assets/destinations/tokyo.jpg' },
-    { name: 'New York', image: 'assets/destinations/newyork.jpg' },
-    { name: 'Dubai', image: 'assets/destinations/dubai.jpg' },
-    { name: 'Sydney', image: 'assets/destinations/sydney.jpg' },
+    { name: 'Paris', image: 'assets/paris.jpg' },
+    { name: 'Tokyo', image: 'assets/Tokyo.jpg' },
+    { name: 'New York', image: 'assets/NewYork.jpg' },
+    { name: 'Dubai', image: 'assets/Dubai.jpg' },
+    { name: 'Sydney', image: 'assets/Sydney.jpeg' },
   ];
 
   testimonials = [

@@ -33,9 +33,9 @@ export class AboutComponent {
   ];
 
   teamMembers = [
-    { name: 'Sophia Carter', role: 'Founder & CEO', img: 'assets/images/team1.jpg' },
-    { name: 'James Lee', role: 'Head of Operations', img: 'assets/images/team2.jpg' },
-    { name: 'Isabella Gomez', role: 'Lead Designer', img: 'assets/images/team3.jpg' },
-    { name: 'Liam Patel', role: 'Chief Technology Officer', img: 'assets/images/team4.jpg' }
+    { name: 'Sophia Carter', role: 'Founder & CEO', img: 'assets/Sophia Carter.png' },
+    { name: 'James Lee', role: 'Head of Operations', img: 'assets/James Lee.jpg' },
+    { name: 'Isabella Gomez', role: 'Lead Designer', img: 'assets/Isabella Gomez.jpg' },
+    { name: 'Liam Patel', role: 'Chief Technology Officer', img: 'assets/Liam Patel.jpg' }
   ];
 }
