@@ -32,6 +32,16 @@
           </a>
         </li>
 
+        <!-- Dashboard (only if logged in AND role is 'User') -->
+        <li class="nav-item ms-lg-3" *ngIf="showDashboardUser">
+          <a class="nav-link px-3 fw-semibold" routerLink="/user/dashboard">Dashboard</a>
+        </li>
+
+        <!-- Dashboard (only if logged in AND role is 'Admin') -->
+        <li class="nav-item ms-lg-3" *ngIf="showDashboardAdmin">
+          <a class="nav-link px-3 fw-semibold" routerLink="/admin/dashboard">Dashboard</a>
+        </li>
+
         <!-- Logout -->
         <li class="nav-item ms-lg-3" *ngIf="isLoggedIn">
           <button class="btn btn-danger fw-semibold px-3" style="border-radius: 20px" (click)="logout()" type="button">
@@ -39,14 +49,6 @@
           </button>
         </li>
 
-        <!-- Dashboard (only if logged in AND role is 'User') -->
-        <li class="nav-item ms-lg-3" *ngIf="showDashboardUser">
-          <a class="nav-link px-3 fw-semibold" routerLink="/user/dashboard">Dashboard</a>
-        </li>
-        <!-- Dashboard (only if logged in AND role is 'Admin') -->
-        <li class="nav-item ms-lg-3" *ngIf="showDashboardAdmin">
-          <a class="nav-link px-3 fw-semibold" routerLink="/admin/dashboard">Dashboard</a>
-        </li>
       </ul>
     </div>
   </div>
