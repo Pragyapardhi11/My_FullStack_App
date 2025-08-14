@@ -43,6 +43,10 @@ export class BookFlightComponent implements OnInit {
     this.passengers.push({ fullName: '', age: 0, gender: '', passportNumber: '' });
   }
 
+  deletePassenger(index: number) {
+    this.passengers.splice(index, 1);
+  }
+
 proceedToPayment() {
   const userJson = sessionStorage.getItem('user');
   const user = userJson ? JSON.parse(userJson) : null;

@@ -1,11 +1,42 @@
 import { Component } from '@angular/core';
-import { RouterLink } from '@angular/router';
+import { CommonModule } from '@angular/common';
+import { Router } from '@angular/router';
+
 @Component({
   selector: 'app-home',
-  imports: [],
+  standalone: true,
+  imports: [CommonModule],
   templateUrl: './home.component.html',
-  styleUrl: './home.component.css'
+  styleUrls: ['./home.component.css']
 })
 export class HomeComponent {
+    title = 'Welcome to SmartWings';
+  subtitle = 'Your journey starts here – book flights with ease, speed, and security.';
+  ctaText = 'Book Now';
 
+  destinations = [
+    { name: 'Paris', image: 'assets/destinations/paris.jpg' },
+    { name: 'Tokyo', image: 'assets/destinations/tokyo.jpg' },
+    { name: 'New York', image: 'assets/destinations/newyork.jpg' },
+    { name: 'Dubai', image: 'assets/destinations/dubai.jpg' },
+    { name: 'Sydney', image: 'assets/destinations/sydney.jpg' },
+  ];
+
+  testimonials = [
+    { name: 'Alice', feedback: 'Amazing booking experience! Everything was smooth and quick.' },
+    { name: 'Bob', feedback: 'Super fast and easy. Saved me so much time.' },
+    { name: 'Charlie', feedback: 'Loved the customer service! They helped me even at 2 AM.' },
+    { name: 'Diana', feedback: 'The best flight booking platform I’ve ever used.' },
+  ];
+
+  constructor(private router: Router) {}
+
+  onCTAClick() {
+    const token = sessionStorage.getItem('token');
+    if (token) {
+      this.router.navigate(['/user/dashboard/search-flights']);
+    } else {
+      this.router.navigate(['/login']);
+    }
+  }
 }

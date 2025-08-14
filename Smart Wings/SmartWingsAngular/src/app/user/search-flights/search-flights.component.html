@@ -1,18 +1,25 @@
 <div class="search-container">
   <h2>Search Flights</h2>
 
-  <form (ngSubmit)="searchFlights()" #flightForm="ngForm">
-    <div>
+  <!-- Search Form -->
+  <form (ngSubmit)="searchFlights()" #flightForm="ngForm" class="search-form">
+    <div class="form-group">
       <label>Origin:</label>
-      <input type="text" [(ngModel)]="origin" name="origin">
+      <select [(ngModel)]="origin" name="origin" required>
+        <option value="" disabled>Select origin city</option>
+        <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+      </select>
     </div>
 
-    <div>
+    <div class="form-group">
       <label>Destination:</label>
-      <input type="text" [(ngModel)]="destination" name="destination">
+      <select [(ngModel)]="destination" name="destination" required>
+        <option value="" disabled>Select destination city</option>
+        <option *ngFor="let city of cities" [value]="city">{{ city }}</option>
+      </select>
     </div>
 
-    <div>
+    <div class="form-group">
       <label>Departure Date:</label>
       <input type="date" [(ngModel)]="departureTime" name="departureTime">
     </div>
@@ -20,31 +27,30 @@
     <button type="submit" [disabled]="isLoading">Search</button>
   </form>
 
-  <div *ngIf="isLoading">Loading flights...</div>
+  <!-- Loading & Error -->
+  <div *ngIf="isLoading" class="loading">Loading flights...</div>
   <div *ngIf="errMsg" class="error">{{ errMsg }}</div>
 
-  <table >
-    <thead>
-      <tr>
-        <th>Flight No.</th>
-        <th>Origin</th>
-        <th>Destination</th>
-        <th>Departure Date</th>
-        <th>Action</th> <!-- This is crucial -->
-      </tr>
-    </thead>
-    <tbody *ngIf="flights.length > 0">
-      <tr *ngFor="let flight of flights">
-        <td>{{ flight.flightNumber }}</td>
-        <td>{{ flight.origin }}</td>
-        <td>{{ flight.destination }}</td>
-        <td>{{ flight.departureTime | date:'short' }}</td>
-        <td>
-           <button (click)="bookFlight(flight.flightId)">Book Now</button>
+  <!-- Flight Cards -->
+   <div class="no-flights" *ngIf="!flights || flights.length === 0 && !isLoading">
+    <p>No flights found for the selected criteria.</p>
+  </div>
+  <div class="flight-card" *ngFor="let flight of flights">
+    <div *ngIf="flight.status !== 'Cancelled'">
+      <div class="flight-header">
+        <h3>Flight {{ flight.flightNumber }}</h3>
+        <span class="status-badge">{{ flight.status || 'Available' }}</span>
+      </div>
 
-        </td>
-      </tr>
+      <div class="flight-info">
+        <p><strong>Origin:</strong> {{ flight.origin }}</p>
+        <p><strong>Destination:</strong> {{ flight.destination }}</p>
+        <p><strong>Departure:</strong> {{ flight.departureTime | date:'fullDate' }} at {{ flight.departureTime | date:'shortTime' }}</p>
+      </div>
 
-    </tbody>
-  </table>
+      <div class="flight-action">
+        <button (click)="bookFlight(flight.flightId)">Book Now</button>
+      </div>
+    </div>
+  </div>
 </div>

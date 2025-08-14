@@ -75,6 +75,22 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.AuthController",
+    "Method": "RequestOtpPreRegistration",
+    "RelativePath": "api/auth/request-otp-pre-registration",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SmartWings.Application.DTO.RequestOtpPreRegistrationDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartWings.API.Controllers.AuthController",
     "Method": "ResetPassword",
     "RelativePath": "api/auth/reset-password",
     "HttpMethod": "POST",
@@ -100,6 +116,22 @@
       {
         "Name": "dto",
         "Type": "SmartWings.Application.DTO.VerifyOtpDto",
+        "IsRequired": true
+      }
+    ],
+    "ReturnTypes": []
+  },
+  {
+    "ContainingType": "SmartWings.API.Controllers.AuthController",
+    "Method": "VerifyOtpPreRegistration",
+    "RelativePath": "api/auth/verify-otp-pre-registration",
+    "HttpMethod": "POST",
+    "IsController": true,
+    "Order": 0,
+    "Parameters": [
+      {
+        "Name": "request",
+        "Type": "SmartWings.Application.DTO.VerifyOtpPreRegistrationDto",
         "IsRequired": true
       }
     ],

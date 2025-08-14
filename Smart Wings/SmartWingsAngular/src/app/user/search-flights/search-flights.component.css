@@ -1,105 +1,170 @@
+/* Container */
 .search-container {
-  max-width: 900px;
-  margin: 20px auto;
+  max-width: 850px;
+  margin: auto;
   padding: 20px;
-  background: #ffffff;
-  border-radius: 8px;
-  box-shadow: 0 4px 10px rgba(0,0,0,0.1);
-  font-family: Arial, sans-serif;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-h2 {
+/* Title */
+.search-container h2 {
   text-align: center;
+  color: #1a237e;
+  font-size: 24px;
   margin-bottom: 20px;
-  color: #2c3e50;
 }
 
-form {
+/* Form Styling */
+.search-form {
+  display: grid;
+  gap: 15px;
+  background: #f8f9fa;
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0px 3px 8px rgba(0,0,0,0.08);
+}
+
+.form-group {
   display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-}
-
-form div {
-  flex: 1;
-  min-width: 200px;
+  flex-direction: column;
 }
 
 label {
-  display: block;
+  font-weight: 600;
   margin-bottom: 5px;
-  font-weight: bold;
+  color: #333;
 }
 
-input[type="text"],
-input[type="date"] {
-  width: 100%;
-  padding: 8px;
+input, select {
+  padding: 10px;
+  font-size: 14px;
   border: 1px solid #ccc;
-  border-radius: 4px;
-  box-sizing: border-box;
+  border-radius: 6px;
+  outline: none;
+  transition: border 0.2s ease;
 }
 
+input:focus, select:focus {
+  border-color: #1976d2;
+}
+
+/* Search Button */
 button[type="submit"] {
-  padding: 10px 20px;
-  background-color: #3498db;
+  background: linear-gradient(90deg, #1976d2, #1565c0);
   color: white;
   border: none;
-  border-radius: 4px;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
   cursor: pointer;
-  align-self: flex-end;
-  transition: background-color 0.2s ease-in-out;
+  transition: background 0.3s ease;
 }
 
 button[type="submit"]:hover {
-  background-color: #2980b9;
+  background: linear-gradient(90deg, #1565c0, #0d47a1);
+}
+
+button:disabled {
+  background-color: #bbb;
+  cursor: not-allowed;
+}
+
+/* Loading & Error Messages */
+.loading {
+  margin-top: 15px;
+  text-align: center;
+  color: #555;
 }
 
 .error {
-  margin-top: 10px;
-  padding: 10px;
-  background-color: #f8d7da;
-  color: #a94442;
-  border-radius: 4px;
-}
-
-table {
-  width: 100%;
-  margin-top: 20px;
-  border-collapse: collapse;
-  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-}
-
-thead {
-  background-color: #3498db;
-  color: white;
-}
-
-th, td {
-  padding: 12px;
+  margin-top: 15px;
   text-align: center;
-  border: 1px solid #ddd;
+  color: red;
+  font-weight: 500;
 }
 
-tbody tr:nth-child(even) {
-  background-color: #f9f9f9;
+/* No flights message */
+.no-flights {
+  text-align: center;
+  color: #777;
+  font-style: italic;
+  margin-top: 15px;
 }
 
-tbody tr:hover {
-  background-color: #eef5fc;
+/* Flight Card Styling */
+.flight-card {
+  width: 100%;
+  background: #fff;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0px 4px 10px rgba(0,0,0,0.08);
+  margin-top: 20px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
 
-table button {
-  padding: 6px 12px;
-  background-color: #27ae60;
+.flight-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0px 6px 14px rgba(0,0,0,0.12);
+}
+
+/* Header with Gradient */
+.flight-header {
+  background: linear-gradient(90deg, #42a5f5, #1e88e5);
+  color: white;
+  padding: 12px 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.flight-header h3 {
+  margin: 0;
+  font-size: 18px;
+}
+
+.status-badge {
+  background: rgba(255,255,255,0.2);
+  padding: 4px 8px;
+  border-radius: 12px;
+  font-size: 12px;
+  text-transform: capitalize;
+}
+
+/* Info Section */
+.flight-info {
+  padding: 16px;
+  line-height: 1.6;
+  font-size: 14px;
+}
+
+/* Book Now Button */
+.flight-action {
+  padding: 16px;
+  border-top: 1px solid #eee;
+}
+
+.flight-action button {
+  width: 100%;
+  background: linear-gradient(90deg, #43a047, #2e7d32);
   color: white;
   border: none;
-  border-radius: 4px;
+  padding: 10px;
+  font-size: 15px;
+  border-radius: 6px;
   cursor: pointer;
-  font-size: 14px;
-  transition: background-color 0.2s ease-in-out;
+  transition: background 0.3s ease;
 }
 
-table button:hover {
-  background-color: #1e874b;
+.flight-action button:hover {
+  background: linear-gradient(90deg, #2e7d32, #1b5e20);
+}
+
+/* Mobile Responsive */
+@media (max-width: 600px) {
+  .search-form {
+    padding: 12px;
+  }
+  .flight-header h3 {
+    font-size: 16px;
+  }
 }

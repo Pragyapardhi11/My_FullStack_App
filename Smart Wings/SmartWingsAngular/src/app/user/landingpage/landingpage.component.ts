@@ -1,5 +1,5 @@
 import { Component } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { Router, RouterOutlet } from '@angular/router';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
 @Component({
@@ -10,4 +10,9 @@ import { CommonModule } from '@angular/common';
 })
 export class LandingpageComponent {
 
+  constructor(private router: Router) { }
+
+  onBtnClick(){
+    this.router.navigate(['/user/dashboard/search-flights']);
+  }
 }

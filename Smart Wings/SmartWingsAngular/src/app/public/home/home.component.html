@@ -1,51 +1,47 @@
-<!-- Hero Section -->
-<div class="container text-center mt-5">
-  <h1 class="display-4 fw-bold">Welcome to SmartWings</h1>
-  <p class="lead text-muted">
-    Begin your journey at your fingertips!
-  </p>
+<div class="home-container">
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>{{ title }}</h1>
+      <p>{{ subtitle }}</p>
+      <button class="cta-btn" (click)="onCTAClick()">{{ ctaText }}</button>
+    </div>
+    <div class="hero-image">
+      <img src="assets/plane-hero.svg" alt="Flight booking illustration" />
+    </div>
+  </section>
+
+  <!-- Destinations Section -->
+  <section class="destinations">
+    <h2>Popular Destinations</h2>
+    <div class="destination-grid">
+      <div class="destination-card" *ngFor="let destination of destinations">
+        <img [src]="destination.image" [alt]="destination.name" />
+        <h3>{{ destination.name }}</h3>
+      </div>
+    </div>
+  </section>
+
+  <!-- Testimonials Section -->
+  <section class="testimonials">
+    <h2>What Our Customers Say</h2>
+    <div class="testimonial-grid">
+      <div class="testimonial-card" *ngFor="let review of testimonials">
+        <p>"{{ review.feedback }}"</p>
+        <h4>- {{ review.name }}</h4>
+      </div>
+    </div>
+  </section>
+
+  <!-- Call-to-Action Section -->
+  <section class="cta-section">
+    <h2>Ready to take off?</h2>
+    <p>Join thousands of happy travelers and book your next adventure now.</p>
+    <button class="cta-btn" (click)="onCTAClick()">Get Started</button>
+  </section>
 </div>
-
-<!-- About Section -->
-<section class="about-section p-4">
-  <h2>About Us</h2>
-  <p>
-    Welcome to <strong>SmartWings</strong>, your trusted partner for seamless flight bookings and travel experiences.
-    We aim to make traveling simpler, faster, and more convenient by offering a modern and easy-to-use booking platform.
-    Whether you are planning a quick business trip or a family vacation, SmartWings ensures your journey starts smoothly.
-  </p>
-</section>
-
-<!-- Mission and Vision -->
-<section class="about-section p-4">
-  <div style="display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; text-align: center;">
-    <div style="flex: 1; min-width: 250px; max-width: 350px; background: #f0f8ff; border-radius: 10px; padding: 20px;">
-      <i class="fas fa-bullseye" style="font-size: 40px; color: #007bff;"></i>
-      <h3>Our Mission</h3>
-      <p>
-        To connect travelers with affordable flights, excellent service, and a hassle-free booking experience.
-      </p>
-    </div>
-    <div style="flex: 1; min-width: 250px; max-width: 350px; background: #f0f8ff; border-radius: 10px; padding: 20px;">
-      <i class="fas fa-eye" style="font-size: 40px; color: #28a745;"></i>
-      <h3>Our Vision</h3>
-      <p>
-        To be the most trusted and preferred platform for flight bookings worldwide, redefining air travel convenience.
-      </p>
-    </div>
+<footer class="footer">
+  <div class="footer-content">
+    <p>Email: <a href="mailto:support@smartwings.com">support&#64;smartwings.com</a></p>
   </div>
-</section>
-
-<!-- Why Choose Us -->
-<section class="about-section p-4">
-  <h2>Why Choose SmartWings?</h2>
-  <ul style="list-style: none; padding: 0;">
-    <li><i class="fas fa-check-circle" style="color: green;"></i> 24/7 Customer Support</li>
-    <li><i class="fas fa-check-circle" style="color: green;"></i> Secure and Easy Booking</li>
-    <li><i class="fas fa-check-circle" style="color: green;"></i> Best Price Guarantee</li>
-    <li><i class="fas fa-check-circle" style="color: green;"></i> Exclusive Travel Deals</li>
-  </ul>
-</section>
-
-<!-- Font Awesome Script -->
-<script src="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/js/all.min.js"></script>
+</footer>

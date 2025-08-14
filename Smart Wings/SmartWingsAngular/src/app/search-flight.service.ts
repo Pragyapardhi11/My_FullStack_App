@@ -21,7 +21,10 @@ export class SearchFlightService {
       params = params.set('destination', destination);
     }
     if (departureTime) {
-      params = params.set('departureDate', departureTime.toISOString());
+      const dateObj = new Date(departureTime); // Ensure it's a Date
+      if (!isNaN(dateObj.getTime())) {         // Check for valid date
+        params = params.set('departureDate', dateObj.toISOString());
+  }
     }
 
     return this.http.get<SearchFlight[]>(this.apiUrl, { params });

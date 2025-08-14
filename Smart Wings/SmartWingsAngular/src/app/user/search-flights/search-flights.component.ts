@@ -21,6 +21,16 @@ export class SearchFlightsComponent {
   isLoading = false;
   errMsg = '';
 
+  cities = [
+      "Agartala","Agatti","Ahmedabad","Aizawl","Akola","Allahabad","Amritsar","Aurangabad","Ayodhya",
+      "Bagdogra","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Daman","Darbhanga",
+      "Dehradun","Delhi","Dibrugarh","Dimapur","Goa","Guwahati","Hyderabad","Imphal","Indore","Itanagar",
+      "Jaipur","Jammu","Jamnagar","Jeypore","Jodhpur","Kannur","Kanpur","Kochi","Kolkata","Kozhikode",
+      "Lucknow","Madurai","Mangaluru","Mumbai","Nagpur","Nashik","Pune","Rajkot","Ranchi","Shillong",
+      "Shimla","Siliguri","Srinagar","Surat","Thiruvananthapuram","Tiruchirappalli","Tirupati","Udaipur",
+      "Vadodara","Varanasi","Vijayawada","Visakhapatnam"
+  ];
+
   constructor(
     private searchFlightService: SearchFlightService,
     private router: Router
@@ -29,6 +39,8 @@ export class SearchFlightsComponent {
   searchFlights() {
     this.isLoading = true;
     this.errMsg = '';
+
+    
 
     this.searchFlightService
       .getFlights(this.origin, this.destination, this.departureTime)
