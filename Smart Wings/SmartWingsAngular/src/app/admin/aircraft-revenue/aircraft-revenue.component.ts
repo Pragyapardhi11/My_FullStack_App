@@ -1,7 +1,14 @@
-import { Component } from '@angular/core';
+import { Component, OnInit } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+
+export interface AddAircraft {
+  model: string;
+  totalSeats: number;
+  economySeats: number;
+  businessSeats: number;
+}
 
 @Component({
   selector: 'app-aircraft-revenue',
@@ -9,13 +16,29 @@ import { CommonModule } from '@angular/common';
   templateUrl: './aircraft-revenue.component.html',
   styleUrls: ['./aircraft-revenue.component.css'],
 })
-export class AircraftRevenueComponent {
+export class AircraftRevenueComponent implements OnInit {
   aircraftModel: string = '';
   revenue: number | null = null;
   errorMessage: string = '';
   loading: boolean = false;
-  
+
+  // Added for dropdown
+  aircraftList: AddAircraft[] = [];
+  private getAircraftUrl = 'http://localhost:5152/api/flights/aircrafts';
+
   constructor(private http: HttpClient) {}
+
+  ngOnInit() {
+    // Fetch aircraft list for dropdown
+    this.http.get<AddAircraft[]>(this.getAircraftUrl).subscribe(
+      (response) => {
+        this.aircraftList = response;
+      },
+      (error) => {
+        console.error('Error fetching aircraft list:', error);
+      }
+    );
+  }
 
   getRevenue() {
     this.errorMessage = '';
@@ -30,13 +53,13 @@ export class AircraftRevenueComponent {
     const url = `http://localhost:5152/api/Dashboard/revenue/${this.aircraftModel.trim()}`;
 
     this.http
-      .get<number>(url, { responseType: 'text' as 'json' }) // force to treat response as text then parse number
+      .get<number>(url, { responseType: 'text' as 'json' })
       .subscribe({
         next: (res) => {
           this.revenue = parseFloat(res as unknown as string);
           this.loading = false;
         },
-        error: (err) => {
+        error: () => {
           this.errorMessage = 'Failed to fetch revenue. Please try again.';
           this.loading = false;
         },

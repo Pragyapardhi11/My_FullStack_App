@@ -1,23 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {}
+    "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {}
   },
   "projects": {
-    "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {
+    "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj",
+        "projectUniqueName": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj",
         "projectName": "SmartWings.Application",
-        "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj",
-        "packagesPath": "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\",
-        "outputPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\obj\\",
+        "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\SmartWings.Application.csproj",
+        "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
+        "outputPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pragya Pardhi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -26,18 +26,17 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
-                "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
+              "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+                "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
               },
-              "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
-                "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj"
+              "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
+                "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj"
               }
             }
           }
@@ -83,20 +82,20 @@
         }
       }
     },
-    "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+    "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "projectUniqueName": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
         "projectName": "SmartWings.Domain",
-        "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
-        "packagesPath": "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\",
-        "outputPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
+        "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj",
+        "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
+        "outputPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pragya Pardhi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -105,7 +104,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -161,20 +159,20 @@
         }
       }
     },
-    "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
+    "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
+        "projectUniqueName": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
         "projectName": "SmartWings.Infrastructure",
-        "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
-        "packagesPath": "C:\\Users\\Pragya Pardhi\\.nuget\\packages\\",
-        "outputPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\obj\\",
+        "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\SmartWings.Infrastructure.csproj",
+        "packagesPath": "C:\\Users\\minik\\.nuget\\packages\\",
+        "outputPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Infrastructure\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\Pragya Pardhi\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\minik\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -183,15 +181,14 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
           "net8.0": {
             "targetAlias": "net8.0",
             "projectReferences": {
-              "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
-                "projectPath": "D:\\SanthoshHandsOn\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
+              "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj": {
+                "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.Domain\\SmartWings.Domain.csproj"
               }
             }
           }
