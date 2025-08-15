@@ -10,7 +10,7 @@
     <div class="form-group">
       <label for="method">Payment Method:</label>
       <select id="method" [(ngModel)]="paymentMethod" name="paymentMethod" required>
-        <option value="" disabled selected>Select Method</option>
+        <option value="" disabled>Select Method</option>
         <option value="UPI">UPI</option>
         <option value="Credit Card">Credit Card</option>
       </select>
@@ -28,30 +28,23 @@
       </div>
 
       <div class="form-group">
-        <label for="expiryDate">Expiry Date:</label>
-        <input type="month" id="expiryDate" [(ngModel)]="expiryDate" name="expiryDate" required />
-      </div>
-
-      <div class="form-group">
         <label for="cvv">CVV:</label>
         <input type="password" id="cvv" [(ngModel)]="cvv" name="cvv" maxlength="3" required />
       </div>
     </div>
 
-    <!-- <button type="submit" class="pay-button">Pay Now</button> -->
     <button type="submit" class="pay-button" [disabled]="isProcessing">
-  {{ isProcessing ? 'Processing...' : 'Pay Now' }}
-</button>
-
+      {{ isProcessing ? 'Processing...' : 'Pay Now' }}
+    </button>
   </form>
+</div>
 
-  <div class="modal-backdrop" *ngIf="showSuccessModal">
+<!-- Success Modal -->
+<div class="modal-backdrop" *ngIf="showSuccessModal">
   <div class="modal">
     <h3>🎉 Booking Successful!</h3>
-    <p>Your payment has been processed.</p>
+    <p>Your payment has been processed successfully.</p>
     <p>A confirmation email has been sent to your registered email ID.</p>
     <button (click)="closeModal()">View Booking Details</button>
   </div>
-</div>
-
 </div>

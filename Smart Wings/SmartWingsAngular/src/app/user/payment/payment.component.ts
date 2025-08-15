@@ -18,7 +18,7 @@ export class PaymentComponent implements OnInit {
   paymentMethod: string = '';
   upiId: string = '';
   cardNumber: string = '';
-  expiryDate: string = '';
+  // expiryDate: string = '';
   cvv: string = '';
   bookingId: string = '';
   userId: string = '';
@@ -65,8 +65,8 @@ export class PaymentComponent implements OnInit {
 
     // Validate Card
     if (this.paymentMethod === 'Credit Card') {
-      const expiryValid = /^\d{4}-\d{2}$/.test(this.expiryDate); // YYYY-MM format
-      if (!this.cardNumber || this.cardNumber.length !== 16 || !this.cvv || this.cvv.length !== 3 || !expiryValid) {
+      // const expiryValid = /^\d{4}-\d{2}$/.test(this.expiryDate); // YYYY-MM format
+      if (!this.cardNumber || this.cardNumber.length !== 16 || !this.cvv || this.cvv.length !== 3 ) {
         alert('❌ Please enter valid card details.');
         return;
       }
@@ -89,6 +89,7 @@ export class PaymentComponent implements OnInit {
     next: (res: any) => {
       this.isProcessing = false;
       sessionStorage.removeItem('pendingBooking');
+      console.log(payload);
       this.bookingId = res.bookingId || this.bookingId;
       this.showSuccessModal = true;
     },
@@ -104,3 +105,4 @@ export class PaymentComponent implements OnInit {
     this.router.navigate(['/user/booking-details', this.bookingId]);
   }
 }
+

@@ -93,6 +93,7 @@ proceedToPayment() {
         passengers: res.passengers,
         flightId: res.flightId
       }));
+      console.log(bookingPayload);
       this.router.navigate(['/user/dashboard/payment']);
     },
     error: err => {
@@ -100,6 +101,5 @@ proceedToPayment() {
     }
   });
 }
-
 
 }
