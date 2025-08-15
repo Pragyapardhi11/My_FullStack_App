@@ -1,4 +1,5 @@
-﻿using Microsoft.AspNetCore.Mvc;
+﻿using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Mvc;
 using SmartWings.Application.Contracts;
 using SmartWings.Application.DTO;
 
@@ -14,28 +15,28 @@ namespace SmartWings.API.Controllers
         {
             _contract = contract;
         }
-
+        [Authorize(Roles = "Admin")]
         [HttpGet("revenue/{aircraftModel}")]
         public IActionResult GetRevenueByAircraftModel(string aircraftModel)
         {
             var revenue = _contract.GetTotalRevenueByAircraftModel(aircraftModel);
             return Ok(revenue);
         }
-
-        [HttpGet("bookings")]
-        public async Task<ActionResult<IEnumerable<DashboardBookingDetailsDto>>> GetBookingsByFlight(
-            [FromQuery] string flightNumber,
-            [FromQuery] DateTime? departureDate)
+        [Authorize(Roles = "Admin")]
+        [HttpGet("bookings/{flightNumber}")]
+        public async Task<IActionResult> GetBookingsByFlightNumberAndDepartureDate(
+            string flightNumber, [FromQuery] DateTime? departureDate)
         {
-            if (string.IsNullOrEmpty(flightNumber))
-            {
-                return BadRequest("Flight number is required.");
-            }
+            var result = await _contract.GetBookingsByFlightNumberAndDepartureDateAsync(
+                flightNumber, departureDate);
 
-            var bookings = await _contract.GetBookingsByFlightNumberAndDepartureDateAsync(flightNumber, departureDate);
-            return Ok(bookings ?? Enumerable.Empty<DashboardBookingDetailsDto>());
+            if (result == null || !result.Any())
+                return NotFound("No bookings found for the given criteria.");
+
+            return Ok(result);
         }
 
+        [Authorize(Roles = "Admin")]
         [HttpGet("upcoming-flights")]
         public async Task<ActionResult<IEnumerable<UpcomingFlightDto>>> GetUpcomingFlights([FromQuery] DateTime? fromDate)
         {

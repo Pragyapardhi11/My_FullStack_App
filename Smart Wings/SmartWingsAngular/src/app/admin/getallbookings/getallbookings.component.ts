@@ -1,7 +1,17 @@
 import { Component } from '@angular/core';
-import { HttpClient, HttpParams, HttpClientModule } from '@angular/common/http';
+import { HttpClient, HttpClientModule } from '@angular/common/http';
 import { FormsModule } from '@angular/forms';
 import { CommonModule } from '@angular/common';
+
+interface Passenger {
+  passengerId: string;
+  fullName: string;
+  age: number;
+  gender: string;
+  passportNumber: string;
+  seatNumber: string;
+  seatClass: string;
+}
 
 interface Booking {
   bookingId: string;
@@ -15,23 +25,24 @@ interface Booking {
   userName: string;
   email: string;
   price: number;
+  passengers: Passenger[];
+  departureDate?: string;
 }
 
 @Component({
   selector: 'app-getallbookings',
   standalone: true,
-  imports: [FormsModule, CommonModule, HttpClientModule],  // add HttpClientModule here
+  imports: [FormsModule, CommonModule, HttpClientModule],
   templateUrl: './getallbookings.component.html',
   styleUrls: ['./getallbookings.component.css'],
 })
 export class GetallbookingsComponent {
   flightNumber: string = '';
-  departureDate?: string;
-
+  selectedDate: string = ''; // new date filter
   bookings: Booking[] = [];
   loading: boolean = false;
+  totalRevenue: number = 0;
 
-  // Your actual backend URL
   private apiUrl = 'http://localhost:5152/api/Dashboard/bookings';
 
   constructor(private http: HttpClient) {}
@@ -43,23 +54,28 @@ export class GetallbookingsComponent {
 
     this.loading = true;
 
-    let params = new HttpParams().set('flightNumber', this.flightNumber);
-
-    if (this.departureDate) {
-      const isoDate = new Date(this.departureDate).toISOString();
-      params = params.set('departureDate', isoDate);
+    // Build URL with optional date parameter
+    let url = `${this.apiUrl}/${this.flightNumber}`;
+    if (this.selectedDate) {
+      url += `?date=${this.selectedDate}`;
     }
 
-    this.http.get<Booking[]>(this.apiUrl, { params }).subscribe({
+    this.http.get<Booking[]>(url).subscribe({
       next: (data) => {
         this.bookings = data;
+        this.calculateTotalRevenue();
         this.loading = false;
       },
       error: (error) => {
         console.error('Error fetching bookings', error);
         this.bookings = [];
+        this.totalRevenue = 0;
         this.loading = false;
       },
     });
+  }
+
+  private calculateTotalRevenue() {
+    this.totalRevenue = this.bookings.reduce((sum, booking) => sum + booking.price, 0);
   }
 }

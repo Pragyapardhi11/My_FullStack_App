@@ -385,7 +385,7 @@
         }
       }
     },
-    "/api/Dashboard/bookings": {
+    "/api/Dashboard/bookings/{flightNumber}": {
       "get": {
         "tags": [
           "Dashboard"
@@ -393,7 +393,8 @@
         "parameters": [
           {
             "name": "flightNumber",
-            "in": "query",
+            "in": "path",
+            "required": true,
             "schema": {
               "type": "string"
             }
@@ -409,33 +410,7 @@
         ],
         "responses": {
           "200": {
-            "description": "OK",
-            "content": {
-              "text/plain": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DashboardBookingDetailsDto"
-                  }
-                }
-              },
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DashboardBookingDetailsDto"
-                  }
-                }
-              },
-              "text/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/DashboardBookingDetailsDto"
-                  }
-                }
-              }
-            }
+            "description": "OK"
           }
         }
       }
@@ -1330,56 +1305,6 @@
               "$ref": "#/components/schemas/PassengerRequestDto"
             },
             "nullable": true
-          }
-        },
-        "additionalProperties": false
-      },
-      "DashboardBookingDetailsDto": {
-        "type": "object",
-        "properties": {
-          "bookingId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "flightId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "flightNumber": {
-            "type": "string",
-            "nullable": true
-          },
-          "origin": {
-            "type": "string",
-            "nullable": true
-          },
-          "destination": {
-            "type": "string",
-            "nullable": true
-          },
-          "departureTime": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "bookingDate": {
-            "type": "string",
-            "format": "date-time"
-          },
-          "userId": {
-            "type": "string",
-            "format": "uuid"
-          },
-          "userName": {
-            "type": "string",
-            "nullable": true
-          },
-          "email": {
-            "type": "string",
-            "nullable": true
-          },
-          "price": {
-            "type": "number",
-            "format": "double"
           }
         },
         "additionalProperties": false

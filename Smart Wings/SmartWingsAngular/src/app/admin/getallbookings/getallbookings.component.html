@@ -1,66 +1,102 @@
-<div class="container mt-4">
-  <h2>Get All Bookings by Aircraft Model and Date</h2>
+<div class="container mt-4 bookings-container position-relative">
+  <!-- Revenue Display -->
+  <div 
+    *ngIf="bookings && bookings.length > 0"
+    class="position-absolute top-0 end-0 m-3 p-3 bg-success text-white rounded shadow-lg revenue-badge"
+    style="min-width: 180px; text-align: center; font-weight: bold; font-size: 1.1rem;"
+  >
+    💰 Total Revenue <br />
+    <span style="font-size: 1.3rem;">{{ totalRevenue | currency }}</span>
+  </div>
 
-  <form (ngSubmit)="fetchBookings()" #bookingForm="ngForm" class="mb-3">
-    <div class="mb-2">
-      <label for="flightNumber" class="form-label">Aircraft Model (Flight Number)</label>
+  <h2 class="mb-4 text-primary fw-bold">Get All Bookings by Flight Number</h2>
+
+  <form (ngSubmit)="fetchBookings()" #bookingForm="ngForm" class="mb-4 p-3 rounded shadow-sm bg-light">
+    <div class="mb-3">
+      <label for="flightNumber" class="form-label fw-semibold">Flight Number</label>
       <input
         type="text"
         id="flightNumber"
         name="flightNumber"
         [(ngModel)]="flightNumber"
-        class="form-control"
-        placeholder="Enter aircraft model"
+        class="form-control border-primary"
+        placeholder="Enter flight number (e.g., F100)"
         required
       />
     </div>
 
-    <div class="mb-2">
-      <label for="departureDate" class="form-label">Departure Date (optional)</label>
+    <div class="mb-3">
+      <label for="selectedDate" class="form-label fw-semibold">Departure Date (Optional)</label>
       <input
         type="date"
-        id="departureDate"
-        name="departureDate"
-        [(ngModel)]="departureDate"
-        class="form-control"
+        id="selectedDate"
+        name="selectedDate"
+        [(ngModel)]="selectedDate"
+        class="form-control border-primary"
       />
     </div>
 
-    <button type="submit" class="btn btn-primary" [disabled]="!flightNumber">Search</button>
+    <button type="submit" class="btn btn-primary px-4" [disabled]="!flightNumber">
+      Search
+    </button>
   </form>
 
-  <div *ngIf="loading">Loading bookings...</div>
+  <div *ngIf="loading" class="text-info fw-semibold">Loading bookings...</div>
 
-  <table *ngIf="bookings && bookings.length > 0" class="table table-striped">
-    <thead>
-      <tr>
-        <th>Booking ID</th>
-        <th>Flight Number</th>
-        <th>Origin</th>
-        <th>Destination</th>
-        <th>Departure Time</th>
-        <th>Booking Date</th>
-        <th>User Name</th>
-        <th>Email</th>
-        <th>Price</th>
-      </tr>
-    </thead>
-    <tbody>
-      <tr *ngFor="let booking of bookings">
-        <td>{{ booking.bookingId }}</td>
-        <td>{{ booking.flightNumber }}</td>
-        <td>{{ booking.origin }}</td>
-        <td>{{ booking.destination }}</td>
-        <td>{{ booking.departureTime | date: 'short' }}</td>
-        <td>{{ booking.bookingDate | date: 'short' }}</td>
-        <td>{{ booking.userName }}</td>
-        <td>{{ booking.email }}</td>
-        <td>{{ booking.price | currency }}</td>
-      </tr>
-    </tbody>
-  </table>
+  <!-- Flight Details -->
+  <div *ngIf="bookings && bookings.length > 0" class="card mb-4 shadow-sm border-primary flight-details-card">
+    <div class="card-body bg-primary text-white rounded">
+      <h4 class="card-title fw-bold mb-3">✈ Flight Details</h4>
+      <p class="card-text mb-0">
+        <strong>Flight Number:</strong> {{ bookings[0].flightNumber }} <br />
+        <strong>Origin:</strong> {{ bookings[0].origin }} <br />
+        <strong>Destination:</strong> {{ bookings[0].destination }} <br />
+        <strong>Departure Time:</strong> {{ bookings[0].departureTime | date : "short" }}
+      </p>
+    </div>
+  </div>
 
-  <div *ngIf="bookings && bookings.length === 0 && !loading">
+  <!-- Bookings List -->
+  <div *ngIf="bookings && bookings.length > 0">
+    <div *ngFor="let booking of bookings" class="card mb-3 shadow-sm border-light">
+      <div class="card-body bg-white rounded">
+        <h5 class="card-title text-primary fw-bold">Booking ID: {{ booking.bookingId }}</h5>
+        <p class="card-text">
+          <strong>Booking Date:</strong> {{ booking.bookingDate | date : "short" }} <br />
+          <strong>User:</strong> {{ booking.userName }} |
+          <strong>Email:</strong> {{ booking.email }} <br />
+          <strong>Price:</strong> {{ booking.price | currency }}
+        </p>
+
+        <!-- Passenger List -->
+        <h6 class="mt-3 text-secondary">Passengers:</h6>
+        <table class="table table-sm table-bordered table-hover passenger-table">
+          <thead class="table-primary">
+            <tr>
+              <th>Name</th>
+              <th>Age</th>
+              <th>Gender</th>
+              <th>Passport</th>
+              <th>Seat</th>
+              <th>Class</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr *ngFor="let p of booking.passengers">
+              <td>{{ p.fullName }}</td>
+              <td>{{ p.age }}</td>
+              <td>{{ p.gender }}</td>
+              <td>{{ p.passportNumber }}</td>
+              <td>{{ p.seatNumber }}</td>
+              <td>{{ p.seatClass }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <div *ngIf="bookings && bookings.length === 0 && !loading" class="text-danger fw-semibold">
     No bookings found.
   </div>
 </div>

@@ -203,8 +203,8 @@
   },
   {
     "ContainingType": "SmartWings.API.Controllers.DashboardController",
-    "Method": "GetBookingsByFlight",
-    "RelativePath": "api/Dashboard/bookings",
+    "Method": "GetBookingsByFlightNumberAndDepartureDate",
+    "RelativePath": "api/Dashboard/bookings/{flightNumber}",
     "HttpMethod": "GET",
     "IsController": true,
     "Order": 0,
@@ -212,7 +212,7 @@
       {
         "Name": "flightNumber",
         "Type": "System.String",
-        "IsRequired": false
+        "IsRequired": true
       },
       {
         "Name": "departureDate",
@@ -220,17 +220,7 @@
         "IsRequired": false
       }
     ],
-    "ReturnTypes": [
-      {
-        "Type": "System.Collections.Generic.IEnumerable\u00601[[SmartWings.Application.DTO.DashboardBookingDetailsDto, SmartWings.Application, Version=1.0.0.0, Culture=neutral, PublicKeyToken=null]]",
-        "MediaTypes": [
-          "text/plain",
-          "application/json",
-          "text/json"
-        ],
-        "StatusCode": 200
-      }
-    ]
+    "ReturnTypes": []
   },
   {
     "ContainingType": "SmartWings.API.Controllers.DashboardController",

@@ -15,5 +15,6 @@ namespace SmartWings.Infrastructure.Contracts
             DateTime? departureDate
         );
         Task<IEnumerable<Flight>> GetUpcomingFlightsAsync(DateTime fromDate);
+       
     }
 }

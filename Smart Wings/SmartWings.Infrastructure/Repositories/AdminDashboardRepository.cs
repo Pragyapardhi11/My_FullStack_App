@@ -27,7 +27,8 @@ namespace SmartWings.Infrastructure.Repositories
                 .Sum(b => b.TotalAmount);
         }
 
-        public async Task<IEnumerable<Booking>> GetBookingsByFlightNumberAndDepartureDateAsync(string flightNumber, DateTime? departureDate)
+        public async Task<IEnumerable<Booking>> GetBookingsByFlightNumberAndDepartureDateAsync(
+            string flightNumber, DateTime? departureDate)
         {
             if (string.IsNullOrWhiteSpace(flightNumber))
                 throw new ArgumentException("Flight number cannot be empty.", nameof(flightNumber));
@@ -35,13 +36,15 @@ namespace SmartWings.Infrastructure.Repositories
             flightNumber = flightNumber.ToLower();
 
             var query = _context.Bookings
-                .Include(b => b.Flight)
-                .Include(b => b.User)
+                .Include(b => b.User) // Include booking owner
+                .Include(b => b.Flight) // Include flight details
+                .Include(b => b.Passengers) // Include passengers
+                    .ThenInclude(p => p.Seat) // Include seat for each passenger
                 .Where(b => b.Flight.FlightNumber.ToLower() == flightNumber);
 
             if (departureDate.HasValue)
             {
-                // Keep date-only match here since this is for specific date searches
+                // Keep date-only match for filtering
                 query = query.Where(b => b.Flight.DepartureTime.Date == departureDate.Value.Date);
             }
 
@@ -52,7 +55,7 @@ namespace SmartWings.Infrastructure.Repositories
         {
             return await _context.Flights
                 .Include(f => f.AirCraft)
-                .Where(f => f.DepartureTime >= fromDate )
+                .Where(f => f.DepartureTime >= fromDate)
                 .OrderBy(f => f.DepartureTime)
                 .ToListAsync();
         }
