@@ -28,7 +28,7 @@ public class EmailService : IEmailService // Implements the IEmailService interf
             var mailMessage = new MailMessage
             {
                 From = new MailAddress(_configuration["Email:FromAddress"]),
-                Subject = "Password Reset OTP",
+                Subject = "SmartWings services OTP",
                 Body = $"Your OTP for SmartWings Services is: {otp}. This OTP will expire in 5 minutes.",
                 IsBodyHtml = false,
             };

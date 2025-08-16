@@ -279,7 +279,7 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 3,
+          "SelectedChildIndex": 2,
           "Children": [
             {
               "$type": "Bookmark",
@@ -288,6 +288,19 @@
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{3ae79031-e1bc-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\appsettings.json",
+              "RelativeDocumentMoniker": "SmartWings.API\\appsettings.json",
+              "ToolTip": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\appsettings.json",
+              "RelativeToolTip": "SmartWings.API\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAcAAAAWAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2025-07-27T14:34:29.904Z",
+              "EditorCaption": ""
             },
             {
               "$type": "Document",
@@ -300,19 +313,6 @@
               "ViewState": "AgIAAAYAAAAAAAAAAAAAAA0AAAAqAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2025-08-15T17:29:55.128Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "appsettings.json",
-              "DocumentMoniker": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\appsettings.json",
-              "RelativeDocumentMoniker": "SmartWings.API\\appsettings.json",
-              "ToolTip": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\appsettings.json",
-              "RelativeToolTip": "SmartWings.API\\appsettings.json",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAA4AAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
-              "WhenOpened": "2025-07-27T14:34:29.904Z",
-              "EditorCaption": ""
             },
             {
               "$type": "Document",
