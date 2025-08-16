@@ -1,8 +1,8 @@
 {
   "version": 2,
-  "dgSpecHash": "T7JbXJYNsY8=",
+  "dgSpecHash": "qgg3lDyMN9s=",
   "success": true,
-  "projectFilePath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+  "projectFilePath": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
   "expectedPackageFiles": [
     "C:\\Users\\minik\\.nuget\\packages\\azure.core\\1.38.0\\azure.core.1.38.0.nupkg.sha512",
     "C:\\Users\\minik\\.nuget\\packages\\azure.identity\\1.11.4\\azure.identity.1.11.4.nupkg.sha512",
@@ -119,9 +119,9 @@
       "code": "NU1603",
       "level": "Warning",
       "message": "System.Net.Mail 1.0.0-rtm-00002 depends on System.Data.Common (>= 4.0.1) but System.Data.Common 4.0.1 was not found. System.Data.Common 4.1.0 was resolved instead.",
-      "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "projectPath": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "filePath": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "libraryId": "System.Data.Common",
       "targetGraphs": [
         "net8.0"
@@ -131,9 +131,9 @@
       "code": "NU1701",
       "level": "Warning",
       "message": "Package 'Newtonsoft.Json 8.0.3' was restored using '.NETFramework,Version=v4.6.1, .NETFramework,Version=v4.6.2, .NETFramework,Version=v4.7, .NETFramework,Version=v4.7.1, .NETFramework,Version=v4.7.2, .NETFramework,Version=v4.8, .NETFramework,Version=v4.8.1' instead of the project target framework 'net8.0'. This package may not be fully compatible with your project.",
-      "projectPath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "projectPath": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "warningLevel": 1,
-      "filePath": "D:\\clone18\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
+      "filePath": "D:\\clone19\\flight-booking-app_ttp1adda2510_team-2\\Smart Wings\\SmartWings.API\\SmartWings.API.csproj",
       "libraryId": "Newtonsoft.Json",
       "targetGraphs": [
         "net8.0"
