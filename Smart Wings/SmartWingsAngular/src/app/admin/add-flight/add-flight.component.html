@@ -65,12 +65,6 @@
       <button class="btn" type="submit">Add Flight</button>
     </div>
   </form>
-
   <p *ngIf="!errorMessage && isAdded" class="alert success">{{ successMessage }}</p>
   <p *ngIf="errorMessage" class="alert error">{{ errorMessage }}</p>
 </div>
-
-<!-- Define ONE shared datalist for both origin & destination -->
-<datalist id="cities">
-  <option *ngFor="let city of cities" [value]="city"></option>
-</datalist>

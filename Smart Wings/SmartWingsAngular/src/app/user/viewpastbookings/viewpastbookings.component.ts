@@ -52,7 +52,6 @@ export class ViewpastbookingsComponent implements OnInit {
       });
   }
 
-
 canCancel(booking: any): boolean {
   if (booking.status !== 'Confirmed') return false;
 
@@ -60,8 +59,10 @@ canCancel(booking: any): boolean {
   const departure = new Date(booking.departureTime);
   const timeDiffInHours = (departure.getTime() - now.getTime()) / (1000 * 60 * 60);
 
-  return departure > now && timeDiffInHours > 2;
+  // ✅ Allow cancellation only if journey is at least 8 hours away
+  return departure > now && timeDiffInHours >= 8;
 }
+
 
 
   // cancelBooking(bookingId: string): void {

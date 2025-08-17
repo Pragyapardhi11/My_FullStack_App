@@ -40,6 +40,7 @@ export class AddFlightComponent {
   errorMessage: string | null = null;
 
   isAdded :boolean = false;
+  
 
    private postUrl = 'http://localhost:5152/api/flights';
    private getAircraftUrl = 'http://localhost:5152/api/flights/aircrafts';
@@ -64,6 +65,7 @@ if(!this.newFlight.aircraftId || !this.newFlight.flightNumber || !this.newFlight
     return;
 }
 
+  this.successMessage = 'Adding Flight, Please wait';
   const flightToSend = {
     ...this.newFlight,
     departureTime: new Date(this.newFlight.departureTime).toISOString(),
