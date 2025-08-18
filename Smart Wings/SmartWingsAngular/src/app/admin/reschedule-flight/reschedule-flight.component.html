@@ -1,3 +1,9 @@
+<!--
+  This template provides a form for updating (rescheduling) a flight.
+  It includes fields for flight number, origin, destination, departure/arrival times, status, and prices.
+  Angular's two-way binding and template-driven forms are used for data binding and validation.
+-->
+
 <h2 class="page-title">Update Flight</h2>
 
 <div class="card">
@@ -9,7 +15,7 @@
       <input class="input" id="flightNumber" [(ngModel)]="flight.flightNumber" name="flightNumber" required />
     </div>
 
-    <!-- Origin -->
+    <!-- Origin city selection -->
     <div class="form-field">
       <label for="origin">Origin</label>
       <select class="input" id="origin" [(ngModel)]="flight.origin" name="origin" required>
@@ -17,7 +23,7 @@
       </select>
     </div>
 
-    <!-- Destination -->
+    <!-- Destination city selection -->
     <div class="form-field">
       <label for="destination">Destination</label>
       <select class="input" id="destination" [(ngModel)]="flight.destination" name="destination" required>
@@ -25,7 +31,7 @@
       </select>
     </div>
 
-    <!-- Departure Time -->
+    <!-- Departure Time input -->
     <div class="form-field">
       <label for="departureTime">Departure Time</label>
       <input 
@@ -39,7 +45,7 @@
       />
     </div>
 
-    <!-- Arrival Time -->
+    <!-- Arrival Time input -->
     <div class="form-field">
       <label for="arrivalTime">Arrival Time</label>
       <input 
@@ -53,7 +59,7 @@
       />
     </div>
 
-    <!-- Status -->
+    <!-- Flight Status selection -->
     <div class="form-field">
       <label for="status">Status</label>
       <select class="input select" id="status" [(ngModel)]="flight.status" name="status">
@@ -62,19 +68,19 @@
       </select>
     </div>
 
-    <!-- Price Economy -->
+    <!-- Economy Price input -->
     <div class="form-field">
       <label for="priceEconomy">Price Economy</label>
       <input class="input" type="number" id="priceEconomy" [(ngModel)]="flight.priceEconomy" name="priceEconomy" required />
     </div>
 
-    <!-- Price Business -->
+    <!-- Business Price input -->
     <div class="form-field">
       <label for="priceBusiness">Price Business</label>
       <input class="input" type="number" id="priceBusiness" [(ngModel)]="flight.priceBusiness" name="priceBusiness" required />
     </div>
 
-    <!-- Submit -->
+    <!-- Submit button -->
     <div class="form-actions">
       <button class="btn" type="submit">Update Flight</button>
     </div>

@@ -15,11 +15,11 @@ export class SearchFlightsComponent {
   origin: string = '';
   destination: string = '';
   departureTime: Date | null = null;
-
+  // List of available flights
   flights: SearchFlight[] = [];
   isLoading = false;
   errMsg = '';
-
+  // List of cities for flight search
   cities = [
     "Agartala","Agatti","Ahmedabad","Aizawl","Akola","Allahabad","Amritsar","Aurangabad","Ayodhya",
     "Bagdogra","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Daman","Darbhanga",
@@ -29,16 +29,17 @@ export class SearchFlightsComponent {
     "Shimla","Siliguri","Srinagar","Surat","Thiruvananthapuram","Tiruchirappalli","Tirupati","Udaipur",
     "Vadodara","Varanasi","Vijayawada","Visakhapatnam"
   ];
-
+  
   constructor(
     private searchFlightService: SearchFlightService,
     private router: Router
   ) {}
 
+  // Searches for flights based on user input
   searchFlights() {
     this.isLoading = true;
     this.errMsg = '';
-
+    // Search for flights using the service
     this.searchFlightService
       .getFlights(this.origin, this.destination, this.departureTime)
       .subscribe({
@@ -60,6 +61,7 @@ export class SearchFlightsComponent {
 
           this.isLoading = false;
         },
+        // Handle errors
         error: () => {
           this.errMsg = 'Error fetching flights';
           this.isLoading = false;
@@ -67,6 +69,10 @@ export class SearchFlightsComponent {
       });
   }
 
+  /**
+   * Books a flight by navigating to the booking page
+   * param flightId - ID of the flight to book
+   */
   bookFlight(flightId: string) {
     this.router.navigate(['/user/dashboard/book-flight', flightId]);
   }

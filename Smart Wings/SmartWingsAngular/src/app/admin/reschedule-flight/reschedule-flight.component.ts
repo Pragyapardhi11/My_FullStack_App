@@ -13,6 +13,7 @@ import { HttpClient } from '@angular/common/http';
   styleUrl: './reschedule-flight.component.css'
 })
 export class RescheduleFlightComponent {
+  // Holds the flight data to be edited
   flight: SearchFlight = {
     flightId: '',
     flightNumber: '',
@@ -26,6 +27,7 @@ export class RescheduleFlightComponent {
     priceBusiness: 0
   }
 
+  // List of available cities for selection
   cities = [
       "Agartala","Agatti","Ahmedabad","Aizawl","Akola","Allahabad","Amritsar","Aurangabad","Ayodhya",
       "Bagdogra","Bengaluru","Bhopal","Bhubaneswar","Chandigarh","Chennai","Coimbatore","Daman","Darbhanga",
@@ -37,37 +39,40 @@ export class RescheduleFlightComponent {
     ];
 
 
+  // Error and success message handling
   errorMessage: string | null = null;
   successMessage: string | null = null;
   isUpdated: boolean = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private searchFlightService: SearchFlightService,
-    private router: Router
+    private route: ActivatedRoute, // For accessing route parameters
+    private searchFlightService: SearchFlightService, // Service for flight API calls
+    private router: Router // For navigation after update
   ) {}
 
-ngOnInit() {
-  const flightId = this.route.snapshot.paramMap.get('id');
-  if (flightId) {
-    this.searchFlightService.getFlightById(flightId).subscribe({
-      next: (flight: SearchFlight) => {
-        // Ensure city names match exactly from the list
-        this.flight = { ...flight, flightId: flight.flightId };
-        if (!this.cities.includes(this.flight.origin.trim())) {
-           const match = this.cities.find(city => city.toLowerCase() === this.flight.origin.toLowerCase());
-           if (match) this.flight.origin = match;
-        }},  
+  // Lifecycle hook: runs when component is initialized
+  ngOnInit() {
+    // Get flight ID from route if present
+    const flightId = this.route.snapshot.paramMap.get('id');
+    if (flightId) {
+      // Fetch flight details by ID
+      this.searchFlightService.getFlightById(flightId).subscribe({
+        next: (flight: SearchFlight) => {
+          // Ensure city names match exactly from the list
+          this.flight = { ...flight, flightId: flight.flightId };
+          if (!this.cities.includes(this.flight.origin.trim())) {
+             const match = this.cities.find(city => city.toLowerCase() === this.flight.origin.toLowerCase());
+             if (match) this.flight.origin = match;
+          }},
         error: (err: any) => {
-        console.error('Error fetching flight:', err);
-      }
-    });
+          console.error('Error fetching flight:', err);
+        }
+      });
+    }
   }
-}
 
-
+  // Updates the flight details using the service
   updateFlight(flight: SearchFlight) {
-    // Implement update logic here
     this.searchFlightService.updateFlight(flight).subscribe({
       next: () => {
         this.successMessage = 'Flight updated successfully!';

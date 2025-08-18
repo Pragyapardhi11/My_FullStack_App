@@ -12,10 +12,14 @@ import { Router } from '@angular/router';
   styleUrl: './view-flights.component.css'
 })
 export class ViewFlightsComponent {
+  // Holds the list of flights fetched from the API
   flights: SearchFlight[] = [];
+  // Indicates if data is being loaded
   isLoading = false;
+  // Stores error message if fetching fails
   errMsg = '';
 
+  // Optional filters for searching flights
   origin = "";
   destination = "";
   departureTime: Date | null = null;
@@ -25,10 +29,12 @@ export class ViewFlightsComponent {
     private router: Router
   ) {}
 
+  // Lifecycle hook: runs when component is initialized
   ngOnInit() {
     this.loadFlights();
   }
 
+  // Loads flights from the backend API, marks expired, and sorts them
   loadFlights() {
     this.isLoading = true;
     this.errMsg = '';
@@ -67,10 +73,12 @@ export class ViewFlightsComponent {
       });
   }
 
+  // Navigates to the reschedule page for the selected flight
   rescheduleFlight(flight: SearchFlight) {
     this.router.navigate(['/admin/dashboard/reschedule-flight', flight.flightId]);
   }
 
+  // Cancels the selected flight after confirmation
   cancelFlight(flight: SearchFlight) {
     if (confirm("Are you sure you want to cancel this flight?")) {
       this.searchFlightService.updateFlight({ ...flight, status: 'Cancelled' }).subscribe({

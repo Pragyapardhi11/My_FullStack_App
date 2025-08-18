@@ -12,6 +12,7 @@ import { CommonModule } from '@angular/common';
   imports:[FormsModule,CommonModule]
 })
 export class EditAircraftComponent implements OnInit {
+  // Holds aircraft data for binding to the form
   aircraft: ViewAircraft = {
     airCraftId: '',
     model: '',
@@ -19,15 +20,19 @@ export class EditAircraftComponent implements OnInit {
     economySeats: 0,
     businessSeats: 0
   };
+
+  // Determines if the component is in edit mode or add mode
   isEditMode = false;
 
   constructor(
-    private route: ActivatedRoute,
-    private http: HttpClient,
-    private router: Router
+    private route: ActivatedRoute, // For accessing route parameters
+    private http: HttpClient,      // For making HTTP requests
+    private router: Router         // For navigation after save
   ) {}
 
+  // Lifecycle hook: runs when component is initialized
   ngOnInit() {
+    // Get aircraft ID from route if present (edit mode)
     const id = this.route.snapshot.paramMap.get('id');
     if (id) {
       this.isEditMode = true;
@@ -35,6 +40,7 @@ export class EditAircraftComponent implements OnInit {
     }
   }
 
+  // Loads aircraft data from API for editing
   loadAircraft(id: string) {
     this.http.get<ViewAircraft>(`http://localhost:5152/api/flights/aircrafts/${id}`).subscribe(
       (data) => {
@@ -46,10 +52,12 @@ export class EditAircraftComponent implements OnInit {
     );
   }
 
+  // Saves the aircraft (PUT request if editing)
   saveAircraft() {
     if (this.isEditMode) {
       this.http.put(`http://localhost:5152/api/flights/aircrafts/${this.aircraft.airCraftId}`, this.aircraft)
         .subscribe(() => {
+          // Navigate back to aircraft list after saving
           this.router.navigate(['/admin/dashboard/view-aircraft']);
         });
     }

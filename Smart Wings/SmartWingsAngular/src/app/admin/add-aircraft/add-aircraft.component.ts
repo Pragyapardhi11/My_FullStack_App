@@ -19,11 +19,11 @@ export class AddAircraftComponent {
     businessSeats: 0
   };
   isAdded: boolean = false;
-
+  // API endpoint for adding aircraft
   private apiUrl = 'http://localhost:5152/api/flights/aircrafts';
 
   constructor(private http: HttpClient) {}
-
+  // Adds a new aircraft
   addAircraft() {
     this.http.post(this.apiUrl, this.aircraft).subscribe(response => {
       console.log('Aircraft added:', response);
