@@ -11,39 +11,48 @@ import { Router } from '@angular/router';
   styleUrl: './viewpastbookings.component.css'
 })
 export class ViewpastbookingsComponent implements OnInit {
-  bookings: any[] = [];
-  userId: string = '';
-  loading: boolean = false;
+  bookings: any[] = [];   // Stores fetched bookings for the user
+  userId: string = '';    // Current logged-in user ID
+  loading: boolean = false; // Loader flag to show/hide loading state
 
-  private bookingUrl = 'http://localhost:5152/api/Booking';
+  private bookingUrl = 'http://localhost:5152/api/Booking'; // API base URL
 
   constructor(private http: HttpClient, private router: Router) {}
 
+  /**
+   * Lifecycle hook: called once when component initializes
+   * - Retrieves user from sessionStorage
+   * - Extracts UserId
+   * - Fetches bookings for the user
+   */
   ngOnInit(): void {
-  const userJson = sessionStorage.getItem('user');
-  if (!userJson) {
-    console.error('User not found in sessionStorage.');
-    return;
+    const userJson = sessionStorage.getItem('user');
+    if (!userJson) {
+      console.error('User not found in sessionStorage.');
+      return;
+    }
+
+    const user = JSON.parse(userJson);
+    this.userId = user.userId || user.id; // ✅ Handles cases where backend returns userId or id
+
+    if (!this.userId) {
+      console.error('User ID is missing - cannot fetch bookings.');
+      return;
+    }
+
+    this.fetchBookings();
   }
 
-  const user = JSON.parse(userJson);
-  this.userId = user.userId || user.id;
-
-  if (!this.userId) {
-    console.error('User ID is missing - cannot fetch bookings.');
-    return;
-  }
-
-  this.fetchBookings();
-}
-
+  /**
+   * Fetches all bookings for the logged-in user
+   */
   fetchBookings(): void {
-    this.loading = true;
+    this.loading = true; // Show loader
     this.http.get<any[]>(`${this.bookingUrl}/user/${this.userId}/bookings`)
       .subscribe({
         next: (data) => {
-          this.bookings = data;
-          this.loading = false;
+          this.bookings = data; // Assign API response
+          this.loading = false; // Hide loader
         },
         error: (err) => {
           console.error('Error fetching bookings:', err);
@@ -52,86 +61,61 @@ export class ViewpastbookingsComponent implements OnInit {
       });
   }
 
-canCancel(booking: any): boolean {
-  if (booking.status !== 'Confirmed') return false;
+  /**
+   * Checks if a booking is eligible for cancellation
+   * - Only confirmed bookings
+   * - Must be at least 8 hours before departure
+   */
+  canCancel(booking: any): boolean {
+    if (booking.status !== 'Confirmed') return false;
 
-  const now = new Date();
-  const departure = new Date(booking.departureTime);
-  const timeDiffInHours = (departure.getTime() - now.getTime()) / (1000 * 60 * 60);
+    const now = new Date();
+    const departure = new Date(booking.departureTime);
+    const timeDiffInHours = (departure.getTime() - now.getTime()) / (1000 * 60 * 60);
 
-  // ✅ Allow cancellation only if journey is at least 8 hours away
-  return departure > now && timeDiffInHours >= 8;
-}
-
-
-
-  // cancelBooking(bookingId: string): void {
-  //   if (!confirm('Are you sure you want to cancel this booking?')) return;
-
-  //   this.http.delete(`${this.bookingUrl}/${bookingId}`)
-  //     .subscribe({
-  //       next: () => {
-  //         this.bookings = this.bookings.filter(b => b.bookingId !== bookingId);
-  //         alert('Booking cancelled successfully.');
-  //       },
-  //       error: (err) => {
-  //         console.error('Error cancelling booking:', err);
-  //         alert('Failed to cancel booking. Please try again.');
-  //       }
-  //     });
-  // }
-
-//   cancelBooking(bookingId: string): void {
-//   if (!confirm('Are you sure you want to cancel this booking?')) return;
-
-//   this.http.delete(`${this.bookingUrl}/${bookingId}`)
-//     .subscribe({
-//       next: () => {
-//         // ✅ Update status locally
-//         const booking = this.bookings.find(b => b.bookingId === bookingId);
-//         if (booking) {
-//           booking.status = 'Cancelled';
-//         }
-
-//         alert('Booking cancelled successfully.');
-//       },
-//       error: (err) => {
-//         console.error('Error cancelling booking:', err);
-//         alert('Failed to cancel booking. Please try again.');
-//       }
-//     });
-// }
-cancelBooking(referenceId: string): void {
-  const confirmed = confirm('Are you sure you want to cancel this booking?');
-  if (!confirmed) return;
-
-  this.http.put(`${this.bookingUrl}/cancel/${referenceId}`, null)
-    .subscribe({
-      next: () => {
-        const booking = this.bookings.find(b => b.bookingReference === referenceId);
-        if (booking) {
-          booking.status = 'Cancelled';
-        }
-        alert('Booking cancelled successfully.');
-      },
-      error: (err) => {
-        console.error('Cancellation failed:', err);
-        alert('Failed to cancel booking. Please try again.');
-      }
-    });
-}
-
-getDisplayStatus(booking: any): string {
-  const now = new Date();
-  const departure = new Date(booking.departureTime);
-
-  if (departure > now) {
-    return booking.status; // 'Confirmed' or 'Cancelled'
+    return departure > now && timeDiffInHours >= 8; // ✅ business rule
   }
 
-  // Past departure
-  return booking.status === 'Confirmed' ? 'Visited' : 'Not Visited';
-}
+  /**
+   * Cancels the booking by referenceId
+   * @param referenceId - Booking Reference
+   */
+  cancelBooking(referenceId: string): void {
+    const confirmed = confirm('Are you sure you want to cancel this booking?');
+    if (!confirmed) return;
 
+    this.http.put(`${this.bookingUrl}/cancel/${referenceId}`, null)
+      .subscribe({
+        next: () => {
+          // Update local booking list
+          const booking = this.bookings.find(b => b.bookingReference === referenceId);
+          if (booking) {
+            booking.status = 'Cancelled';
+          }
+          alert('Booking cancelled successfully.');
+        },
+        error: (err) => {
+          console.error('Cancellation failed:', err);
+          // alert('Failed to cancel booking. Please try again.');
+        }
+      });
+  }
 
+  /**
+   * Returns display-friendly status
+   * - If booking is in future → show backend status
+   * - If departure time has passed:
+   *    - Confirmed → "Visited"
+   *    - Cancelled → "Not Visited"
+   */
+  getDisplayStatus(booking: any): string {
+    const now = new Date();
+    const departure = new Date(booking.departureTime);
+
+    if (departure > now) {
+      return booking.status; // 'Confirmed' or 'Cancelled'
+    }
+
+    return booking.status === 'Confirmed' ? 'Visited' : 'Not Visited';
+  }
 }

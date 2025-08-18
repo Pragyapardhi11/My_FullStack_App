@@ -30,13 +30,7 @@ namespace SmartWings.Infrastructure.Contracts
         /// <returns>True if cancellation is successful; otherwise, false.</returns>
         Task<bool> CancelBookingAsync(string referenceId);
 
-        /// <summary>
-        /// Reschedules a booking to a new departure date.
-        /// </summary>
-        /// <param name="referenceId">The booking reference ID.</param>
-        /// <param name="newDate">The new departure date and time.</param>
-        /// <returns>True if rescheduling is successful; otherwise, false.</returns>
-        Task<bool> RescheduleBookingAsync(string referenceId, DateTime newDate);
+    
 
 
         /// <summary>

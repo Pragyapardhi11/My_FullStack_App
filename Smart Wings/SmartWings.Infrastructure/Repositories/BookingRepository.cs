@@ -107,40 +107,7 @@ namespace SmartWings.Infrastructure.Repositories
             }
         }
 
-        /// <summary>
-        /// Reschedules a booking by updating the departure time and status.
-        /// </summary>
-        /// <param name="bookingreferenceId">Booking reference ID.</param>
-        /// <param name="newDate">New flight departure time.</param>
-        /// <returns>True if rescheduled successfully; otherwise, false.</returns>
-        public async Task<bool> RescheduleBookingAsync(string bookingreferenceId, DateTime newDate)
-        {
-            try
-            {
-                // Fetch the booking
-                var booking = await GetBookingByReferenceIdAsync(bookingreferenceId);
-
-                // Return false if booking doesn't exist or is already cancelled
-                if (booking == null || booking.Status == "Cancelled")
-                    return false;
-
-                // Update flight time
-                booking.Flight.DepartureTime = newDate;
-
-                // Set status as Rescheduled
-                booking.Status = "Rescheduled";
-
-                // Save the update
-                await _context.SaveChangesAsync();
-
-                return true;
-            }
-            catch (Exception ex)
-            {
-                throw new Exception("An error occurred while rescheduling the booking.", ex);
-            }
-        }
-
+      
         public async Task<List<Seat>> GetAvailableSeatsAsync(Guid flightId, string travelClass, int count)
         {
             try
